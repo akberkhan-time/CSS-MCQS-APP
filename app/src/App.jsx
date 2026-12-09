@@ -243,6 +243,24 @@ export default function App() {
     return `${selectedSubtopics.length} Subtopics`;
   }, [selectedSubtopics, subtopics]);
 
+  useEffect(() => {
+    if (!activeSubject?.id || !activeTopic?.id) return;
+    if (
+      prefs.lastSubjectId !== activeSubject.id ||
+      prefs.lastTopicId !== activeTopic.id ||
+      prefs.lastTopicBySubject?.[activeSubject.id] !== activeTopic.id
+    ) {
+      persistActiveLocation(activeSubject.id, activeTopic.id);
+    }
+  }, [
+    activeSubject?.id,
+    activeTopic?.id,
+    prefs.lastSubjectId,
+    prefs.lastTopicId,
+    prefs.lastTopicBySubject,
+    persistActiveLocation
+  ]);
+
   const handleSelectTopic = (subjectId, topicId) => {
     setActiveSubjectId(subjectId);
     setActiveTopicId(topicId);
@@ -278,6 +296,7 @@ export default function App() {
     <div className="h-[100dvh] h-screen flex overflow-hidden bg-slate-100/70 dark:bg-slate-950">
       <SubjectSidebar
         manifest={manifest}
+        lastTopicBySubject={prefs.lastTopicBySubject}
         activeSubjectId={activeSubject?.id}
         activeTopicId={activeTopic?.id}
         onSelectTopic={handleSelectTopic}

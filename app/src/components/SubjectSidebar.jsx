@@ -41,6 +41,7 @@ export default function SubjectSidebar({
   manifest,
   activeSubjectId,
   activeTopicId,
+  lastTopicBySubject = {},
   onSelectTopic,
   mobileOpen,
   onCloseMobile,
@@ -57,13 +58,20 @@ export default function SubjectSidebar({
   const optionalList = manifest?.optional || [];
   const totalSubjects = compulsoryList.length + optionalList.length;
 
+  const getPreferredTopicId = (subject) => {
+    const topics = subject?.topics || [];
+    if (topics.length === 0) return null;
+    const savedId = lastTopicBySubject?.[subject.id];
+    return savedId && topics.some((t) => t.id === savedId) ? savedId : topics[0].id;
+  };
+
   const handleSubjectClick = (subject) => {
     if (expandedSubjectId === subject.id) {
       setExpandedSubjectId(null);
     } else {
       setExpandedSubjectId(subject.id);
       if (subject.id !== activeSubjectId && subject.topics?.length > 0) {
-        onSelectTopic(subject.id, subject.topics[0].id);
+        const targetId = getPreferredTopicId(subject); if (targetId) onSelectTopic(subject.id, targetId);
       }
     }
   };
@@ -72,7 +80,7 @@ export default function SubjectSidebar({
     if (subject.id === activeSubjectId) {
       onToggleCollapse?.();
     } else if (subject.topics?.length > 0) {
-      onSelectTopic(subject.id, subject.topics[0].id);
+      const targetId = getPreferredTopicId(subject); if (targetId) onSelectTopic(subject.id, targetId);
     }
   };
 
