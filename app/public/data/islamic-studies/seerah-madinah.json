@@ -1,0 +1,25 @@
+{
+  "topicId": "seerah-madinah",
+  "topicTitle": "Seerah & Charter of Madinah",
+  "sections": [
+    {
+      "subtopicId": "mithaq-e-madinah",
+      "subtopicTitle": "Constitutional Pluralism in Madinah",
+      "items": [
+        {
+          "id": "isl-see-001",
+          "difficulty": "E",
+          "question": "In which Hijri year was the Charter of Madinah (Mithaq-e-Madinah) drafted to establish a pluralistic civic polity?",
+          "options": [
+            "1 AH (622 CE)",
+            "6 AH (628 CE)",
+            "8 AH (630 CE)",
+            "10 AH (632 CE)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Drafted shortly after the Hijrah in 1 AH, Mithaq-e-Madinah guaranteed religious autonomy, mutual defense, and rule of law for all signatory tribes."
+        }
+      ]
+    }
+  ]
+}

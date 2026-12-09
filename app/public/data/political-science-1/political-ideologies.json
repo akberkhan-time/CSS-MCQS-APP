@@ -1,0 +1,31 @@
+{
+  "topicId": "political-ideologies",
+  "topicTitle": "Political Ideologies & Dynamics",
+  "sections": [
+    {
+      "subtopicId": "political-ideologies-core",
+      "subtopicTitle": "Core Concepts · Political Ideologies & Dynamics",
+      "items": [
+        {
+          "id": "political-science-1-political-ideologies-001",
+          "difficulty": "M",
+          "question": "[Starter · Political Science - I] Core syllabus bank initialized for 'Political Ideologies & Dynamics'. Ready to populate subtopics and MCQs.",
+          "options": [
+            "Primary Syllabus Principle (Option A)",
+            "Alternative Concept (Option B)",
+            "Secondary Doctrine (Option C)",
+            "Contrasting Viewpoint (Option D)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Starter entry confirming 3-level hierarchy (Political Science - I → Political Ideologies & Dynamics → Subtopics). Add more subtopics and items to /data/political-science-1/political-ideologies.json.",
+          "option_explanations": [
+            "Correct: Matches the primary syllabus concept.",
+            "Incorrect: Refers to an alternative framework.",
+            "Incorrect: Secondary doctrinal distinction.",
+            "Incorrect: Contrasting theoretical position."
+          ]
+        }
+      ]
+    }
+  ]
+}

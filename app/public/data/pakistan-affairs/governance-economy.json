@@ -1,0 +1,25 @@
+{
+  "topicId": "governance-economy",
+  "topicTitle": "Governance & Economy",
+  "sections": [
+    {
+      "subtopicId": "fiscal-federalism",
+      "subtopicTitle": "NFC Award & Economic Reforms",
+      "items": [
+        {
+          "id": "pak-eco-001",
+          "difficulty": "M",
+          "question": "Under the 7th National Finance Commission (NFC) Award (2009), what is the weightage assigned to population in horizontal resource distribution among provinces?",
+          "options": [
+            "82%",
+            "100%",
+            "50%",
+            "65%"
+          ],
+          "correctIndex": 0,
+          "explanation": "The 7th NFC Award shifted away from a 100% population criterion to a multi-factor formula: Population (82%), Poverty/Backwardness (10.3%), Revenue Collection/Generation (5%), and Inverse Population Density (2.7%)."
+        }
+      ]
+    }
+  ]
+}

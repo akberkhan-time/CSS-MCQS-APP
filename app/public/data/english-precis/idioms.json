@@ -1,0 +1,54 @@
+{
+  "topicId": "idioms",
+  "topicTitle": "Idioms & Phrases",
+  "sections": [
+    {
+      "subtopicId": "governance-strategy",
+      "subtopicTitle": "Strategy, Power & Decision-Making",
+      "items": [
+        {
+          "id": "eng-idm-001",
+          "difficulty": "M",
+          "question": "What does the idiom 'to cross the Rubicon' signify?",
+          "options": [
+            "To pass a point of no return by taking a decisive action",
+            "To negotiate a temporary truce between rivals",
+            "To withdraw cautiously from an uncertain venture",
+            "To remain impartial in a political dispute"
+          ],
+          "correctIndex": 0,
+          "explanation": "Refers to Julius Caesar crossing the Rubicon River in 49 BC, irreversibly committing his army to civil war.",
+          "holistic_note": "Option A captures irreversibility; B, C, and D describe hesitation, retreat, or neutrality.",
+          "option_explanations": [
+            "Correct: Signifies an irrevocable step with lasting consequences.",
+            "Incorrect: Describes an armistice, not a final commitment.",
+            "Incorrect: Means retreat, the opposite of crossing.",
+            "Incorrect: Implies sitting on the fence."
+          ],
+          "tags": {
+            "past_paper": "CSS 2019",
+            "urdu_meaning": "ایسا فیصلہ کرنا جس سے واپسی ممکن نہ ہو",
+            "trick": "Rubicon = River of No Return"
+          }
+        },
+        {
+          "id": "eng-idm-002",
+          "difficulty": "E",
+          "question": "Choose the accurate meaning of 'a Damocles' sword':",
+          "options": [
+            "An imminent and ever-present danger hanging over someone",
+            "A decisive victory won against overwhelming odds",
+            "An ancient treaty ensuring lasting peace",
+            "A sudden windfall of unexpected wealth"
+          ],
+          "correctIndex": 0,
+          "explanation": "From the classical anecdote of Damocles sitting beneath a sword suspended by a single horsehair, symbolizing the constant peril accompanying power.",
+          "tags": {
+            "past_paper": "CSS 2021",
+            "urdu_meaning": "سر پر منڈلاتا ہوا خطرہ"
+          }
+        }
+      ]
+    }
+  ]
+}

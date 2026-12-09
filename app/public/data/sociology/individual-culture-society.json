@@ -1,0 +1,31 @@
+{
+  "topicId": "individual-culture-society",
+  "topicTitle": "Individual, Culture & Society",
+  "sections": [
+    {
+      "subtopicId": "individual-culture-society-core",
+      "subtopicTitle": "Core Concepts · Individual, Culture & Society",
+      "items": [
+        {
+          "id": "sociology-individual-culture-society-001",
+          "difficulty": "M",
+          "question": "[Starter · Sociology] Core syllabus bank initialized for 'Individual, Culture & Society'. Ready to populate subtopics and MCQs.",
+          "options": [
+            "Primary Syllabus Principle (Option A)",
+            "Alternative Concept (Option B)",
+            "Secondary Doctrine (Option C)",
+            "Contrasting Viewpoint (Option D)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Starter entry confirming 3-level hierarchy (Sociology → Individual, Culture & Society → Subtopics). Add more subtopics and items to /data/sociology/individual-culture-society.json.",
+          "option_explanations": [
+            "Correct: Matches the primary syllabus concept.",
+            "Incorrect: Refers to an alternative framework.",
+            "Incorrect: Secondary doctrinal distinction.",
+            "Incorrect: Contrasting theoretical position."
+          ]
+        }
+      ]
+    }
+  ]
+}

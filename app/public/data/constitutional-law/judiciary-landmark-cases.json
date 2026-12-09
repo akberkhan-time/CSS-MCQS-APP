@@ -1,0 +1,31 @@
+{
+  "topicId": "judiciary-landmark-cases",
+  "topicTitle": "Judiciary, Writs & Landmark Constitutional Cases",
+  "sections": [
+    {
+      "subtopicId": "judiciary-landmark-cases-core",
+      "subtopicTitle": "Core Concepts · Judiciary, Writs & Landmark Constitutional Cases",
+      "items": [
+        {
+          "id": "constitutional-law-judiciary-landmark-cases-001",
+          "difficulty": "M",
+          "question": "[Starter · Constitutional Law] Core syllabus bank initialized for 'Judiciary, Writs & Landmark Constitutional Cases'. Ready to populate subtopics and MCQs.",
+          "options": [
+            "Primary Syllabus Principle (Option A)",
+            "Alternative Concept (Option B)",
+            "Secondary Doctrine (Option C)",
+            "Contrasting Viewpoint (Option D)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Starter entry confirming 3-level hierarchy (Constitutional Law → Judiciary, Writs & Landmark Constitutional Cases → Subtopics). Add more subtopics and items to /data/constitutional-law/judiciary-landmark-cases.json.",
+          "option_explanations": [
+            "Correct: Matches the primary syllabus concept.",
+            "Incorrect: Refers to an alternative framework.",
+            "Incorrect: Secondary doctrinal distinction.",
+            "Incorrect: Contrasting theoretical position."
+          ]
+        }
+      ]
+    }
+  ]
+}

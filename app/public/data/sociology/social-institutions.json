@@ -1,0 +1,31 @@
+{
+  "topicId": "social-institutions",
+  "topicTitle": "Social Institutions, Stratification & Mobility",
+  "sections": [
+    {
+      "subtopicId": "social-institutions-core",
+      "subtopicTitle": "Core Concepts · Social Institutions, Stratification & Mobility",
+      "items": [
+        {
+          "id": "sociology-social-institutions-001",
+          "difficulty": "M",
+          "question": "[Starter · Sociology] Core syllabus bank initialized for 'Social Institutions, Stratification & Mobility'. Ready to populate subtopics and MCQs.",
+          "options": [
+            "Primary Syllabus Principle (Option A)",
+            "Alternative Concept (Option B)",
+            "Secondary Doctrine (Option C)",
+            "Contrasting Viewpoint (Option D)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Starter entry confirming 3-level hierarchy (Sociology → Social Institutions, Stratification & Mobility → Subtopics). Add more subtopics and items to /data/sociology/social-institutions.json.",
+          "option_explanations": [
+            "Correct: Matches the primary syllabus concept.",
+            "Incorrect: Refers to an alternative framework.",
+            "Incorrect: Secondary doctrinal distinction.",
+            "Incorrect: Contrasting theoretical position."
+          ]
+        }
+      ]
+    }
+  ]
+}

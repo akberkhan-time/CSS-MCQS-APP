@@ -1,0 +1,25 @@
+{
+  "topicId": "social-change",
+  "topicTitle": "Culture, Socialization & Change",
+  "sections": [
+    {
+      "subtopicId": "cultural-lag",
+      "subtopicTitle": "Cultural Lag & Social Stratification",
+      "items": [
+        {
+          "id": "soc-002",
+          "difficulty": "M",
+          "question": "Who coined the sociological term 'Cultural Lag' to describe non-material culture adapting more slowly than material technology?",
+          "options": [
+            "William F. Ogburn",
+            "C. Wright Mills",
+            "George Herbert Mead",
+            "Erving Goffman"
+          ],
+          "correctIndex": 0,
+          "explanation": "William Ogburn observed that technological inventions frequently outpace legal, ethical, and institutional adjustments."
+        }
+      ]
+    }
+  ]
+}

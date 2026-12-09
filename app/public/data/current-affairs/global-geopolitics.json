@@ -1,0 +1,25 @@
+{
+  "topicId": "global-geopolitics",
+  "topicTitle": "Global Geopolitics",
+  "sections": [
+    {
+      "subtopicId": "major-powers",
+      "subtopicTitle": "Great Power Competition & Maritime Chokepoints",
+      "items": [
+        {
+          "id": "ca-geo-001",
+          "difficulty": "E",
+          "question": "Which narrow maritime strait connects the Persian Gulf with the Gulf of Oman and carries roughly one-fifth of global petroleum liquids?",
+          "options": [
+            "Strait of Hormuz",
+            "Strait of Malacca",
+            "Bab-el-Mandeb",
+            "Bosporus Strait"
+          ],
+          "correctIndex": 0,
+          "explanation": "The Strait of Hormuz lies between Oman and Iran and is the world's most critical oil transit chokepoint."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.firebase/
+_MASTER_BACKUPS/
+_state_dump*.txt
+.env
+.DS_Store
+Thumbs.db

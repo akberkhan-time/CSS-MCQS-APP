@@ -1,0 +1,25 @@
+{
+  "topicId": "economy-climate",
+  "topicTitle": "Global Economy & Climate",
+  "sections": [
+    {
+      "subtopicId": "cop-finance",
+      "subtopicTitle": "COP Summits & Climate Finance",
+      "items": [
+        {
+          "id": "ca-eco-001",
+          "difficulty": "M",
+          "question": "At which UN Climate Change Conference was the operationalization of the Loss and Damage Fund formally agreed on its opening day?",
+          "options": [
+            "COP28 (Dubai, 2023)",
+            "COP26 (Glasgow, 2021)",
+            "COP21 (Paris, 2015)",
+            "COP25 (Madrid, 2019)"
+          ],
+          "correctIndex": 0,
+          "explanation": "While established in principle at COP27 (Sharm El-Sheikh), the Loss and Damage Fund was operationalized on Day 1 of COP28 in Dubai."
+        }
+      ]
+    }
+  ]
+}

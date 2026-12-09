@@ -1,0 +1,25 @@
+{
+  "topicId": "constitutional-principles",
+  "topicTitle": "Constitutional Principles & Doctrines",
+  "sections": [
+    {
+      "subtopicId": "rule-of-law",
+      "subtopicTitle": "Dicey, Judicial Review & Separation of Powers",
+      "items": [
+        {
+          "id": "claw-001",
+          "difficulty": "E",
+          "question": "Which landmark US Supreme Court case established the doctrine of judicial review over congressional legislation?",
+          "options": [
+            "Marbury v. Madison (1803)",
+            "McCulloch v. Maryland (1819)",
+            "Brown v. Board of Education (1954)",
+            "Youngstown Sheet & Tube Co. v. Sawyer (1952)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Chief Justice John Marshall held in Marbury v. Madison (1803) that it is emphatically the duty of the judicial department to say what the law is."
+        }
+      ]
+    }
+  ]
+}

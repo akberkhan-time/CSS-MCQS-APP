@@ -1,0 +1,25 @@
+{
+  "topicId": "theories-crime",
+  "topicTitle": "Theories of Crime & Deviance",
+  "sections": [
+    {
+      "subtopicId": "sociological-theories",
+      "subtopicTitle": "Strain, Labeling & Differential Association",
+      "items": [
+        {
+          "id": "crim-001",
+          "difficulty": "E",
+          "question": "Who formulated the 'Differential Association Theory' arguing that criminal behavior is learned through intimate social interaction?",
+          "options": [
+            "Edwin Sutherland",
+            "Cesare Lombroso",
+            "Robert K. Merton",
+            "Travis Hirschi"
+          ],
+          "correctIndex": 0,
+          "explanation": "Edwin Sutherland proposed that individuals learn criminal techniques, motives, and rationalizations within primary peer groups."
+        }
+      ]
+    }
+  ]
+}

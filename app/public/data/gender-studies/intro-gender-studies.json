@@ -1,0 +1,31 @@
+{
+  "topicId": "intro-gender-studies",
+  "topicTitle": "Introduction & Social Construction of Gender",
+  "sections": [
+    {
+      "subtopicId": "intro-gender-studies-core",
+      "subtopicTitle": "Core Concepts · Introduction & Social Construction of Gender",
+      "items": [
+        {
+          "id": "gender-studies-intro-gender-studies-001",
+          "difficulty": "M",
+          "question": "[Starter · Gender Studies] Core syllabus bank initialized for 'Introduction & Social Construction of Gender'. Ready to populate subtopics and MCQs.",
+          "options": [
+            "Primary Syllabus Principle (Option A)",
+            "Alternative Concept (Option B)",
+            "Secondary Doctrine (Option C)",
+            "Contrasting Viewpoint (Option D)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Starter entry confirming 3-level hierarchy (Gender Studies → Introduction & Social Construction of Gender → Subtopics). Add more subtopics and items to /data/gender-studies/intro-gender-studies.json.",
+          "option_explanations": [
+            "Correct: Matches the primary syllabus concept.",
+            "Incorrect: Refers to an alternative framework.",
+            "Incorrect: Secondary doctrinal distinction.",
+            "Incorrect: Contrasting theoretical position."
+          ]
+        }
+      ]
+    }
+  ]
+}

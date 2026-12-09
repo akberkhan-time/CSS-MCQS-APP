@@ -1,0 +1,31 @@
+{
+  "topicId": "status-women-pakistan",
+  "topicTitle": "Status of Women, Laws & Governance in Pakistan",
+  "sections": [
+    {
+      "subtopicId": "status-women-pakistan-core",
+      "subtopicTitle": "Core Concepts · Status of Women, Laws & Governance in Pakistan",
+      "items": [
+        {
+          "id": "gender-studies-status-women-pakistan-001",
+          "difficulty": "M",
+          "question": "[Starter · Gender Studies] Core syllabus bank initialized for 'Status of Women, Laws & Governance in Pakistan'. Ready to populate subtopics and MCQs.",
+          "options": [
+            "Primary Syllabus Principle (Option A)",
+            "Alternative Concept (Option B)",
+            "Secondary Doctrine (Option C)",
+            "Contrasting Viewpoint (Option D)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Starter entry confirming 3-level hierarchy (Gender Studies → Status of Women, Laws & Governance in Pakistan → Subtopics). Add more subtopics and items to /data/gender-studies/status-women-pakistan.json.",
+          "option_explanations": [
+            "Correct: Matches the primary syllabus concept.",
+            "Incorrect: Refers to an alternative framework.",
+            "Incorrect: Secondary doctrinal distinction.",
+            "Incorrect: Contrasting theoretical position."
+          ]
+        }
+      ]
+    }
+  ]
+}

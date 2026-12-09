@@ -1,0 +1,34 @@
+{
+  "topicId": "past-papers",
+  "topicTitle": "Past Papers",
+  "sections": [
+    {
+      "subtopicId": "year-2024",
+      "subtopicTitle": "CSS 2024 Past Paper",
+      "items": [
+        {
+          "id": "gender-studies-pp-2024-001",
+          "difficulty": "M",
+          "question": "[Sample · Gender Studies — CSS 2024] Ready for FPSC past paper MCQs. Replace or append items in /data/gender-studies/past-papers.json.",
+          "options": [
+            "Verified FPSC Objective Key (Sample Option A)",
+            "Distractor Option B",
+            "Distractor Option C",
+            "Distractor Option D"
+          ],
+          "correctIndex": 0,
+          "explanation": "Starter entry for Gender Studies (CSS 2024 Past Paper). Add additional years (2016–2026) as sections inside this JSON file.",
+          "option_explanations": [
+            "Correct: Placeholder verified answer for schema validation.",
+            "Incorrect: Sample distractor B.",
+            "Incorrect: Sample distractor C.",
+            "Incorrect: Sample distractor D."
+          ],
+          "tags": {
+            "past_paper": "CSS 2024"
+          }
+        }
+      ]
+    }
+  ]
+}

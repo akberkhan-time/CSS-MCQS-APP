@@ -1,0 +1,28 @@
+{
+  "topicId": "environment-it",
+  "topicTitle": "Environment & Information Technology",
+  "sections": [
+    {
+      "subtopicId": "networking-climate",
+      "subtopicTitle": "Environmental Chemistry & Modern Computing",
+      "items": [
+        {
+          "id": "gsa-env-001",
+          "difficulty": "E",
+          "question": "Which international treaty successfully phased out ozone-depleting chlorofluorocarbons (CFCs)?",
+          "options": [
+            "Montreal Protocol (1987)",
+            "Kyoto Protocol (1997)",
+            "Basel Convention (1989)",
+            "Ramsar Convention (1971)"
+          ],
+          "correctIndex": 0,
+          "explanation": "The 1987 Montreal Protocol is widely regarded as the most successful multilateral environmental treaty in history.",
+          "tags": {
+            "past_paper": "CSS GSA 2021"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "topicId": "juvenile-delinquency",
+  "topicTitle": "Juvenile Delinquency & Justice System",
+  "sections": [
+    {
+      "subtopicId": "juvenile-delinquency-core",
+      "subtopicTitle": "Core Concepts · Juvenile Delinquency & Justice System",
+      "items": [
+        {
+          "id": "criminology-juvenile-delinquency-001",
+          "difficulty": "M",
+          "question": "[Starter · Criminology] Core syllabus bank initialized for 'Juvenile Delinquency & Justice System'. Ready to populate subtopics and MCQs.",
+          "options": [
+            "Primary Syllabus Principle (Option A)",
+            "Alternative Concept (Option B)",
+            "Secondary Doctrine (Option C)",
+            "Contrasting Viewpoint (Option D)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Starter entry confirming 3-level hierarchy (Criminology → Juvenile Delinquency & Justice System → Subtopics). Add more subtopics and items to /data/criminology/juvenile-delinquency.json.",
+          "option_explanations": [
+            "Correct: Matches the primary syllabus concept.",
+            "Incorrect: Refers to an alternative framework.",
+            "Incorrect: Secondary doctrinal distinction.",
+            "Incorrect: Contrasting theoretical position."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "topicId": "government-representation",
+  "topicTitle": "Forms of Government & Political Participation",
+  "sections": [
+    {
+      "subtopicId": "government-representation-core",
+      "subtopicTitle": "Core Concepts · Forms of Government & Political Participation",
+      "items": [
+        {
+          "id": "political-science-1-government-representation-001",
+          "difficulty": "M",
+          "question": "[Starter · Political Science - I] Core syllabus bank initialized for 'Forms of Government & Political Participation'. Ready to populate subtopics and MCQs.",
+          "options": [
+            "Primary Syllabus Principle (Option A)",
+            "Alternative Concept (Option B)",
+            "Secondary Doctrine (Option C)",
+            "Contrasting Viewpoint (Option D)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Starter entry confirming 3-level hierarchy (Political Science - I → Forms of Government & Political Participation → Subtopics). Add more subtopics and items to /data/political-science-1/government-representation.json.",
+          "option_explanations": [
+            "Correct: Matches the primary syllabus concept.",
+            "Incorrect: Refers to an alternative framework.",
+            "Incorrect: Secondary doctrinal distinction.",
+            "Incorrect: Contrasting theoretical position."
+          ]
+        }
+      ]
+    }
+  ]
+}

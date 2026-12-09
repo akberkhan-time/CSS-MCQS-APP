@@ -1,0 +1,57 @@
+{
+  "id": "criminology-pp-2026-019",
+  "difficulty": "medium",
+  "question": "In criminal jurisprudence, the M'Naghten Rule (1843) establishes the legal test for the:",
+  "options": [
+    "Exclusionary rule for illegally seized evidence",
+    "Doctrine of justifiable self-defense",
+    "Insanity defense",
+    "Transfer of juveniles to adult criminal court"
+  ],
+  "correctIndex": 2,
+  "explanation": "The M'Naghten Rule excuses criminal liability if, at the time of committing the act, the accused suffered from a defect of reason caused by a disease of the mind that prevented them from knowing the nature of the act or that it was wrong.",
+  "option_explanations": [
+    "The constitutional rule barring evidence obtained through unlawful searches from trial.",
+    "The legal justification permitting proportionate force to repel an imminent unlawful attack.",
+    "The classic cognitive 'right-from-wrong' legal standard for the insanity defense.",
+    "Judicial waiver procedures transferring serious juvenile offenders to adult jurisdiction."
+  ],
+  "option_tags": [
+    "Law/Treaty",
+    "Law/Treaty",
+    "Law/Treaty",
+    "Law/Treaty"
+  ],
+  "tags": {
+    "past_paper": "CSS 2026"
+  },
+  "extra": {
+    "syllabus_link": "Criminal Law & Jurisprudence",
+    "repeated_years": [],
+    "academic_definition": {
+      "term": "M'Naghten Standard (Cognitive Insanity Test)",
+      "definition": "A defendant is not guilty by reason of insanity if a disease of the mind prevented them from understanding the nature and quality of their physical act, or from knowing that the act was wrong.",
+      "source": "House of Lords Judges' Advisory Opinion (1843)"
+    },
+    "case_study": {
+      "title": "R v. Daniel M'Naghten",
+      "year": "1843",
+      "takeaway": "Daniel M'Naghten suffered paranoid delusions against British PM Robert Peel and fatally shot Peel's secretary, Edward Drummond; his acquittal by reason of insanity prompted Queen Victoria to demand a strict legal standard."
+    },
+    "legal_reference": [
+      "Section 84, Pakistan Penal Code (PPC) 1860 — Act of a person of unsound mind",
+      "Article 10-A, Constitution of Pakistan — Right to fair trial"
+    ],
+    "comparison": {
+      "versus": "Durham Rule (1954)",
+      "difference": "M'Naghten focuses strictly on cognitive awareness of right versus wrong, whereas the broader Durham Rule excuses any act that was the 'product of mental disease or defect'."
+    },
+    "example": "If a defendant suffering severe psychotic delusions believes they are squeezing a lemon rather than strangling a person, they fail to understand the nature of the act under M'Naghten.",
+    "key_facts": [
+      "Tests legal insanity at the exact moment of the offense, which is distinct from psychiatric diagnosis or competency to stand trial.",
+      "Burden of proving unsoundness of mind under Section 84 PPC rests on the defense."
+    ],
+    "memory_hook": "M'Naghten (1843) = Cognitive 'Right vs. Wrong' Test (Sec 84 PPC).",
+    "essay_angle": "Cite Section 84 PPC and the M'Naghten test when analyzing mental health reforms and forensic psychiatry gaps in Pakistan's criminal justice system."
+  }
+}

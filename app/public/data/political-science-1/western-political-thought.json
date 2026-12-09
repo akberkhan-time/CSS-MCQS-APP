@@ -1,0 +1,25 @@
+{
+  "topicId": "political-thought",
+  "topicTitle": "Western & Muslim Political Thought",
+  "sections": [
+    {
+      "subtopicId": "social-contract",
+      "subtopicTitle": "Hobbes, Locke, Rousseau & Ibn Khaldun",
+      "items": [
+        {
+          "id": "pol-001",
+          "difficulty": "E",
+          "question": "Which concept in Ibn Khaldun's Muqaddimah denotes group solidarity and social cohesion driving the rise and fall of dynasties?",
+          "options": [
+            "Asabiyyah",
+            "Umran",
+            "Hadarah",
+            "Mulukiyyah"
+          ],
+          "correctIndex": 0,
+          "explanation": "Ibn Khaldun identified Asabiyyah (social solidarity) as the decisive sociological force binding communities and enabling state formation."
+        }
+      ]
+    }
+  ]
+}

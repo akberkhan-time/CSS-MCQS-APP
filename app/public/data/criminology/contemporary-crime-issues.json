@@ -1,0 +1,31 @@
+{
+  "topicId": "contemporary-crime-issues",
+  "topicTitle": "Terrorism, Cybercrime & White-Collar Crime",
+  "sections": [
+    {
+      "subtopicId": "contemporary-crime-issues-core",
+      "subtopicTitle": "Core Concepts · Terrorism, Cybercrime & White-Collar Crime",
+      "items": [
+        {
+          "id": "criminology-contemporary-crime-issues-001",
+          "difficulty": "M",
+          "question": "[Starter · Criminology] Core syllabus bank initialized for 'Terrorism, Cybercrime & White-Collar Crime'. Ready to populate subtopics and MCQs.",
+          "options": [
+            "Primary Syllabus Principle (Option A)",
+            "Alternative Concept (Option B)",
+            "Secondary Doctrine (Option C)",
+            "Contrasting Viewpoint (Option D)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Starter entry confirming 3-level hierarchy (Criminology → Terrorism, Cybercrime & White-Collar Crime → Subtopics). Add more subtopics and items to /data/criminology/contemporary-crime-issues.json.",
+          "option_explanations": [
+            "Correct: Matches the primary syllabus concept.",
+            "Incorrect: Refers to an alternative framework.",
+            "Incorrect: Secondary doctrinal distinction.",
+            "Incorrect: Contrasting theoretical position."
+          ]
+        }
+      ]
+    }
+  ]
+}

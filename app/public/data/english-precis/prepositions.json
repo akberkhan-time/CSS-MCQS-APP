@@ -1,0 +1,46 @@
+{
+  "topicId": "prepositions",
+  "topicTitle": "Fixed Prepositions",
+  "sections": [
+    {
+      "subtopicId": "verb-preposition",
+      "subtopicTitle": "High-Yield Verb + Preposition Collocations",
+      "items": [
+        {
+          "id": "eng-prep-001",
+          "difficulty": "E",
+          "question": "The committee decided to dispense ______ the outdated procedural formalities.",
+          "options": [
+            "with",
+            "from",
+            "off",
+            "against"
+          ],
+          "correctIndex": 0,
+          "explanation": "'Dispense with' means to do away with or manage without something unnecessary.",
+          "tags": {
+            "past_paper": "CSS 2020",
+            "rule": "Dispense WITH = do without; Dispense TO = distribute"
+          }
+        },
+        {
+          "id": "eng-prep-002",
+          "difficulty": "M",
+          "question": "A good administrator must be impervious ______ flattery and partisan pressure.",
+          "options": [
+            "to",
+            "with",
+            "against",
+            "from"
+          ],
+          "correctIndex": 0,
+          "explanation": "'Impervious to' is the standard fixed collocation meaning unaffected or unmoved by something.",
+          "tags": {
+            "past_paper": "CSS 2022",
+            "rule": "Impervious + TO (never 'against' or 'with')"
+          }
+        }
+      ]
+    }
+  ]
+}

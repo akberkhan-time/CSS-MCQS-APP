@@ -1,0 +1,31 @@
+{
+  "topicId": "international-relations",
+  "topicTitle": "International Relations & Global Organizations",
+  "sections": [
+    {
+      "subtopicId": "international-relations-core",
+      "subtopicTitle": "Core Concepts · International Relations & Global Organizations",
+      "items": [
+        {
+          "id": "political-science-2-international-relations-001",
+          "difficulty": "M",
+          "question": "[Starter · Political Science - II] Core syllabus bank initialized for 'International Relations & Global Organizations'. Ready to populate subtopics and MCQs.",
+          "options": [
+            "Primary Syllabus Principle (Option A)",
+            "Alternative Concept (Option B)",
+            "Secondary Doctrine (Option C)",
+            "Contrasting Viewpoint (Option D)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Starter entry confirming 3-level hierarchy (Political Science - II → International Relations & Global Organizations → Subtopics). Add more subtopics and items to /data/political-science-2/international-relations.json.",
+          "option_explanations": [
+            "Correct: Matches the primary syllabus concept.",
+            "Incorrect: Refers to an alternative framework.",
+            "Incorrect: Secondary doctrinal distinction.",
+            "Incorrect: Contrasting theoretical position."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "topicId": "pakistan-constitutional-history",
+  "topicTitle": "Constitutional History of Pakistan (1947–1973)",
+  "sections": [
+    {
+      "subtopicId": "pakistan-constitutional-history-core",
+      "subtopicTitle": "Core Concepts · Constitutional History of Pakistan (1947–1973)",
+      "items": [
+        {
+          "id": "constitutional-law-pakistan-constitutional-history-001",
+          "difficulty": "M",
+          "question": "[Starter · Constitutional Law] Core syllabus bank initialized for 'Constitutional History of Pakistan (1947–1973)'. Ready to populate subtopics and MCQs.",
+          "options": [
+            "Primary Syllabus Principle (Option A)",
+            "Alternative Concept (Option B)",
+            "Secondary Doctrine (Option C)",
+            "Contrasting Viewpoint (Option D)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Starter entry confirming 3-level hierarchy (Constitutional Law → Constitutional History of Pakistan (1947–1973) → Subtopics). Add more subtopics and items to /data/constitutional-law/pakistan-constitutional-history.json.",
+          "option_explanations": [
+            "Correct: Matches the primary syllabus concept.",
+            "Incorrect: Refers to an alternative framework.",
+            "Incorrect: Secondary doctrinal distinction.",
+            "Incorrect: Contrasting theoretical position."
+          ]
+        }
+      ]
+    }
+  ]
+}

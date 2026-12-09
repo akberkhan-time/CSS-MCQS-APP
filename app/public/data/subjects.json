@@ -1,0 +1,621 @@
+{
+  "version": "0.7.3",
+  "compulsory": [
+    {
+      "id": "english-precis",
+      "title": "English (Precis & Composition)",
+      "shortTitle": "English Precis",
+      "topics": [
+        {
+          "id": "vocabulary",
+          "title": "Vocabulary",
+          "engineType": "vocab",
+          "dataPath": "/data/english-precis/vocabulary.json"
+        },
+        {
+          "id": "idioms",
+          "title": "Idioms & Phrases",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/english-precis/idioms.json"
+        },
+        {
+          "id": "prepositions",
+          "title": "Prepositions",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/english-precis/prepositions.json"
+        },
+        {
+          "id": "pair-of-words",
+          "title": "Pair of Words",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/english-precis/pair-of-words.json"
+        },
+        {
+          "id": "grammar-usage",
+          "title": "Grammar, Sentence Correction & Punctuation",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/english-precis/grammar-usage.json"
+        },
+        {
+          "id": "precis-comprehension",
+          "title": "Precis Writing & Reading Comprehension",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/english-precis/precis-comprehension.json"
+        },
+        {
+          "id": "past-papers",
+          "title": "Past Papers",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/english-precis/past-papers.json"
+        }
+      ]
+    },
+    {
+      "id": "english-essay",
+      "title": "English Essay",
+      "shortTitle": "English Essay",
+      "topics": [
+        {
+          "id": "thesis-outlines",
+          "title": "Thesis & Outline Architecture",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/english-essay/thesis-outlines.json"
+        },
+        {
+          "id": "governance-policy",
+          "title": "Governance & Public Policy",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/english-essay/governance-policy.json"
+        },
+        {
+          "id": "economy-development",
+          "title": "Economy, CPEC & Sustainable Development",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/english-essay/economy-development.json"
+        },
+        {
+          "id": "climate-environment",
+          "title": "Climate Change & Environment",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/english-essay/climate-environment.json"
+        },
+        {
+          "id": "democracy-global",
+          "title": "Democracy, Human Rights & Global Affairs",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/english-essay/democracy-global.json"
+        },
+        {
+          "id": "science-society",
+          "title": "Education, Technology & Social Change",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/english-essay/science-society.json"
+        },
+        {
+          "id": "past-papers",
+          "title": "Past Papers",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/english-essay/past-papers.json"
+        }
+      ]
+    },
+    {
+      "id": "general-science",
+      "title": "General Science & Ability",
+      "shortTitle": "General Science",
+      "topics": [
+        {
+          "id": "physical-sciences",
+          "title": "Physical Sciences",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/general-science/physical-sciences.json"
+        },
+        {
+          "id": "biological-sciences",
+          "title": "Biological Sciences",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/general-science/biological-sciences.json"
+        },
+        {
+          "id": "environment-it",
+          "title": "Environmental Science, Food & IT",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/general-science/environment-it.json"
+        },
+        {
+          "id": "quantitative-ability",
+          "title": "Quantitative & Analytical Ability",
+          "engineType": "math-ability",
+          "dataPath": "/data/general-science/quantitative-ability.json"
+        },
+        {
+          "id": "logical-reasoning",
+          "title": "Logical Reasoning & Mental Abilities",
+          "engineType": "math-ability",
+          "dataPath": "/data/general-science/logical-reasoning.json"
+        },
+        {
+          "id": "past-papers",
+          "title": "Past Papers",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/general-science/past-papers.json"
+        }
+      ]
+    },
+    {
+      "id": "current-affairs",
+      "title": "Current Affairs",
+      "shortTitle": "Current Affairs",
+      "topics": [
+        {
+          "id": "pakistan-domestic",
+          "title": "Pakistan's Domestic Affairs & Economy",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/current-affairs/pakistan-domestic.json"
+        },
+        {
+          "id": "south-asia",
+          "title": "Pakistan's External Affairs & South Asia",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/current-affairs/south-asia.json"
+        },
+        {
+          "id": "global-geopolitics",
+          "title": "Global Geopolitics & Major Powers",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/current-affairs/global-geopolitics.json"
+        },
+        {
+          "id": "intl-organizations",
+          "title": "International & Regional Organizations",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/current-affairs/intl-organizations.json"
+        },
+        {
+          "id": "economy-climate",
+          "title": "Global Economy, Energy & Climate Security",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/current-affairs/economy-climate.json"
+        },
+        {
+          "id": "past-papers",
+          "title": "Past Papers",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/current-affairs/past-papers.json"
+        }
+      ]
+    },
+    {
+      "id": "pakistan-affairs",
+      "title": "Pakistan Affairs",
+      "shortTitle": "Pakistan Affairs",
+      "topics": [
+        {
+          "id": "muslim-rule-decline",
+          "title": "Muslim Rule & Reform Movements (712–1857)",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/pakistan-affairs/muslim-rule-decline.json"
+        },
+        {
+          "id": "freedom-movement",
+          "title": "Freedom Movement (1857–1947)",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/pakistan-affairs/freedom-movement.json"
+        },
+        {
+          "id": "constitutional-evolution",
+          "title": "Constitutional & Political Evolution",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/pakistan-affairs/constitutional-evolution.json"
+        },
+        {
+          "id": "governance-economy",
+          "title": "Society, Economy & Governance",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/pakistan-affairs/governance-economy.json"
+        },
+        {
+          "id": "foreign-policy",
+          "title": "Foreign Policy & Geo-Strategic Dynamics",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/pakistan-affairs/foreign-policy.json"
+        },
+        {
+          "id": "past-papers",
+          "title": "Past Papers",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/pakistan-affairs/past-papers.json"
+        }
+      ]
+    },
+    {
+      "id": "islamic-studies",
+      "title": "Islamic Studies",
+      "shortTitle": "Islamic Studies",
+      "topics": [
+        {
+          "id": "introduction-islam",
+          "title": "Introduction to Islam & Pillars",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/islamic-studies/introduction-islam.json"
+        },
+        {
+          "id": "seerah-madinah",
+          "title": "Seerah of the Holy Prophet (PBUH)",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/islamic-studies/seerah-madinah.json"
+        },
+        {
+          "id": "human-rights-women",
+          "title": "Human Rights & Status of Women in Islam",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/islamic-studies/human-rights-women.json"
+        },
+        {
+          "id": "civilization-admin",
+          "title": "Islamic Civilization, Culture & Governance",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/islamic-studies/civilization-admin.json"
+        },
+        {
+          "id": "usul-fiqh",
+          "title": "Islamic Law, Jurisprudence & Ijtihad",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/islamic-studies/usul-fiqh.json"
+        },
+        {
+          "id": "contemporary-muslim-world",
+          "title": "Islam & Contemporary Muslim World",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/islamic-studies/contemporary-muslim-world.json"
+        },
+        {
+          "id": "past-papers",
+          "title": "Past Papers",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/islamic-studies/past-papers.json"
+        }
+      ]
+    }
+  ],
+  "optional": [
+    {
+      "id": "political-science-1",
+      "title": "Political Science - I",
+      "shortTitle": "Pol. Science I",
+      "topics": [
+        {
+          "id": "western-political-thought",
+          "title": "Western Political Thought",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/political-science-1/western-political-thought.json"
+        },
+        {
+          "id": "muslim-political-thought",
+          "title": "Muslim Political Thought",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/political-science-1/muslim-political-thought.json"
+        },
+        {
+          "id": "state-sovereignty",
+          "title": "State, Sovereignty & Political Concepts",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/political-science-1/state-sovereignty.json"
+        },
+        {
+          "id": "government-representation",
+          "title": "Forms of Government & Political Participation",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/political-science-1/government-representation.json"
+        },
+        {
+          "id": "political-ideologies",
+          "title": "Political Ideologies & Dynamics",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/political-science-1/political-ideologies.json"
+        },
+        {
+          "id": "past-papers",
+          "title": "Past Papers",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/political-science-1/past-papers.json"
+        }
+      ]
+    },
+    {
+      "id": "political-science-2",
+      "title": "Political Science - II",
+      "shortTitle": "Pol. Science II",
+      "topics": [
+        {
+          "id": "comparative-political-systems",
+          "title": "Comparative Political Systems (UK, USA, France, Germany)",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/political-science-2/comparative-political-systems.json"
+        },
+        {
+          "id": "developing-polities",
+          "title": "Developing Polities (Turkey, Iran, India, China)",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/political-science-2/developing-polities.json"
+        },
+        {
+          "id": "pakistan-political-system",
+          "title": "Political System & Constitution of Pakistan",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/political-science-2/pakistan-political-system.json"
+        },
+        {
+          "id": "local-government-federalism",
+          "title": "Federalism, Local Government & Public Policy",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/political-science-2/local-government-federalism.json"
+        },
+        {
+          "id": "international-relations",
+          "title": "International Relations & Global Organizations",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/political-science-2/international-relations.json"
+        },
+        {
+          "id": "past-papers",
+          "title": "Past Papers",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/political-science-2/past-papers.json"
+        }
+      ]
+    },
+    {
+      "id": "constitutional-law",
+      "title": "Constitutional Law",
+      "shortTitle": "Constitutional Law",
+      "topics": [
+        {
+          "id": "constitutional-principles",
+          "title": "Constitutional Principles & Doctrines",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/constitutional-law/constitutional-principles.json"
+        },
+        {
+          "id": "comparative-constitutions",
+          "title": "Comparative Constitutions (UK, USA, France, Russia, China, India)",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/constitutional-law/comparative-constitutions.json"
+        },
+        {
+          "id": "pakistan-constitutional-history",
+          "title": "Constitutional History of Pakistan (1947–1973)",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/constitutional-law/pakistan-constitutional-history.json"
+        },
+        {
+          "id": "pakistan-1973-constitution",
+          "title": "Constitution of Pakistan 1973 & Amendments",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/constitutional-law/pakistan-1973-constitution.json"
+        },
+        {
+          "id": "judiciary-landmark-cases",
+          "title": "Judiciary, Writs & Landmark Constitutional Cases",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/constitutional-law/judiciary-landmark-cases.json"
+        },
+        {
+          "id": "past-papers",
+          "title": "Past Papers",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/constitutional-law/past-papers.json"
+        }
+      ]
+    },
+    {
+      "id": "criminology",
+      "title": "Criminology",
+      "shortTitle": "Criminology",
+      "topics": [
+        {
+          "id": "theories-crime",
+          "title": "Basic Concepts & Theories of Crime",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/criminology/theories-crime.json"
+        },
+        {
+          "id": "juvenile-delinquency",
+          "title": "Juvenile Delinquency & Justice System",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/criminology/juvenile-delinquency.json"
+        },
+        {
+          "id": "criminal-justice",
+          "title": "Criminal Justice System, Policing & Corrections",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/criminology/criminal-justice.json"
+        },
+        {
+          "id": "criminal-investigation",
+          "title": "Criminal Investigation & Forensic Science",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/criminology/criminal-investigation.json"
+        },
+        {
+          "id": "contemporary-crime-issues",
+          "title": "Terrorism, Cybercrime & White-Collar Crime",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/criminology/contemporary-crime-issues.json"
+        },
+        {
+          "id": "past-papers",
+          "title": "Past Papers",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/criminology/past-papers.json"
+        }
+      ]
+    },
+    {
+      "id": "sociology",
+      "title": "Sociology",
+      "shortTitle": "Sociology",
+      "topics": [
+        {
+          "id": "individual-culture-society",
+          "title": "Individual, Culture & Society",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/sociology/individual-culture-society.json"
+        },
+        {
+          "id": "sociological-theory",
+          "title": "Sociological Theory & Classical Thinkers",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/sociology/sociological-theory.json"
+        },
+        {
+          "id": "social-institutions",
+          "title": "Social Institutions, Stratification & Mobility",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/sociology/social-institutions.json"
+        },
+        {
+          "id": "social-change",
+          "title": "Social Change, Modernization & Pakistani Society",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/sociology/social-change.json"
+        },
+        {
+          "id": "research-methodology",
+          "title": "Social Research Methodology",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/sociology/research-methodology.json"
+        },
+        {
+          "id": "past-papers",
+          "title": "Past Papers",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/sociology/past-papers.json"
+        }
+      ]
+    },
+    {
+      "id": "gender-studies",
+      "title": "Gender Studies",
+      "shortTitle": "Gender Studies",
+      "topics": [
+        {
+          "id": "intro-gender-studies",
+          "title": "Introduction & Social Construction of Gender",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/gender-studies/intro-gender-studies.json"
+        },
+        {
+          "id": "feminist-theories",
+          "title": "Feminist Theories & Movements",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/gender-studies/feminist-theories.json"
+        },
+        {
+          "id": "gender-development",
+          "title": "Gender & Development (WID, WAD, GAD)",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/gender-studies/gender-development.json"
+        },
+        {
+          "id": "status-women-pakistan",
+          "title": "Status of Women, Laws & Governance in Pakistan",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/gender-studies/status-women-pakistan.json"
+        },
+        {
+          "id": "gender-based-violence",
+          "title": "Gender-Based Violence & Case Studies",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/gender-studies/gender-based-violence.json"
+        },
+        {
+          "id": "past-papers",
+          "title": "Past Papers",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/gender-studies/past-papers.json"
+        }
+      ]
+    },
+    {
+      "id": "pashto",
+      "title": "Pashto",
+      "shortTitle": "Pashto",
+      "topics": [
+        {
+          "id": "history-origin",
+          "title": "Origin & Evolution of Pashto Language",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/pashto/history-origin.json"
+        },
+        {
+          "id": "classical-literature",
+          "title": "Classical Poetry & Prose (Roshani to Khushal & Rahman)",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/pashto/classical-literature.json"
+        },
+        {
+          "id": "modern-literature",
+          "title": "Modern Pashto Literature & Literary Movements",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/pashto/modern-literature.json"
+        },
+        {
+          "id": "grammar-proverbs",
+          "title": "Folk Literature, Proverbs & Pashtunwali",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/pashto/grammar-proverbs.json"
+        },
+        {
+          "id": "past-papers",
+          "title": "Past Papers",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/pashto/past-papers.json"
+        }
+      ]
+    },
+    {
+      "id": "islamic-history",
+      "title": "Islamic History & Culture",
+      "shortTitle": "Islamic History",
+      "topics": [
+        {
+          "id": "pre-islamic-seerah",
+          "title": "Pre-Islamic Arabia & Prophetic Era",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/islamic-history/pre-islamic-seerah.json"
+        },
+        {
+          "id": "khilafat-rashida",
+          "title": "Khilafat-e-Rashida & State Institutions",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/islamic-history/khilafat-rashida.json"
+        },
+        {
+          "id": "umayyad-abbasid-heritage",
+          "title": "Umayyad & Abbasid Caliphates",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/islamic-history/umayyad-abbasid-heritage.json"
+        },
+        {
+          "id": "muslim-spain-ottomans",
+          "title": "Muslims in Spain, North Africa & Ottomans",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/islamic-history/muslim-spain-ottomans.json"
+        },
+        {
+          "id": "islamic-renaissance",
+          "title": "Islamic Civilization, Sciences & Modern Revival",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/islamic-history/islamic-renaissance.json"
+        },
+        {
+          "id": "past-papers",
+          "title": "Past Papers",
+          "engineType": "fixed-mcq",
+          "dataPath": "/data/islamic-history/past-papers.json"
+        }
+      ]
+    }
+  ]
+}

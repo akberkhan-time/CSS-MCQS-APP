@@ -1,0 +1,25 @@
+{
+  "topicId": "sociological-theory",
+  "topicTitle": "Sociological Theory & Thinkers",
+  "sections": [
+    {
+      "subtopicId": "classical-founders",
+      "subtopicTitle": "Comte, Durkheim, Weber & Marx",
+      "items": [
+        {
+          "id": "soc-001",
+          "difficulty": "E",
+          "question": "Which sociologist introduced the concept of 'Anomie' (normlessness) in his classic study of division of labor and suicide?",
+          "options": [
+            "Émile Durkheim",
+            "Max Weber",
+            "Herbert Spencer",
+            "Talcott Parsons"
+          ],
+          "correctIndex": 0,
+          "explanation": "Durkheim analyzed anomie as a state of weakened social regulation during rapid economic or social upheaval."
+        }
+      ]
+    }
+  ]
+}

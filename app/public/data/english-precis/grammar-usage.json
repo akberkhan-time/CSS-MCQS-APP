@@ -1,0 +1,31 @@
+{
+  "topicId": "grammar-usage",
+  "topicTitle": "Grammar, Sentence Correction & Punctuation",
+  "sections": [
+    {
+      "subtopicId": "grammar-usage-core",
+      "subtopicTitle": "Core Concepts · Grammar, Sentence Correction & Punctuation",
+      "items": [
+        {
+          "id": "english-precis-grammar-usage-001",
+          "difficulty": "M",
+          "question": "[Starter · English (Precis & Composition)] Core syllabus bank initialized for 'Grammar, Sentence Correction & Punctuation'. Ready to populate subtopics and MCQs.",
+          "options": [
+            "Primary Syllabus Principle (Option A)",
+            "Alternative Concept (Option B)",
+            "Secondary Doctrine (Option C)",
+            "Contrasting Viewpoint (Option D)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Starter entry confirming 3-level hierarchy (English (Precis & Composition) → Grammar, Sentence Correction & Punctuation → Subtopics). Add more subtopics and items to /data/english-precis/grammar-usage.json.",
+          "option_explanations": [
+            "Correct: Matches the primary syllabus concept.",
+            "Incorrect: Refers to an alternative framework.",
+            "Incorrect: Secondary doctrinal distinction.",
+            "Incorrect: Contrasting theoretical position."
+          ]
+        }
+      ]
+    }
+  ]
+}

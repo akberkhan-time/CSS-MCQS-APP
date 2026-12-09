@@ -1,0 +1,28 @@
+{
+  "topicId": "climate-environment",
+  "topicTitle": "Climate Change & Environment",
+  "sections": [
+    {
+      "subtopicId": "climate-justice",
+      "subtopicTitle": "Climate Vulnerability & Adaptation",
+      "items": [
+        {
+          "id": "essay-clim-001",
+          "difficulty": "E",
+          "question": "Approximately what share of global greenhouse gas emissions does Pakistan contribute despite ranking among the top 10 most climate-vulnerable nations?",
+          "options": [
+            "Less than 1%",
+            "Around 7.5%",
+            "Nearly 14%",
+            "Over 20%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Pakistan emits under 1% of global GHGs yet faces acute glacial melt, monsoon flooding, and heatwaves—the core empirical anchor for 'Climate Justice' essays.",
+          "tags": {
+            "past_paper": "CSS 2023 Essay Theme"
+          }
+        }
+      ]
+    }
+  ]
+}

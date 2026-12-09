@@ -1,0 +1,25 @@
+{
+  "topicId": "foreign-policy",
+  "topicTitle": "Foreign Policy & Geo-Strategy",
+  "sections": [
+    {
+      "subtopicId": "water-diplomacy",
+      "subtopicTitle": "Indus Waters Treaty & Regional Ties",
+      "items": [
+        {
+          "id": "pak-fp-001",
+          "difficulty": "E",
+          "question": "Under the Indus Waters Treaty (1960), which three western rivers were allocated primarily to Pakistan?",
+          "options": [
+            "Indus, Jhelum, and Chenab",
+            "Ravi, Beas, and Sutlej",
+            "Indus, Ravi, and Sutlej",
+            "Jhelum, Chenab, and Beas"
+          ],
+          "correctIndex": 0,
+          "explanation": "Brokered by the World Bank on September 19, 1960, the treaty allocated the Western Rivers (Indus, Jhelum, Chenab) to Pakistan and Eastern Rivers (Ravi, Beas, Sutlej) to India."
+        }
+      ]
+    }
+  ]
+}

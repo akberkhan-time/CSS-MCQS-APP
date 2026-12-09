@@ -1,0 +1,31 @@
+{
+  "topicId": "precis-comprehension",
+  "topicTitle": "Precis Writing & Reading Comprehension",
+  "sections": [
+    {
+      "subtopicId": "precis-comprehension-core",
+      "subtopicTitle": "Core Concepts · Precis Writing & Reading Comprehension",
+      "items": [
+        {
+          "id": "english-precis-precis-comprehension-001",
+          "difficulty": "M",
+          "question": "[Starter · English (Precis & Composition)] Core syllabus bank initialized for 'Precis Writing & Reading Comprehension'. Ready to populate subtopics and MCQs.",
+          "options": [
+            "Primary Syllabus Principle (Option A)",
+            "Alternative Concept (Option B)",
+            "Secondary Doctrine (Option C)",
+            "Contrasting Viewpoint (Option D)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Starter entry confirming 3-level hierarchy (English (Precis & Composition) → Precis Writing & Reading Comprehension → Subtopics). Add more subtopics and items to /data/english-precis/precis-comprehension.json.",
+          "option_explanations": [
+            "Correct: Matches the primary syllabus concept.",
+            "Incorrect: Refers to an alternative framework.",
+            "Incorrect: Secondary doctrinal distinction.",
+            "Incorrect: Contrasting theoretical position."
+          ]
+        }
+      ]
+    }
+  ]
+}

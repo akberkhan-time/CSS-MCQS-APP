@@ -1,0 +1,25 @@
+{
+  "topicId": "gender-development",
+  "topicTitle": "Gender & Development in Pakistan",
+  "sections": [
+    {
+      "subtopicId": "wid-gad",
+      "subtopicTitle": "WID, GAD & Constitutional Safeguards",
+      "items": [
+        {
+          "id": "gen-002",
+          "difficulty": "M",
+          "question": "How does the Gender and Development (GAD) approach differ from Women in Development (WID)?",
+          "options": [
+            "GAD examines structural power relations between men and women rather than treating women in isolation",
+            "GAD focuses exclusively on microfinance projects for rural women",
+            "WID advocates dismantling all public development agencies",
+            "GAD rejects gender mainstreaming in national budgets"
+          ],
+          "correctIndex": 0,
+          "explanation": "Emerging in the 1980s, GAD shifted focus from integrating women into existing structures (WID) to transforming unequal gender relations."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+/* ============================================================================
+   THEME 2: WARM PAPER / KINDLE SEPIA (Eye-Comfort Daytime & Long Reading)
+   ============================================================================ */
+html[data-theme='sepia'] body {
+  background-color: #f3ecdc;
+  color: #2c2218;
+}
+html[data-theme='sepia'] .bg-white {
+  background-color: #fbf7ee !important;
+}
+html[data-theme='sepia'] .bg-slate-50,
+html[data-theme='sepia'] .bg-slate-50\/95,
+html[data-theme='sepia'] .bg-slate-50\/70,
+html[data-theme='sepia'] .bg-slate-100\/70 {
+  background-color: #f4ecdc !important;
+}
+html[data-theme='sepia'] .bg-slate-100,
+html[data-theme='sepia'] .bg-slate-200\/80 {
+  background-color: #ebe0ca !important;
+}
+html[data-theme='sepia'] .border-slate-200,
+html[data-theme='sepia'] .border-slate-200\/80,
+html[data-theme='sepia'] .border-slate-300,
+html[data-theme='sepia'] .border-slate-100 {
+  border-color: #dfd2b8 !important;
+}
+html[data-theme='sepia'] .text-slate-900,
+html[data-theme='sepia'] .text-slate-800 {
+  color: #2c2218 !important;
+}
+html[data-theme='sepia'] .text-slate-700,
+html[data-theme='sepia'] .text-slate-600 {
+  color: #544332 !important;
+}
+html[data-theme='sepia'] .text-slate-500,
+html[data-theme='sepia'] .text-slate-400 {
+  color: #7c6751 !important;
+}
+html[data-theme='sepia'] .bg-indigo-600 {
+  background-color: #9a5b13 !important;
+}
+html[data-theme='sepia'] .hover\:bg-indigo-700:hover {
+  background-color: #7c470d !important;
+}
+html[data-theme='sepia'] .bg-indigo-50,
+html[data-theme='sepia'] .bg-indigo-50\/70,
+html[data-theme='sepia'] .bg-indigo-50\/80,
+html[data-theme='sepia'] .bg-indigo-50\/90 {
+  background-color: #efe2c6 !important;
+}
+html[data-theme='sepia'] .text-indigo-600,
+html[data-theme='sepia'] .text-indigo-700,
+html[data-theme='sepia'] .text-indigo-800,
+html[data-theme='sepia'] .text-indigo-900,
+html[data-theme='sepia'] .text-indigo-950 {
+  color: #854d0e !important;
+}
+html[data-theme='sepia'] .border-indigo-600 {
+  border-color: #9a5b13 !important;
+}
+
+/* ============================================================================
+   THEME 3: NORDIC FROST (Cool Arctic Studio — Calm Low-Glare Focus)
+   ============================================================================ */
+html[data-theme='nord'] body {
+  background-color: #e5e9f0;
+  color: #2e3440;
+}
+html[data-theme='nord'] .bg-white {
+  background-color: #f4f6fa !important;
+}
+html[data-theme='nord'] .bg-slate-50,
+html[data-theme='nord'] .bg-slate-50\/95,
+html[data-theme='nord'] .bg-slate-50\/70,
+html[data-theme='nord'] .bg-slate-100\/70 {
+  background-color: #eceff4 !important;
+}
+html[data-theme='nord'] .bg-slate-100,
+html[data-theme='nord'] .bg-slate-200\/80 {
+  background-color: #e2e7f0 !important;
+}
+html[data-theme='nord'] .border-slate-200,
+html[data-theme='nord'] .border-slate-200\/80,
+html[data-theme='nord'] .border-slate-300,
+html[data-theme='nord'] .border-slate-100 {
+  border-color: #d2dae6 !important;
+}
+html[data-theme='nord'] .text-slate-900,
+html[data-theme='nord'] .text-slate-800 {
+  color: #2e3440 !important;
+}
+html[data-theme='nord'] .text-slate-700,
+html[data-theme='nord'] .text-slate-600 {
+  color: #3b4252 !important;
+}
+html[data-theme='nord'] .text-slate-500,
+html[data-theme='nord'] .text-slate-400 {
+  color: #5e6a82 !important;
+}
+html[data-theme='nord'] .bg-indigo-600 {
+  background-color: #4c709c !important;
+}
+html[data-theme='nord'] .hover\:bg-indigo-700:hover {
+  background-color: #3d5d85 !important;
+}
+html[data-theme='nord'] .bg-indigo-50,
+html[data-theme='nord'] .bg-indigo-50\/70,
+html[data-theme='nord'] .bg-indigo-50\/80,
+html[data-theme='nord'] .bg-indigo-50\/90 {
+  background-color: #dde5f0 !important;
+}
+html[data-theme='nord'] .text-indigo-600,
+html[data-theme='nord'] .text-indigo-700,
+html[data-theme='nord'] .text-indigo-800,
+html[data-theme='nord'] .text-indigo-900,
+html[data-theme='nord'] .text-indigo-950 {
+  color: #37577d !important;
+}
+html[data-theme='nord'] .border-indigo-600 {
+  border-color: #4c709c !important;
+}
+
+/* ============================================================================
+   THEME 5: OBSIDIAN AMOLED (Pitch-Black Night Mode — Zero Backlight Bleed)
+   ============================================================================ */
+html[data-theme='oled'] body {
+  background-color: #000000;
+  color: #f4f4f5;
+}
+html[data-theme='oled'] .dark\:bg-slate-950 {
+  background-color: #000000 !important;
+}
+html[data-theme='oled'] .dark\:bg-slate-900,
+html[data-theme='oled'] .dark\:bg-slate-900\/80 {
+  background-color: #09090b !important;
+}
+html[data-theme='oled'] .dark\:bg-slate-800,
+html[data-theme='oled'] .dark\:bg-slate-800\/80,
+html[data-theme='oled'] .dark\:bg-slate-800\/50 {
+  background-color: #141418 !important;
+}
+html[data-theme='oled'] .dark\:border-slate-800,
+html[data-theme='oled'] .dark\:border-slate-700,
+html[data-theme='oled'] .dark\:border-slate-700\/80 {
+  border-color: #242429 !important;
+}
+html[data-theme='oled'] .dark\:bg-indigo-950\/60,
+html[data-theme='oled'] .dark\:bg-indigo-950\/50,
+html[data-theme='oled'] .dark\:bg-indigo-950\/40 {
+  background-color: #171923 !important;
+}
+
+/* Print / Save PDF Isolation */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #print-study-guide,
+  #print-study-guide * {
+    visibility: visible !important;
+  }
+  #print-study-guide {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 16px !important;
+  }
+}

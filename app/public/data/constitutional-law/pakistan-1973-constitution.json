@@ -1,0 +1,31 @@
+{
+  "topicId": "pakistan-1973-constitution",
+  "topicTitle": "Constitution of Pakistan 1973 & Amendments",
+  "sections": [
+    {
+      "subtopicId": "pakistan-1973-constitution-core",
+      "subtopicTitle": "Core Concepts · Constitution of Pakistan 1973 & Amendments",
+      "items": [
+        {
+          "id": "constitutional-law-pakistan-1973-constitution-001",
+          "difficulty": "M",
+          "question": "[Starter · Constitutional Law] Core syllabus bank initialized for 'Constitution of Pakistan 1973 & Amendments'. Ready to populate subtopics and MCQs.",
+          "options": [
+            "Primary Syllabus Principle (Option A)",
+            "Alternative Concept (Option B)",
+            "Secondary Doctrine (Option C)",
+            "Contrasting Viewpoint (Option D)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Starter entry confirming 3-level hierarchy (Constitutional Law → Constitution of Pakistan 1973 & Amendments → Subtopics). Add more subtopics and items to /data/constitutional-law/pakistan-1973-constitution.json.",
+          "option_explanations": [
+            "Correct: Matches the primary syllabus concept.",
+            "Incorrect: Refers to an alternative framework.",
+            "Incorrect: Secondary doctrinal distinction.",
+            "Incorrect: Contrasting theoretical position."
+          ]
+        }
+      ]
+    }
+  ]
+}

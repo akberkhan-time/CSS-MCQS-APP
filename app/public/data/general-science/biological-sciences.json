@@ -1,0 +1,28 @@
+{
+  "topicId": "biological-sciences",
+  "topicTitle": "Biological Sciences",
+  "sections": [
+    {
+      "subtopicId": "human-physiology",
+      "subtopicTitle": "Cell Biology, Biomolecules & Health",
+      "items": [
+        {
+          "id": "gsa-bio-001",
+          "difficulty": "E",
+          "question": "Which fat-soluble vitamin is synthesized in human skin upon exposure to UVB sunlight and regulates calcium homeostasis?",
+          "options": [
+            "Vitamin D (Calciferol)",
+            "Vitamin C (Ascorbic Acid)",
+            "Vitamin B12 (Cobalamin)",
+            "Vitamin B1 (Thiamine)"
+          ],
+          "correctIndex": 0,
+          "explanation": "Vitamins A, D, E, and K are fat-soluble; Vitamin D is synthesized endogenously from 7-dehydrocholesterol under UVB exposure.",
+          "tags": {
+            "trick": "Fat-soluble = ADEK"
+          }
+        }
+      ]
+    }
+  ]
+}
