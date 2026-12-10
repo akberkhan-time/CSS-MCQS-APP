@@ -1,57 +1,83 @@
 {
-  "id": "criminology-pp-2026-019",
-  "difficulty": "medium",
-  "question": "In criminal jurisprudence, the M'Naghten Rule (1843) establishes the legal test for the:",
-  "options": [
-    "Exclusionary rule for illegally seized evidence",
-    "Doctrine of justifiable self-defense",
-    "Insanity defense",
-    "Transfer of juveniles to adult criminal court"
-  ],
-  "correctIndex": 2,
-  "explanation": "The M'Naghten Rule excuses criminal liability if, at the time of committing the act, the accused suffered from a defect of reason caused by a disease of the mind that prevented them from knowing the nature of the act or that it was wrong.",
-  "option_explanations": [
-    "The constitutional rule barring evidence obtained through unlawful searches from trial.",
-    "The legal justification permitting proportionate force to repel an imminent unlawful attack.",
-    "The classic cognitive 'right-from-wrong' legal standard for the insanity defense.",
-    "Judicial waiver procedures transferring serious juvenile offenders to adult jurisdiction."
-  ],
-  "option_tags": [
-    "Law/Treaty",
-    "Law/Treaty",
-    "Law/Treaty",
-    "Law/Treaty"
-  ],
-  "tags": {
-    "past_paper": "CSS 2026"
-  },
-  "extra": {
-    "syllabus_link": "Criminal Law & Jurisprudence",
-    "repeated_years": [],
-    "academic_definition": {
-      "term": "M'Naghten Standard (Cognitive Insanity Test)",
-      "definition": "A defendant is not guilty by reason of insanity if a disease of the mind prevented them from understanding the nature and quality of their physical act, or from knowing that the act was wrong.",
-      "source": "House of Lords Judges' Advisory Opinion (1843)"
-    },
-    "case_study": {
-      "title": "R v. Daniel M'Naghten",
-      "year": "1843",
-      "takeaway": "Daniel M'Naghten suffered paranoid delusions against British PM Robert Peel and fatally shot Peel's secretary, Edward Drummond; his acquittal by reason of insanity prompted Queen Victoria to demand a strict legal standard."
-    },
-    "legal_reference": [
-      "Section 84, Pakistan Penal Code (PPC) 1860 — Act of a person of unsound mind",
-      "Article 10-A, Constitution of Pakistan — Right to fair trial"
-    ],
-    "comparison": {
-      "versus": "Durham Rule (1954)",
-      "difference": "M'Naghten focuses strictly on cognitive awareness of right versus wrong, whereas the broader Durham Rule excuses any act that was the 'product of mental disease or defect'."
-    },
-    "example": "If a defendant suffering severe psychotic delusions believes they are squeezing a lemon rather than strangling a person, they fail to understand the nature of the act under M'Naghten.",
-    "key_facts": [
-      "Tests legal insanity at the exact moment of the offense, which is distinct from psychiatric diagnosis or competency to stand trial.",
-      "Burden of proving unsoundness of mind under Section 84 PPC rests on the defense."
-    ],
-    "memory_hook": "M'Naghten (1843) = Cognitive 'Right vs. Wrong' Test (Sec 84 PPC).",
-    "essay_angle": "Cite Section 84 PPC and the M'Naghten test when analyzing mental health reforms and forensic psychiatry gaps in Pakistan's criminal justice system."
-  }
+  "subjectId": "constitutional-law",
+  "topicId": "past-papers",
+  "sections": [
+    {
+      "subtopicId": "year-2024",
+      "subtopicTitle": "CSS 2024 Past Paper",
+      "items": [
+        {
+          "id": "constitutional-law-past-papers-year-2024-001",
+          "difficulty": "M",
+          "question": "Under which Article of the Constitution of Pakistan 1973 does the Supreme Court exercise original jurisdiction in matters of public importance involving Fundamental Rights?",
+          "options": [
+            "Article 184(3)",
+            "Article 199",
+            "Article 185",
+            "Article 186"
+          ],
+          "correctIndex": 0,
+          "explanation": "Article 184(3) empowers the Supreme Court to make an order of the nature mentioned in Article 199 if it considers that a question of public importance with reference to the enforcement of any Fundamental Rights is involved.",
+          "option_explanations": [
+            "Correct: Grants suo motu and original public-interest Fundamental Rights jurisdiction to the Supreme Court.",
+            "Incorrect: Confers writ jurisdiction upon the High Courts, not the Supreme Court.",
+            "Incorrect: Governs the appellate jurisdiction of the Supreme Court against High Court judgments.",
+            "Incorrect: Governs the advisory jurisdiction of the Supreme Court on references sent by the President."
+          ],
+          "option_tags": [
+            "SC Original Jurisdiction",
+            "High Court Writs",
+            "SC Appellate",
+            "SC Advisory"
+          ],
+          "tags": {
+            "past_paper": "CSS 2024",
+            "rule": "SC = Art. 184(3) | HC = Art. 199",
+            "confusables": "Art. 184(3) (Original) vs. Art. 185 (Appellate) vs. Art. 186 (Advisory)",
+            "trick": "184 comes before 199: Supreme Court sits above High Court."
+          },
+          "extra": {
+            "paper": "Constitutional Law (Objective Part-I)",
+            "syllabus_link": "Part-III: Constitution of Pakistan 1973 — Superior Judiciary & Writs",
+            "repeated_years": ["2017", "2020", "2024"],
+            "is_time_sensitive": false,
+            "as_of_year": "2026",
+            "fact_check_alert": "",
+            "legal_reference": [
+              "Article 184(3), Constitution of Pakistan 1973",
+              "Part II, Chapter 1 (Articles 8–28: Fundamental Rights)"
+            ],
+            "academic_definition": {
+              "term": "Public Interest Litigation (PIL)",
+              "definition": "Litigation initiated in a court of law for the enforcement of public or general interest where the rights of an affected class are at stake.",
+              "source": "Constitutional Jurisprudence of Pakistan"
+            },
+            "case_study": {
+              "title": "Benazir Bhutto v. Federation of Pakistan",
+              "year": "1988",
+              "takeaway": "Expanded Article 184(3) by relaxing strict locus standi rules to allow representative petitions for Fundamental Rights."
+            },
+            "comparison": {
+              "versus": "Article 184(3) vs. Article 199",
+              "difference": "Art. 184(3) requires BOTH public importance AND Fundamental Rights enforcement before the Supreme Court; Art. 199 allows High Courts to issue writs even for individual grievances without a nationwide public-importance threshold."
+            },
+            "statistics": [
+              "5 classical writs under Art. 199: Habeas Corpus, Mandamus, Prohibition, Certiorari, Quo Warranto"
+            ],
+            "historical_context": "Introduced in the 1973 Constitution to create a direct constitutional remedy at the apex court level without exhausting lower tiers.",
+            "example": "A petition challenging nationwide environmental degradation affecting citizens' right to life (Art. 9) invokes Art. 184(3).",
+            "scholarly_reference": [
+              "Hamid Khan — Constitutional and Political History of Pakistan"
+            ],
+            "key_facts": [
+              "Requires two cumulative conditions: (1) question of public importance, and (2) enforcement of Fundamental Rights.",
+              " regulated further by the Supreme Court (Practice and Procedure) Act 2023."
+            ],
+            "memory_hook": "1-8-4 = 1 Supreme Court for Fundamental Rights.",
+            "essay_angle": "Cite Article 184(3) when analyzing judicial activism versus parliamentary supremacy and trichotomy of powers in Pakistan."
+          }
+        }
+      ]
+    }
+  ]
 }
