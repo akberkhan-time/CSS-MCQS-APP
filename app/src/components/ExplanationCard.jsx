@@ -13,7 +13,7 @@ function getTermGloss(entry) {
   return entry.gloss || entry.meaning || '';
 }
 
-export default function ExplanationCard({ question }) {
+export default function ExplanationCard({ question, visibleFields = {} }) {
   if (!question) return null;
 
   const {
@@ -178,17 +178,17 @@ export default function ExplanationCard({ question }) {
           </div>
         )}
 
-        {explanation && (
+        {visibleFields.explanation !== false && explanation && (
           <div className="flex items-start gap-2.5 text-xs sm:text-[15px] font-medium text-slate-800 dark:text-slate-200 leading-relaxed px-0.5">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-1" />
             <p>{explanation}</p>
           </div>
         )}
 
-        <TagMetadataRenderer
+        {visibleFields.customTags !== false && (<TagMetadataRenderer
           tags={tags}
           excludeKeys={isVocab ? ['urdu_meaning', 'trick'] : []}
-        />
+        />)}
         <EnrichmentBlocks question={question} />
       </div>
     </div>

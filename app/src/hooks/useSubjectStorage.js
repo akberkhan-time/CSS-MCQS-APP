@@ -111,12 +111,15 @@ const DEFAULT_PREFS = {
   theme: 'daylight',
   fontSize: 'md',
   sidebarCollapsed: false,
+  rightSidebarCollapsed: false,
   showFooterBar: true,
   instantCheck: true,
   autoNext: false,
   shuffleOptions: false,
   showAnswer: false,
   showAllOptionsAnalysis: true,
+  autoNextMode: 'off',
+  showCheckButton: false,
   vocabModes: ['definitions', 'synonyms', 'antonyms'],
   vocabFocus: 'mixed',
   lastSubjectId: 'english-precis',
@@ -187,6 +190,12 @@ const storageAdapter = {
       merged.theme = normalizeThemeId(merged.theme);
       if (typeof merged.showFooterBar !== 'boolean') {
         merged.showFooterBar = true;
+      }
+      if (!['off', 'correct', 'always'].includes(merged.autoNextMode)) {
+        merged.autoNextMode = merged.autoNext === true ? 'correct' : 'off';
+      }
+      if (typeof merged.showCheckButton !== 'boolean') {
+        merged.showCheckButton = false;
       }
       if (!Array.isArray(merged.vocabModes) || merged.vocabModes.length === 0) {
         merged.vocabModes = ['definitions', 'synonyms', 'antonyms'];

@@ -3,10 +3,13 @@ import { ChevronRight } from 'lucide-react';
 import { normalizeTopicData } from './engines/index.js';
 import {
   useSubjectStorage,
-  readStoredNavigationPrefs
+  readStoredNavigationPrefs,
+  STUDY_NOTE_FIELD_OPTIONS,
+  DEFAULT_STUDY_NOTE_FIELDS
 } from './hooks/useSubjectStorage.js';
 import { useQuizEngine } from './hooks/useQuizEngine.js';
 import SubjectSidebar from './components/SubjectSidebar.jsx';
+import ControlSidebar from './components/ControlSidebar.jsx';
 import TopHeader from './components/TopHeader.jsx';
 import WorkspaceBar from './components/WorkspaceBar.jsx';
 import PracticeStage from './components/PracticeStage.jsx';
@@ -29,7 +32,8 @@ export default function App() {
   const [workspaceMode, setWorkspaceMode] = useState('practice');
   const [selectedSubtopics, setSelectedSubtopics] = useState([]);
   const [selectedDifficulties, setSelectedDifficulties] = useState([]);
-  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [mobileLeftSidebarOpen, setMobileLeftSidebarOpen] = useState(false);
+  const [mobileRightSidebarOpen, setMobileRightSidebarOpen] = useState(false);
 
   const [reviewModal, setReviewModal] = useState({ open: false, tab: 'review' });
   const [ladderOpen, setLadderOpen] = useState(false);
@@ -64,7 +68,6 @@ export default function App() {
     return [...(manifest.compulsory || []), ...(manifest.optional || [])];
   }, [manifest]);
 
-  // Validate stored subject & topic against manifest once loaded
   useEffect(() => {
     if (allSubjects.length === 0) return;
     const foundSubj =
@@ -234,6 +237,28 @@ export default function App() {
     [allQuestions, subjectState.answers]
   );
 
+  const solvedInFiltered = useMemo(
+    () =>
+      filteredQuestions.filter((q) => {
+        const key = q.answerKey || q.id;
+        return (
+          typeof subjectState.answers?.[key] === 'number' ||
+          typeof subjectState.answers?.[q.id] === 'number'
+        );
+      }).length,
+    [filteredQuestions, subjectState.answers]
+  );
+
+  const activeFilterCount = useMemo(() => {
+    const mergedFields = { ...DEFAULT_STUDY_NOTE_FIELDS, ...(prefs.studyNotesFields || {}) };
+    const disabledFields = STUDY_NOTE_FIELD_OPTIONS.some((f) => mergedFields[f.id] === false);
+    return (
+      (selectedSubtopics.length > 0 ? 1 : 0) +
+      (selectedDifficulties.length > 0 ? 1 : 0) +
+      (disabledFields ? 1 : 0)
+    );
+  }, [selectedSubtopics, selectedDifficulties, prefs.studyNotesFields]);
+
   const activeSubtopicCrumb = useMemo(() => {
     if (!Array.isArray(selectedSubtopics) || selectedSubtopics.length === 0) return null;
     if (selectedSubtopics.length === 1) {
@@ -294,58 +319,52 @@ export default function App() {
 
   return (
     <div className="h-[100dvh] h-screen flex overflow-hidden bg-slate-100/70 dark:bg-slate-950">
+      {/* Left Sidebar: Curriculum & Subjects */}
       <SubjectSidebar
         manifest={manifest}
         lastTopicBySubject={prefs.lastTopicBySubject}
         activeSubjectId={activeSubject?.id}
         activeTopicId={activeTopic?.id}
         onSelectTopic={handleSelectTopic}
-        mobileOpen={mobileSidebarOpen}
-        onCloseMobile={() => setMobileSidebarOpen(false)}
+        mobileOpen={mobileLeftSidebarOpen}
+        onCloseMobile={() => setMobileLeftSidebarOpen(false)}
         collapsed={Boolean(prefs.sidebarCollapsed)}
         onToggleCollapse={() => updatePref('sidebarCollapsed', !prefs.sidebarCollapsed)}
       />
 
+      {/* Center Workspace Column */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        {/* Static Top Header */}
+        {/* Slim 48px Top Header: Left Toggle + Logo | Center Study Timer | Right Toggle */}
         <TopHeader
-          allSubjects={allSubjects}
-          activeSubjectId={activeSubject?.id}
-          subjectTitle={activeSubject?.shortTitle || activeSubject?.title || 'Loading...'}
-          engineType={activeTopic?.engineType || 'fixed-mcq'}
           studySeconds={globalStudySeconds}
           onResetTimer={resetGlobalTimer}
-          prefs={prefs}
-          updatePref={updatePref}
-          isCurrentStarred={isCurrentStarred}
-          onToggleCurrentStar={() => currentQ && toggleStar(currentQ.id)}
-          onOpenMobileSidebar={() => setMobileSidebarOpen(true)}
-          onOpenCreateExam={() => setExamSetupOpen(true)}
-          onOpenLadder={() => setLadderOpen(true)}
-          onOpenReview={() => setReviewModal({ open: true, tab: 'review' })}
-          onOpenStats={() => setReviewModal({ open: true, tab: 'stats' })}
-          onPrintGuide={() => window.print()}
-          onDownloadBackup={downloadBackup}
-          onResetProgressByScope={resetProgressByScope}
-          mobileHidden={false}
-        />
-
-        {/* Static Workspace Bar (Above Top Narrow Divider Line) */}
-        <WorkspaceBar
+          leftSidebarCollapsed={Boolean(prefs.sidebarCollapsed)}
+          onToggleLeftSidebar={() => updatePref('sidebarCollapsed', !prefs.sidebarCollapsed)}
+          onOpenMobileLeftSidebar={() => setMobileLeftSidebarOpen(true)}
+          rightSidebarCollapsed={Boolean(prefs.rightSidebarCollapsed)}
+          onToggleRightSidebar={() =>
+            updatePref('rightSidebarCollapsed', !prefs.rightSidebarCollapsed)
+          }
+          onOpenMobileRightSidebar={() => setMobileRightSidebarOpen(true)}
+          activeFilterCount={activeFilterCount}
           workspaceMode={workspaceMode}
           onChangeMode={setWorkspaceMode}
-          subtopics={subtopics}
-          selectedSubtopics={selectedSubtopics}
-          onChangeSubtopics={setSelectedSubtopics}
-          selectedDifficulties={selectedDifficulties}
-          onChangeDifficulties={setSelectedDifficulties}
-          difficultyCounts={difficultyCounts}
           currentIndex={quiz.currentIndex}
           totalFiltered={filteredQuestions.length}
           onPrev={quiz.goPrev}
           onNext={quiz.goNext}
           onJumpTo={quiz.goToIndex}
-          mobileHidden={false}
+        />
+
+        {/* Desktop-Only Second Row Action Bar */}
+        <WorkspaceBar
+          workspaceMode={workspaceMode}
+          onChangeMode={setWorkspaceMode}
+          currentIndex={quiz.currentIndex}
+          totalFiltered={filteredQuestions.length}
+          onPrev={quiz.goPrev}
+          onNext={quiz.goNext}
+          onJumpTo={quiz.goToIndex}
         />
 
         {/* Independent Scrollable Question & Study Canvas */}
@@ -361,15 +380,15 @@ export default function App() {
               totalQuestions={filteredQuestions.length}
               displayedOptions={quiz.displayedOptions}
               savedOrigIdx={quiz.savedOrigIdx}
-              pendingSelection={quiz.pendingSelection}
               isAnswered={quiz.isAnswered}
               shouldRevealExplanation={quiz.shouldRevealExplanation}
               instantCheck={prefs.instantCheck}
-              showAllOptionsAnalysis={prefs.showAllOptionsAnalysis}
+              showCheckButton={Boolean(prefs.showCheckButton)}
+              visibleFields={prefs.studyNotesFields}
               isStarred={isCurrentStarred}
               noteText={currentQ ? subjectState.notes?.[currentQ.id] : ''}
               onSelectOption={quiz.selectOption}
-              onCommitPending={quiz.commitPendingSelection}
+              onRevealCurrent={quiz.revealCurrentQuestion}
               onToggleStar={toggleStar}
               onSaveNote={saveNote}
             />
@@ -386,31 +405,64 @@ export default function App() {
           )}
         </main>
 
-        {/* Permanently Static Bottom Status Bar Across All Devices (Below Bottom Narrow Line) */}
-        <footer className="h-7 bg-white border-t border-slate-200 dark:bg-slate-900 dark:border-slate-800 px-3 sm:px-5 flex items-center justify-between gap-3 shrink-0 text-[11px] select-none z-20">
-          <div className="flex items-center gap-1 min-w-0 font-bold text-slate-700 dark:text-slate-300 truncate">
-            <span className="truncate">
-              {activeSubject?.shortTitle || activeSubject?.title || 'Loading...'}
-            </span>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-            <span className="text-indigo-600 dark:text-indigo-400 truncate">
-              {activeTopic?.title || ''}
-            </span>
-            {activeSubtopicCrumb && (
-              <>
-                <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                <span className="text-slate-500 dark:text-slate-400 font-semibold truncate">
-                  {activeSubtopicCrumb}
-                </span>
-              </>
-            )}
-          </div>
+        {/* Bottom Narrow Status Bar */}
+        {prefs.showFooterBar !== false && (
+          <footer className="h-7 bg-white border-t border-slate-200 dark:bg-slate-900 dark:border-slate-800 px-3 sm:px-5 flex items-center justify-between gap-3 shrink-0 text-[11px] select-none z-20">
+            <div className="flex items-center gap-1 min-w-0 font-bold text-slate-700 dark:text-slate-300 truncate">
+              <span className="truncate">
+                {activeSubject?.shortTitle || activeSubject?.title || 'Loading...'}
+              </span>
+              <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+              <span className="text-indigo-600 dark:text-indigo-400 truncate">
+                {activeTopic?.title || ''}
+              </span>
+              {activeSubtopicCrumb && (
+                <>
+                  <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <span className="text-slate-500 dark:text-slate-400 font-semibold truncate">
+                    {activeSubtopicCrumb}
+                  </span>
+                </>
+              )}
+            </div>
 
-          <div className="inline-flex items-center px-2 py-0.2 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200/80 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60 shrink-0 tabular-nums">
-            {solvedInTopic}/{allQuestions.length} Solved
-          </div>
-        </footer>
+            <div className="inline-flex items-center px-2 py-0.2 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200/80 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60 shrink-0 tabular-nums">
+              {solvedInTopic}/{allQuestions.length} Solved
+            </div>
+          </footer>
+        )}
       </div>
+
+      {/* Right Sidebar: Filters, Show Fields, Practice Options, Themes & Tools */}
+      <ControlSidebar
+        allSubjects={allSubjects}
+        activeSubjectId={activeSubject?.id}
+        subjectTitle={activeSubject?.shortTitle || activeSubject?.title || 'Loading...'}
+        engineType={activeTopic?.engineType || 'fixed-mcq'}
+        prefs={prefs}
+        updatePref={updatePref}
+        subtopics={subtopics}
+        selectedSubtopics={selectedSubtopics}
+        onChangeSubtopics={setSelectedSubtopics}
+        selectedDifficulties={selectedDifficulties}
+        onChangeDifficulties={setSelectedDifficulties}
+        difficultyCounts={difficultyCounts}
+        isCurrentStarred={isCurrentStarred}
+        onToggleCurrentStar={() => currentQ && toggleStar(currentQ.id)}
+        onOpenCreateExam={() => setExamSetupOpen(true)}
+        onOpenLadder={() => setLadderOpen(true)}
+        onOpenReview={() => setReviewModal({ open: true, tab: 'review' })}
+        onOpenStats={() => setReviewModal({ open: true, tab: 'stats' })}
+        onPrintGuide={() => window.print()}
+        onDownloadBackup={downloadBackup}
+        onResetProgressByScope={resetProgressByScope}
+        mobileOpen={mobileRightSidebarOpen}
+        onCloseMobile={() => setMobileRightSidebarOpen(false)}
+        collapsed={Boolean(prefs.rightSidebarCollapsed)}
+        onToggleCollapse={() =>
+          updatePref('rightSidebarCollapsed', !prefs.rightSidebarCollapsed)
+        }
+      />
 
       <ReviewWorkspaceModal
         isOpen={reviewModal.open}

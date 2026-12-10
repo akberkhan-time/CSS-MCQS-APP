@@ -1,8 +1,8 @@
 import React, { useMemo } from 'react';
-import { Star, Check, X, StickyNote, FileText, BookOpenCheck, Sparkles } from 'lucide-react';
+import { Star, Check, X, StickyNote, FileText, BookOpenCheck, Sparkles, Eye } from 'lucide-react';
 import ExplanationCard from './ExplanationCard.jsx';
-import TagMetadataRenderer from './TagMetadataRenderer.jsx';
 import EnrichmentBlocks, { hasEnrichmentData } from './EnrichmentBlocks.jsx';
+import TagMetadataRenderer from './TagMetadataRenderer.jsx';
 import { buildParsedOptions } from '../utils/optionParser.js';
 
 const DIFFICULTY_BADGES = {
@@ -31,15 +31,15 @@ export default function PracticeStage({
   totalQuestions,
   displayedOptions = [],
   savedOrigIdx,
-  pendingSelection,
   isAnswered,
   shouldRevealExplanation,
   instantCheck,
-  showAllOptionsAnalysis = true,
+  showCheckButton = false,
+  visibleFields = {},
   isStarred,
   noteText,
   onSelectOption,
-  onCommitPending,
+  onRevealCurrent,
   onToggleStar,
   onSaveNote
 }) {
@@ -56,7 +56,6 @@ export default function PracticeStage({
   }
 
   const diffBadge = DIFFICULTY_BADGES[question.difficulty] || DIFFICULTY_BADGES.M;
-  const activeSelectedOrigIdx = isAnswered ? savedOrigIdx : pendingSelection;
   const promptText = question.prompt || question.question || '';
   const isVocabItem = question.studyRecord?.type === 'vocab';
   const pastPaperBadge = question.tags?.past_paper;
@@ -68,6 +67,10 @@ export default function PracticeStage({
         ([k, v]) => k !== 'past_paper' && v !== null && v !== undefined && String(v).trim() !== ''
       )
   );
+
+  const showHolistic = visibleFields.holisticNote !== false && Boolean(question.holisticNote);
+  const showExplanation = visibleFields.explanation !== false && Boolean(question.explanation);
+  const showTags = visibleFields.customTags !== false && hasCustomTags;
 
   return (
     <div className="max-w-4xl mx-auto px-3 sm:px-6 py-3 sm:py-4">
@@ -114,16 +117,16 @@ export default function PracticeStage({
           </button>
         </div>
 
-        {/* Question Prompt (Supports both Vocab `prompt` and Fixed MCQ `question`) */}
+        {/* Question Prompt */}
         <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug mb-4">
           {promptText}
         </h2>
 
-        {/* 2x2 Options Grid with Inline Option Analysis & Option Tags */}
+        {/* 2x2 Options Grid with Non-Squeezing Option Tag Strip */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {displayedOptions.map((opt, idx) => {
             const isCorrectOpt = opt.origIdx === question.correctIndex;
-            const isChosenOpt = activeSelectedOrigIdx === opt.origIdx;
+            const isChosenOpt = savedOrigIdx === opt.origIdx;
             const parsed = parsedByOrigIdx?.[opt.origIdx];
             const rawOptExp = question.option_explanations?.[opt.origIdx];
             const optTag = question.option_tags?.[opt.origIdx];
@@ -155,70 +158,77 @@ export default function PracticeStage({
               }
             } else if (isChosenOpt) {
               cardStyle =
-                'border-indigo-600 bg-indigo-50/80 text-indigo-950 dark:border-indigo-500 dark:bg-indigo-950/45 dark:text-indigo-100';
+                'border-indigo-600 bg-indigo-50/85 text-indigo-950 dark:border-indigo-500 dark:bg-indigo-950/50 dark:text-indigo-100 ring-1 ring-indigo-500/30';
               badgeStyle = 'bg-indigo-600 border-indigo-600 text-white';
             }
 
             const hasInlineGloss =
               shouldRevealExplanation &&
-              showAllOptionsAnalysis !== false &&
+              visibleFields.answer !== false &&
               Boolean(glossTerm || glossText);
 
             return (
               <button
                 key={`${question.id}-opt-${opt.origIdx}`}
                 type="button"
-                disabled={isAnswered}
+                disabled={shouldRevealExplanation}
                 onClick={() => onSelectOption(opt.origIdx)}
                 className={`flex flex-col justify-between p-3 sm:p-3.5 rounded-xl border text-left transition-all ${cardStyle} ${
-                  isAnswered ? 'cursor-default' : 'cursor-pointer'
+                  shouldRevealExplanation ? 'cursor-default' : 'cursor-pointer'
                 }`}
               >
-                {/* Top Row: Letter/Check Badge + Option Text + Category Tag + Status Pill */}
-                <div className="flex items-start justify-between gap-2 w-full">
-                  <div className="flex items-start gap-2.5 min-w-0">
-                    <span
-                      className={`w-6 h-6 rounded-md border text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5 ${badgeStyle}`}
-                    >
-                      {shouldRevealExplanation && isCorrectOpt ? (
-                        <Check className="w-3.5 h-3.5 stroke-[3]" />
-                      ) : shouldRevealExplanation && isChosenOpt && !isCorrectOpt ? (
-                        <X className="w-3.5 h-3.5 stroke-[3]" />
-                      ) : (
-                        OPTION_LETTERS[idx] || idx + 1
-                      )}
-                    </span>
-                    <span className="text-sm sm:text-[15px] font-semibold leading-snug">
-                      {opt.text}
-                    </span>
-                  </div>
-
-                  {shouldRevealExplanation && (
-                    <div className="flex flex-wrap items-center justify-end gap-1 shrink-0">
-                      {optTag && (
-                        <span className="text-[9px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded bg-white/80 text-slate-600 border border-slate-200 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-700">
-                          {optTag}
-                        </span>
-                      )}
-                      <span
-                        className={`text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${
-                          isCorrectOpt
-                            ? 'bg-emerald-600 text-white'
-                            : isChosenOpt
-                            ? 'bg-rose-600 text-white'
-                            : 'bg-slate-200/80 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
-                        }`}
-                      >
-                        {isCorrectOpt ? 'Correct' : isChosenOpt ? 'Your Choice' : 'Incorrect'}
-                      </span>
-                    </div>
-                  )}
+                {/* Row 1: Full-Width Option Content (Never Squeezed by Status/Tag Badges) */}
+                <div className="flex items-start gap-2.5 w-full">
+                  <span
+                    className={`w-6 h-6 rounded-md border text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5 ${badgeStyle}`}
+                  >
+                    {shouldRevealExplanation && isCorrectOpt ? (
+                      <Check className="w-3.5 h-3.5 stroke-[3]" />
+                    ) : shouldRevealExplanation && isChosenOpt && !isCorrectOpt ? (
+                      <X className="w-3.5 h-3.5 stroke-[3]" />
+                    ) : (
+                      OPTION_LETTERS[idx] || idx + 1
+                    )}
+                  </span>
+                  <span className="flex-1 min-w-0 text-sm sm:text-[15px] font-semibold leading-snug break-words">
+                    {opt.text}
+                  </span>
                 </div>
 
-                {/* Bottom Row: Inline Option Analysis inside the same option box */}
+                {/* Row 2: Dedicated Low-Profile Status & Option Tag Strip */}
+                {(shouldRevealExplanation || isChosenOpt) && (
+                  <div className="pl-8 mt-1.5 flex flex-wrap items-center gap-1.5 w-full">
+                    {shouldRevealExplanation ? (
+                      <>
+                        <span
+                          className={`text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md ${
+                            isCorrectOpt
+                              ? 'bg-emerald-600 text-white'
+                              : isChosenOpt
+                              ? 'bg-rose-600 text-white'
+                              : 'bg-slate-200/90 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+                          }`}
+                        >
+                          {isCorrectOpt ? 'Correct' : isChosenOpt ? 'Your Choice' : 'Incorrect'}
+                        </span>
+                        {optTag && (
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white/85 text-slate-600 border border-slate-200/90 dark:bg-slate-900/90 dark:text-slate-300 dark:border-slate-700">
+                            {optTag}
+                          </span>
+                        )}
+                      </>
+                    ) : (
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-indigo-600 text-white">
+                        Saved Choice
+                      </span>
+                    )}
+                  </div>
+                )}
+
+                {/* Row 3: Inline Option Analysis inside the same option box */}
                 {hasInlineGloss && (
                   <div
-                    className={`mt-2.5 pt-2 border-t ${dividerStyle} pl-8 text-xs leading-relaxed w-full`}
+                    className={`mt-2 pt-2 border-t ${dividerStyle} pl-8 text-xs leading-relaxed w-full`}
                   >
                     {glossTerm && (
                       <span
@@ -251,15 +261,16 @@ export default function PracticeStage({
           })}
         </div>
 
-        {/* Manual Submit Button when Instant Check is OFF */}
-        {!instantCheck && !isAnswered && typeof pendingSelection === 'number' && (
+        {/* Optional Manual Check Answer Button (Controlled in Options -> Show Check Answer Button) */}
+        {!instantCheck && isAnswered && !shouldRevealExplanation && showCheckButton && (
           <div className="mt-4 flex justify-end">
             <button
               type="button"
-              onClick={onCommitPending}
-              className="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-xs"
+              onClick={onRevealCurrent}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 shadow-xs transition-colors"
             >
-              Check Selected Answer
+              <Eye className="w-4 h-4" />
+              <span>Check Answer</span>
             </button>
           </div>
         )}
@@ -267,37 +278,36 @@ export default function PracticeStage({
         {/* Structured Explanation, Custom Tags & Enrichment Cards */}
         {shouldRevealExplanation && (
           isVocabItem ? (
-            <ExplanationCard question={question} />
+            <ExplanationCard question={question} visibleFields={visibleFields} />
           ) : (
-            (Boolean(question.explanation) ||
-              Boolean(question.holisticNote) ||
-              hasCustomTags ||
-              hasEnrichedContent) && (
+            (showHolistic || showExplanation || showTags || hasEnrichedContent) && (
               <div className="mt-4 pt-4 border-t border-slate-200/80 dark:border-slate-800 space-y-3">
                 <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                   <BookOpenCheck className="w-4 h-4" />
                   <span>Concept Analysis & Revision</span>
                 </div>
 
-                {question.holisticNote && (
+                {showHolistic && (
                   <div className="flex items-start gap-2.5 rounded-xl bg-amber-50/90 border border-amber-200/90 dark:bg-amber-950/40 dark:border-amber-800/70 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-amber-950 dark:text-amber-200 leading-relaxed">
                     <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                     <p>{question.holisticNote}</p>
                   </div>
                 )}
 
-                {question.explanation && (
+                {showExplanation && (
                   <p className="text-sm sm:text-[15px] font-medium text-slate-800 dark:text-slate-200 leading-relaxed">
                     {question.explanation}
                   </p>
                 )}
 
-                <TagMetadataRenderer
-                  tags={question.tags}
-                  excludeKeys={['past_paper']}
-                />
+                {showTags && (
+                  <TagMetadataRenderer
+                    tags={question.tags}
+                    excludeKeys={['past_paper']}
+                  />
+                )}
 
-                <EnrichmentBlocks question={question} />
+                <EnrichmentBlocks question={question} visibleFields={visibleFields} />
               </div>
             )
           )

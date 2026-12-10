@@ -176,7 +176,7 @@ export default function SubjectSidebar({
 
   const expandedSidebarContent = (
     <aside className="flex flex-col h-full w-[272px] min-w-[272px] max-w-[272px] bg-white border-r border-slate-200 dark:bg-slate-900 dark:border-slate-800 select-none overflow-x-hidden">
-      <div className="flex items-center justify-between px-4 h-14 border-b border-slate-200 dark:border-slate-800 shrink-0">
+      <div className="flex items-center justify-between px-4 h-12 border-b border-slate-200 dark:border-slate-800 shrink-0">
         <div className="flex items-center gap-2 min-w-0">
           <Library className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
           <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200 truncate">
@@ -188,7 +188,7 @@ export default function SubjectSidebar({
           <button
             type="button"
             onClick={onToggleCollapse}
-            className="hidden md:inline-flex p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white transition-colors shrink-0"
+            className="hidden lg:inline-flex p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white transition-colors shrink-0"
             title="Collapse to Subject Initials Rail"
             aria-label="Collapse Sidebar"
           >
@@ -200,7 +200,7 @@ export default function SubjectSidebar({
           <button
             type="button"
             onClick={onCloseMobile}
-            className="md:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
+            className="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0"
             aria-label="Close navigation"
           >
             <X className="w-4 h-4" />
@@ -222,7 +222,7 @@ export default function SubjectSidebar({
 
   const collapsedRailContent = (
     <aside className="flex flex-col items-center h-full w-16 min-w-[64px] max-w-[64px] bg-white border-r border-slate-200 dark:bg-slate-900 dark:border-slate-800 select-none overflow-x-hidden">
-      <div className="w-full h-14 flex items-center justify-center border-b border-slate-200 dark:border-slate-800 shrink-0">
+      <div className="w-full h-12 flex items-center justify-center border-b border-slate-200 dark:border-slate-800 shrink-0">
         <button
           type="button"
           onClick={onToggleCollapse}
@@ -252,12 +252,12 @@ export default function SubjectSidebar({
 
   return (
     <>
-      <div className="hidden md:block shrink-0 h-full">
+      <div className="hidden lg:block shrink-0 h-full">
         {collapsed ? collapsedRailContent : expandedSidebarContent}
       </div>
 
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 md:hidden flex">
+        <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
             className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"
             onClick={onCloseMobile}

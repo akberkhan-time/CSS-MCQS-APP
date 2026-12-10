@@ -22,16 +22,20 @@ function seededShuffle(items, seedStr) {
 
 export function useQuizEngine({ questions = [], subjectState, prefs, recordAnswer }) {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [pendingSelection, setPendingSelection] = useState(null);
+  const [revealedMap, setRevealedMap] = useState({});
   const autoNextTimerRef = useRef(null);
 
   useEffect(() => {
     setCurrentIndex(0);
-    setPendingSelection(null);
   }, [questions]);
 
   useEffect(() => {
-    setPendingSelection(null);
+    if (!subjectState?.answers || Object.keys(subjectState.answers).length === 0) {
+      setRevealedMap({});
+    }
+  }, [subjectState?.answers, subjectState?.sessionSeed]);
+
+  useEffect(() => {
     if (autoNextTimerRef.current) {
       clearTimeout(autoNextTimerRef.current);
       autoNextTimerRef.current = null;
@@ -69,7 +73,10 @@ export function useQuizEngine({ questions = [], subjectState, prefs, recordAnswe
   const savedOrigIdx = typeof savedRaw === 'number' ? savedRaw : null;
 
   const isAnswered = savedOrigIdx !== null;
-  const shouldRevealExplanation = isAnswered || Boolean(prefs?.showAnswer);
+  const instantCheckEnabled = prefs?.instantCheck !== false;
+  const isManuallyRevealed = Boolean(answerKey && revealedMap[answerKey]);
+  const shouldRevealExplanation =
+    Boolean(prefs?.showAnswer) || (isAnswered && (instantCheckEnabled || isManuallyRevealed));
 
   const goPrev = useCallback(() => {
     setCurrentIndex((idx) => Math.max(0, idx - 1));
@@ -90,57 +97,57 @@ export function useQuizEngine({ questions = [], subjectState, prefs, recordAnswe
     [questions.length]
   );
 
-  const commitAnswer = useCallback(
-    (origIdx) => {
-      if (!currentQuestion || typeof origIdx !== 'number') return;
-      const key = currentQuestion.answerKey || currentQuestion.id;
-      recordAnswer(key, origIdx);
-      setPendingSelection(null);
-
-      if (
-        prefs?.autoNext &&
-        origIdx === currentQuestion.correctIndex &&
-        currentIndex < questions.length - 1
-      ) {
-        if (autoNextTimerRef.current) clearTimeout(autoNextTimerRef.current);
-        autoNextTimerRef.current = setTimeout(() => {
-          setCurrentIndex((prev) => Math.min(questions.length - 1, prev + 1));
-        }, 650);
-      }
-    },
-    [currentQuestion, recordAnswer, prefs?.autoNext, currentIndex, questions.length]
-  );
-
   const selectOption = useCallback(
     (origIdx) => {
-      if (!currentQuestion || isAnswered) return;
-      if (prefs?.instantCheck !== false) {
-        commitAnswer(origIdx);
-      } else {
-        setPendingSelection(origIdx);
+      if (!currentQuestion || typeof origIdx !== 'number') return;
+      if (shouldRevealExplanation) return;
+
+      const key = currentQuestion.answerKey || currentQuestion.id;
+      recordAnswer(key, origIdx);
+
+      const resolvedAutoNext =
+        prefs?.autoNextMode || (prefs?.autoNext === true ? 'correct' : 'off');
+      const isCorrect = origIdx === currentQuestion.correctIndex;
+      const shouldAdvance =
+        currentIndex < questions.length - 1 &&
+        (resolvedAutoNext === 'always' || (resolvedAutoNext === 'correct' && isCorrect));
+
+      if (shouldAdvance) {
+        if (autoNextTimerRef.current) clearTimeout(autoNextTimerRef.current);
+        const delayMs = instantCheckEnabled ? 950 : 650;
+        autoNextTimerRef.current = setTimeout(() => {
+          setCurrentIndex((prev) => Math.min(questions.length - 1, prev + 1));
+        }, delayMs);
       }
     },
-    [currentQuestion, isAnswered, prefs?.instantCheck, commitAnswer]
+    [
+      currentQuestion,
+      shouldRevealExplanation,
+      recordAnswer,
+      prefs?.autoNextMode,
+      prefs?.autoNext,
+      instantCheckEnabled,
+      currentIndex,
+      questions.length
+    ]
   );
 
-  const commitPendingSelection = useCallback(() => {
-    if (pendingSelection !== null) {
-      commitAnswer(pendingSelection);
-    }
-  }, [pendingSelection, commitAnswer]);
+  const revealCurrentQuestion = useCallback(() => {
+    if (!answerKey) return;
+    setRevealedMap((prev) => ({ ...prev, [answerKey]: true }));
+  }, [answerKey]);
 
   return {
     currentIndex,
     currentQuestion,
     displayedOptions,
     savedOrigIdx,
-    pendingSelection,
     isAnswered,
     shouldRevealExplanation,
     goPrev,
     goNext,
     goToIndex,
     selectOption,
-    commitPendingSelection
+    revealCurrentQuestion
   };
 }
