@@ -8,6 +8,7 @@ import {
   DEFAULT_STUDY_NOTE_FIELDS
 } from './hooks/useSubjectStorage.js';
 import { useQuizEngine } from './hooks/useQuizEngine.js';
+import { useFullscreen } from './hooks/useFullscreen.js';
 import SubjectSidebar from './components/SubjectSidebar.jsx';
 import ControlSidebar from './components/ControlSidebar.jsx';
 import TopHeader from './components/TopHeader.jsx';
@@ -15,7 +16,7 @@ import WorkspaceBar from './components/WorkspaceBar.jsx';
 import PracticeStage from './components/PracticeStage.jsx';
 import StudyNotesView from './components/StudyNotesView.jsx';
 import ReviewWorkspaceModal from './components/ReviewWorkspaceModal.jsx';
-import VocabLadderModal from './components/VocabLadderModal.jsx';
+import RapidDrillModal from './components/RapidDrillModal.jsx';
 import PrintStudyGuide from './components/PrintStudyGuide.jsx';
 import ExamSetupModal from './exam/ExamSetupModal.jsx';
 import ExamRunnerView from './exam/ExamRunnerView.jsx';
@@ -36,10 +37,11 @@ export default function App() {
   const [mobileRightSidebarOpen, setMobileRightSidebarOpen] = useState(false);
 
   const [reviewModal, setReviewModal] = useState({ open: false, tab: 'review' });
-  const [ladderOpen, setLadderOpen] = useState(false);
+  const [rapidDrillOpen, setRapidDrillOpen] = useState(false);
   const [examSetupOpen, setExamSetupOpen] = useState(false);
   const [activeExamSession, setActiveExamSession] = useState(null);
   const [examResult, setExamResult] = useState(null);
+  const { isFullscreen, isImmersiveFallback, toggleFullscreen } = useFullscreen();
 
   const {
     prefs,
@@ -341,19 +343,15 @@ export default function App() {
           onOpenMobileLeftSidebar={() => setMobileLeftSidebarOpen(true)}
           onOpenMobileRightSidebar={() => setMobileRightSidebarOpen(true)}
           activeFilterCount={activeFilterCount}
-          workspaceMode={workspaceMode}
-          onChangeMode={setWorkspaceMode}
-          currentIndex={quiz.currentIndex}
-          totalFiltered={filteredQuestions.length}
-          onPrev={quiz.goPrev}
-          onNext={quiz.goNext}
-          onJumpTo={quiz.goToIndex}
+          isFullscreen={isFullscreen}
+          onToggleFullscreen={toggleFullscreen}
         />
 
         {/* Desktop-Only Second Row Action Bar */}
         <WorkspaceBar
           workspaceMode={workspaceMode}
           onChangeMode={setWorkspaceMode}
+          onOpenRapidDrill={() => setRapidDrillOpen(true)}
           currentIndex={quiz.currentIndex}
           totalFiltered={filteredQuestions.length}
           onPrev={quiz.goPrev}
@@ -362,7 +360,7 @@ export default function App() {
         />
 
         {/* Independent Scrollable Question & Study Canvas */}
-        <main className="flex-1 overflow-y-auto overscroll-contain">
+        <main className="study-scale-area flex-1 min-w-0 overflow-y-auto overflow-x-hidden overscroll-contain">
           {loadingTopic ? (
             <div className="max-w-3xl mx-auto my-12 p-8 text-center text-sm font-semibold text-slate-500">
               Loading topic bank...
@@ -400,7 +398,7 @@ export default function App() {
         </main>
 
         {/* Bottom Narrow Status Bar */}
-        {prefs.showFooterBar !== false && (
+        {prefs.showFooterBar !== false && !isImmersiveFallback && (
           <footer className="h-7 bg-white border-t border-slate-200 dark:bg-slate-900 dark:border-slate-800 px-3 sm:px-5 flex items-center justify-between gap-3 shrink-0 text-[11px] select-none z-20">
             <div className="flex items-center gap-1 min-w-0 font-bold text-slate-700 dark:text-slate-300 truncate">
               <span className="truncate">
@@ -444,7 +442,6 @@ export default function App() {
         isCurrentStarred={isCurrentStarred}
         onToggleCurrentStar={() => currentQ && toggleStar(currentQ.id)}
         onOpenCreateExam={() => setExamSetupOpen(true)}
-        onOpenLadder={() => setLadderOpen(true)}
         onOpenReview={() => setReviewModal({ open: true, tab: 'review' })}
         onOpenStats={() => setReviewModal({ open: true, tab: 'stats' })}
         onPrintGuide={() => window.print()}
@@ -473,11 +470,19 @@ export default function App() {
           quiz.goToIndex(idx);
         }}
       />
-
-      <VocabLadderModal
-        isOpen={ladderOpen}
-        onClose={() => setLadderOpen(false)}
-        questions={allQuestions}
+      <RapidDrillModal
+        isOpen={rapidDrillOpen}
+        onClose={() => setRapidDrillOpen(false)}
+        subjectId={activeSubjectId}
+        subjectTitle={activeSubject?.title || ''}
+        topicId={activeTopicId}
+        topicTitle={activeTopic?.title || ''}
+        engineType={activeTopic?.engineType || 'fixed-mcq'}
+        rawTopicJson={rawTopicJson}
+        filteredQuestions={filteredQuestions}
+        vocabModes={prefs.vocabModes}
+        starredMap={subjectState.starred}
+        onToggleStar={toggleStar}
       />
 
       <ExamSetupModal

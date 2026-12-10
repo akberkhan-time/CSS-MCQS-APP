@@ -5,11 +5,11 @@ const SUBJECT_KEY_PREFIX = 'css_prep_v06_subj_';
 const GLOBAL_TIMER_KEY = 'css_prep_v07_global_timer';
 
 const FONT_SIZE_PX = {
-  xs: '15px',
-  sm: '16px',
-  md: '17px',
-  lg: '18.5px',
-  xl: '20px'
+  md: '16px',
+  lg: '17.25px',
+  xl: '18.5px',
+  '2xl': '20px',
+  '3xl': '21.5px'
 };
 
 export const STUDY_NOTE_FIELD_OPTIONS = [
@@ -296,13 +296,15 @@ export function useSubjectStorage(activeSubjectId) {
     const resolvedTheme = normalizeThemeId(prefs.theme);
     const meta = THEME_OPTIONS.find((t) => t.id === resolvedTheme) || THEME_OPTIONS[0];
 
+    const resolvedFontKey = FONT_SIZE_PX[prefs.fontSize] ? prefs.fontSize : 'md';
     root.dataset.theme = resolvedTheme;
+    root.dataset.fontSize = resolvedFontKey;
     if (meta.isDark) {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
     }
-    root.style.fontSize = FONT_SIZE_PX[prefs.fontSize] || '17px';
+    root.style.fontSize = FONT_SIZE_PX[resolvedFontKey];
     storageAdapter.writePrefs({ ...prefs, theme: resolvedTheme });
   }, [prefs]);
 

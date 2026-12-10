@@ -308,7 +308,7 @@ export default function StudyNotesView({
 
                 {/* Subtopic Cards */}
                 {!isCollapsed && (
-                  <div className="p-3 sm:p-4 space-y-3.5">
+                  <div className="p-3 sm:p-4 space-y-5">
                     {section.items.map((q, idx) => {
                       const isStarred = Boolean(starredMap[q.id]);
                       const isVocab = q.studyRecord?.type === 'vocab';
@@ -322,10 +322,10 @@ export default function StudyNotesView({
                         return (
                           <article
                             key={q.id}
-                            className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-2xs p-4 sm:p-5 space-y-3.5"
+                            className="study-note-card rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-700 border-l-4 border-l-indigo-600 dark:border-l-indigo-400 p-4 sm:p-5 space-y-3.5 min-w-0 overflow-hidden"
                           >
                             {/* Vocab Header: Headword + POS + Meaning + Urdu Meaning + Memory Trick */}
-                            <div className="flex flex-wrap items-start justify-between gap-2.5 pb-3 border-b border-slate-100 dark:border-slate-800">
+                            <div className="study-note-header -mx-4 -mt-4 sm:-mx-5 sm:-mt-5 px-4 sm:px-5 py-3 mb-1 bg-indigo-50/75 dark:bg-slate-800/85 border-b border-indigo-200/90 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2.5">
                               <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                                 <span className="text-xs font-mono font-extrabold text-indigo-600 dark:text-indigo-400">
                                   {idx + 1}.
@@ -391,7 +391,7 @@ export default function StudyNotesView({
                             {/* Side-by-Side Synonyms & Antonyms Cards with Glosses */}
                             {(rec.synonyms?.length > 0 || rec.antonyms?.length > 0) && (
                               <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                                <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/30 dark:border-emerald-900/50 dark:bg-emerald-950/20 p-3.5 space-y-2">
+                                <div className="rounded-xl border border-emerald-300 bg-emerald-50/45 dark:border-emerald-800/80 dark:bg-emerald-950/25 p-3.5 space-y-2">
                                   <div className="flex items-center justify-between">
                                     <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                                       Synonyms
@@ -408,7 +408,7 @@ export default function StudyNotesView({
                                         return (
                                           <span
                                             key={sIdx}
-                                            className="inline-flex items-baseline gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-emerald-200/90 dark:border-emerald-800/70 text-xs shadow-2xs"
+                                            className="inline-flex items-baseline gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-emerald-300 dark:border-emerald-700 text-xs"
                                           >
                                             <strong className="font-extrabold text-emerald-800 dark:text-emerald-300">
                                               {word}
@@ -427,7 +427,7 @@ export default function StudyNotesView({
                                   )}
                                 </div>
 
-                                <div className="rounded-xl border border-rose-200/80 bg-rose-50/30 dark:border-rose-900/50 dark:bg-rose-950/20 p-3.5 space-y-2">
+                                <div className="rounded-xl border border-rose-300 bg-rose-50/45 dark:border-rose-800/80 dark:bg-rose-950/25 p-3.5 space-y-2">
                                   <div className="flex items-center justify-between">
                                     <span className="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-400">
                                       Antonyms
@@ -444,7 +444,7 @@ export default function StudyNotesView({
                                         return (
                                           <span
                                             key={aIdx}
-                                            className="inline-flex items-baseline gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-rose-200/90 dark:border-rose-800/70 text-xs shadow-2xs"
+                                            className="inline-flex items-baseline gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-rose-300 dark:border-rose-700 text-xs"
                                           >
                                             <strong className="font-extrabold text-rose-800 dark:text-rose-300">
                                               {word}
@@ -468,7 +468,7 @@ export default function StudyNotesView({
                             {/* Sentence Example + Holistic Note + CSS Usage Explanation + Tags */}
                             <div className="space-y-2 pt-0.5 text-xs sm:text-[15px] font-medium text-slate-700 dark:text-slate-200 leading-relaxed">
                               {activeFields.example !== false && rec.example && (
-                                <div className="flex items-start gap-2 rounded-lg bg-slate-50 dark:bg-slate-800/60 px-3 py-2 italic text-slate-800 dark:text-slate-200">
+                                <div className="flex items-start gap-2 rounded-lg bg-slate-100/80 border border-slate-300/90 dark:bg-slate-800/70 dark:border-slate-700 px-3 py-2 italic text-slate-800 dark:text-slate-200">
                                   <Quote className="w-3.5 h-3.5 text-indigo-500 shrink-0 mt-0.5" />
                                   <span>
                                     {'\u201C'}
@@ -514,7 +514,7 @@ export default function StudyNotesView({
                       return (
                         <article
                           key={q.id}
-                          className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-2xs p-4 sm:p-5 space-y-3.5"
+                          className="study-note-card rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-700 border-l-4 border-l-indigo-600 dark:border-l-indigo-400 p-4 sm:p-5 space-y-3.5 min-w-0 overflow-hidden"
                         >
                           {/* Header Row */}
                           <div className="flex items-start justify-between gap-3">
@@ -631,7 +631,7 @@ export default function StudyNotesView({
                                         className={`p-2.5 rounded-xl border text-xs space-y-1 ${
                                           isCorr
                                             ? 'bg-emerald-50/50 border-emerald-200 dark:bg-emerald-950/25 dark:border-emerald-800/60'
-                                            : 'bg-slate-50/70 border-slate-200/80 dark:bg-slate-800/40 dark:border-slate-700/70'
+                                            : 'bg-slate-100/75 border-slate-300 dark:bg-slate-800/60 dark:border-slate-700'
                                         }`}
                                       >
                                         <div className="flex items-center justify-between gap-1.5">

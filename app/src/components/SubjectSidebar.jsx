@@ -175,7 +175,7 @@ export default function SubjectSidebar({
     });
 
   const expandedSidebarContent = (
-    <aside className="flex flex-col h-full w-[272px] min-w-[272px] max-w-[272px] bg-white border-r border-slate-200 dark:bg-slate-900 dark:border-slate-800 select-none overflow-x-hidden">
+    <aside className="flex flex-col h-full w-[272px] max-w-[85vw] lg:min-w-[272px] lg:max-w-[272px] bg-white border-r border-slate-200 dark:bg-slate-900 dark:border-slate-800 select-none overflow-x-hidden">
       <div className="flex items-center justify-between px-4 h-12 border-b border-slate-200 dark:border-slate-800 shrink-0">
         <div className="flex items-center gap-2 min-w-0">
           <Library className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />

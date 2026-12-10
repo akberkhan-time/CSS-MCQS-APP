@@ -13,7 +13,6 @@ import {
   FilePlus2,
   BookCheck,
   BarChart3,
-  ListOrdered,
   FastForward,
   Type,
   Palette,
@@ -45,11 +44,11 @@ const VOCAB_MODE_OPTIONS = [
 ];
 
 const FONT_LEVELS = [
-  { id: 'xs', short: 'XS', label: 'Compact (15px)' },
-  { id: 'sm', short: 'S', label: 'Medium (16px)' },
-  { id: 'md', short: 'M', label: 'Default (17px)' },
-  { id: 'lg', short: 'L', label: 'Large (18.5px)' },
-  { id: 'xl', short: 'XL', label: 'Extra Large (20px)' }
+  { id: 'md', short: 'M', label: 'Medium — Default (16px)' },
+  { id: 'lg', short: 'L', label: 'Large (17.25px)' },
+  { id: 'xl', short: 'XL', label: 'Extra Large (18.5px)' },
+  { id: '2xl', short: '2XL', label: 'Double XL (20px)' },
+  { id: '3xl', short: '3XL', label: 'Triple XL (21.5px)' }
 ];
 
 const AUTO_NEXT_MODES = [
@@ -81,7 +80,6 @@ export default function ControlSidebar({
   isCurrentStarred,
   onToggleCurrentStar,
   onOpenCreateExam,
-  onOpenLadder,
   onOpenReview,
   onOpenStats,
   onPrintGuide,
@@ -268,7 +266,7 @@ export default function ControlSidebar({
 
   // Appearance
   const activeFontMeta =
-    FONT_LEVELS.find((f) => f.id === (prefs.fontSize || 'md')) || FONT_LEVELS[2];
+    FONT_LEVELS.find((f) => f.id === (prefs.fontSize || 'md')) || FONT_LEVELS[0];
   const activeThemeMeta =
     THEME_OPTIONS.find((t) => t.id === prefs.theme) || THEME_OPTIONS[0];
 
@@ -305,7 +303,7 @@ export default function ControlSidebar({
   };
 
   const expandedContent = (
-    <aside className="flex flex-col h-full w-[300px] min-w-[300px] max-w-[300px] bg-white border-l border-slate-200 dark:bg-slate-900 dark:border-slate-800 select-none overflow-x-hidden">
+    <aside className="flex flex-col h-full w-[300px] max-w-[88vw] xl:min-w-[300px] xl:max-w-[300px] bg-white border-l border-slate-200 dark:bg-slate-900 dark:border-slate-800 select-none overflow-x-hidden">
       {/* Header (Aligned h-12 with TopHeader & SubjectSidebar) */}
       <div className="flex items-center justify-between px-3.5 h-12 border-b border-slate-200 dark:border-slate-800 shrink-0">
         <div className="flex items-center gap-2 min-w-0">
@@ -381,24 +379,7 @@ export default function ControlSidebar({
             </button>
           </div>
 
-          {engineType === 'vocab' && (
-            <button
-              type="button"
-              onClick={() => {
-                onCloseMobile?.();
-                onOpenLadder();
-              }}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold bg-amber-50/80 text-amber-900 border border-amber-200/80 hover:bg-amber-100/70 dark:bg-amber-950/40 dark:text-amber-200 dark:border-amber-800/60 transition-colors"
-            >
-              <span className="flex items-center gap-2">
-                <ListOrdered className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                <span>Vocab Ladder</span>
-              </span>
-              <span className="text-[10px] font-extrabold uppercase tracking-wider opacity-75">
-                Tiers
-              </span>
-            </button>
-          )}
+
         </div>
 
         {/* Section 1: Topic Filters (Subtopics, Difficulty, Vocab Focus) */}
@@ -967,16 +948,7 @@ export default function ControlSidebar({
           <BarChart3 className="w-4 h-4" />
         </button>
 
-        {engineType === 'vocab' && (
-          <button
-            type="button"
-            onClick={onOpenLadder}
-            title="Vocab Ladder"
-            className="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-100 dark:bg-amber-950/50 dark:text-amber-300 flex items-center justify-center transition-colors"
-          >
-            <ListOrdered className="w-4 h-4" />
-          </button>
-        )}
+
       </div>
     </aside>
   );

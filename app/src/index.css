@@ -176,6 +176,87 @@ html[data-theme='oled'] .dark\:bg-indigo-950\/40 {
   background-color: #171923 !important;
 }
 
+
+/* ============================================================================
+   PROPORTIONAL CONTENT SCALING (M, L, XL, 2XL, 3XL) — NON-SQUISHING LAYOUT
+   ============================================================================ */
+/* Scale pixel-locked text utilities inside reading/practice content so every
+   sentence, option gloss, Urdu badge, and metadata tag scales harmoniously */
+html[data-font-size='lg'] .study-scale-area .text-\[15px\] { font-size: 16.5px !important; }
+html[data-font-size='lg'] .study-scale-area .text-\[14px\] { font-size: 15.5px !important; }
+html[data-font-size='lg'] .study-scale-area .text-\[13px\] { font-size: 14.25px !important; }
+html[data-font-size='lg'] .study-scale-area .text-\[11px\] { font-size: 12px !important; }
+
+html[data-font-size='xl'] .study-scale-area .text-\[15px\] { font-size: 18px !important; }
+html[data-font-size='xl'] .study-scale-area .text-\[14px\] { font-size: 16.75px !important; }
+html[data-font-size='xl'] .study-scale-area .text-\[13px\] { font-size: 15.5px !important; }
+html[data-font-size='xl'] .study-scale-area .text-\[11px\] { font-size: 13px !important; }
+
+html[data-font-size='2xl'] .study-scale-area .text-\[15px\] { font-size: 19.5px !important; }
+html[data-font-size='2xl'] .study-scale-area .text-\[14px\] { font-size: 18.25px !important; }
+html[data-font-size='2xl'] .study-scale-area .text-\[13px\] { font-size: 16.75px !important; }
+html[data-font-size='2xl'] .study-scale-area .text-\[11px\] { font-size: 14px !important; }
+
+html[data-font-size='3xl'] .study-scale-area .text-\[15px\] { font-size: 21px !important; }
+html[data-font-size='3xl'] .study-scale-area .text-\[14px\] { font-size: 19.75px !important; }
+html[data-font-size='3xl'] .study-scale-area .text-\[13px\] { font-size: 18px !important; }
+html[data-font-size='3xl'] .study-scale-area .text-\[11px\] { font-size: 15px !important; }
+
+/* At 2XL and 3XL, switch MCQ options from 2 cramped columns to spacious full-width 1 column */
+html[data-font-size='2xl'] .practice-options-grid,
+html[data-font-size='3xl'] .practice-options-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+/* Prevent horizontal overflow or left-edge squishing at large font sizes */
+.study-scale-area,
+.study-scale-area > div {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* ============================================================================
+   CRISP HIGHLIGHTED BORDERS ACROSS ALL 5 THEMES (NO HEAVY SHADOWS)
+   ============================================================================ */
+.study-note-card [class*='rounded-xl'][class*='border'] {
+  border-width: 1.5px;
+}
+
+html[data-theme='sepia'] .study-note-card {
+  border-color: #c9b693 !important;
+  border-left-color: #9a5b13 !important;
+}
+html[data-theme='sepia'] .study-note-header {
+  background-color: #efe2c6 !important;
+  border-bottom-color: #d6c39e !important;
+}
+html[data-theme='sepia'] .study-note-card [class*='border-slate-300'],
+html[data-theme='sepia'] .study-note-card [class*='border-slate-200'] {
+  border-color: #cbb894 !important;
+}
+
+html[data-theme='nord'] .study-note-card {
+  border-color: #b8c4d6 !important;
+  border-left-color: #4c709c !important;
+}
+html[data-theme='nord'] .study-note-header {
+  background-color: #dde5f0 !important;
+  border-bottom-color: #c2cedf !important;
+}
+html[data-theme='nord'] .study-note-card [class*='border-slate-300'],
+html[data-theme='nord'] .study-note-card [class*='border-slate-200'] {
+  border-color: #bac6d8 !important;
+}
+
+html[data-theme='oled'] .study-note-card {
+  border-color: #2e2e36 !important;
+  border-left-color: #6366f1 !important;
+}
+html[data-theme='oled'] .study-note-header {
+  background-color: #14141a !important;
+  border-bottom-color: #2a2a33 !important;
+}
+
 /* Print / Save PDF Isolation */
 @media print {
   body * {

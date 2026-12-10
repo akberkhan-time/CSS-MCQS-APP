@@ -74,7 +74,7 @@ export default function PracticeStage({
 
   return (
     <div className="max-w-4xl mx-auto px-3 sm:px-6 py-3 sm:py-4">
-      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs p-3.5 sm:p-6">
+      <div className="rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-300/90 dark:border-slate-700 p-3.5 sm:p-6 min-w-0">
         {/* Card Meta Header */}
         <div className="flex items-center justify-between gap-2 mb-3">
           <div className="flex flex-wrap items-center gap-2">
@@ -123,7 +123,7 @@ export default function PracticeStage({
         </h2>
 
         {/* 2x2 Options Grid with Non-Squeezing Option Tag Strip */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="practice-options-grid grid grid-cols-1 md:grid-cols-2 gap-3">
           {displayedOptions.map((opt, idx) => {
             const isCorrectOpt = opt.origIdx === question.correctIndex;
             const isChosenOpt = savedOrigIdx === opt.origIdx;
