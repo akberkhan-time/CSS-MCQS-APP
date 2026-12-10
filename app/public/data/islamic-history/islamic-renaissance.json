@@ -1,31 +1,32 @@
 {
-  "topicId": "islamic-renaissance",
-  "topicTitle": "Islamic Civilization, Sciences & Modern Revival",
-  "sections": [
-    {
-      "subtopicId": "islamic-renaissance-core",
-      "subtopicTitle": "Core Concepts · Islamic Civilization, Sciences & Modern Revival",
-      "items": [
-        {
-          "id": "islamic-history-islamic-renaissance-001",
-          "difficulty": "M",
-          "question": "[Starter · Islamic History & Culture] Core syllabus bank initialized for 'Islamic Civilization, Sciences & Modern Revival'. Ready to populate subtopics and MCQs.",
-          "options": [
-            "Primary Syllabus Principle (Option A)",
-            "Alternative Concept (Option B)",
-            "Secondary Doctrine (Option C)",
-            "Contrasting Viewpoint (Option D)"
-          ],
-          "correctIndex": 0,
-          "explanation": "Starter entry confirming 3-level hierarchy (Islamic History & Culture → Islamic Civilization, Sciences & Modern Revival → Subtopics). Add more subtopics and items to /data/islamic-history/islamic-renaissance.json.",
-          "option_explanations": [
-            "Correct: Matches the primary syllabus concept.",
-            "Incorrect: Refers to an alternative framework.",
-            "Incorrect: Secondary doctrinal distinction.",
-            "Incorrect: Contrasting theoretical position."
-          ]
-        }
-      ]
-    }
-  ]
+    "subjectId":  "islamic-history",
+    "topicId":  "islamic-renaissance",
+    "topicTitle":  "Islamic Civilization, Sciences \u0026 Modern Revival",
+    "sections":  [
+                     {
+                         "subtopicId":  "islamic-renaissance-core",
+                         "subtopicTitle":  "Core Concepts · Islamic Civilization, Sciences \u0026 Modern Revival",
+                         "items":  [
+                                       {
+                                           "id":  "islamic-history-islamic-renaissance-001",
+                                           "difficulty":  "M",
+                                           "question":  "[Starter · Islamic History \u0026 Culture] Core syllabus bank initialized for \u0027Islamic Civilization, Sciences \u0026 Modern Revival\u0027. Ready to populate subtopics and MCQs.",
+                                           "options":  [
+                                                           "Primary Syllabus Principle (Option A)",
+                                                           "Alternative Concept (Option B)",
+                                                           "Secondary Doctrine (Option C)",
+                                                           "Contrasting Viewpoint (Option D)"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Starter entry confirming 3-level hierarchy (Islamic History \u0026 Culture → Islamic Civilization, Sciences \u0026 Modern Revival → Subtopics). Add more subtopics and items to /data/islamic-history/islamic-renaissance.json.",
+                                           "option_explanations":  [
+                                                                       "Correct: Matches the primary syllabus concept.",
+                                                                       "Incorrect: Refers to an alternative framework.",
+                                                                       "Incorrect: Secondary doctrinal distinction.",
+                                                                       "Incorrect: Contrasting theoretical position."
+                                                                   ]
+                                       }
+                                   ]
+                     }
+                 ]
 }

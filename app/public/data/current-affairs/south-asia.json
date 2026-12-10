@@ -1,25 +1,26 @@
 {
-  "topicId": "south-asia",
-  "topicTitle": "South Asia & Connectivity",
-  "sections": [
-    {
-      "subtopicId": "regional-blocs",
-      "subtopicTitle": "CPEC, SCO & South Asian Diplomacy",
-      "items": [
-        {
-          "id": "ca-sa-001",
-          "difficulty": "E",
-          "question": "In which year did Pakistan and India become full members of the Shanghai Cooperation Organisation (SCO)?",
-          "options": [
-            "2017",
-            "2015",
-            "2019",
-            "2021"
-          ],
-          "correctIndex": 0,
-          "explanation": "Both Pakistan and India were admitted as full members at the Astana Summit in June 2017."
-        }
-      ]
-    }
-  ]
+    "subjectId":  "current-affairs",
+    "topicId":  "south-asia",
+    "topicTitle":  "South Asia \u0026 Connectivity",
+    "sections":  [
+                     {
+                         "subtopicId":  "regional-blocs",
+                         "subtopicTitle":  "CPEC, SCO \u0026 South Asian Diplomacy",
+                         "items":  [
+                                       {
+                                           "id":  "ca-sa-001",
+                                           "difficulty":  "E",
+                                           "question":  "In which year did Pakistan and India become full members of the Shanghai Cooperation Organisation (SCO)?",
+                                           "options":  [
+                                                           "2017",
+                                                           "2015",
+                                                           "2019",
+                                                           "2021"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Both Pakistan and India were admitted as full members at the Astana Summit in June 2017."
+                                       }
+                                   ]
+                     }
+                 ]
 }

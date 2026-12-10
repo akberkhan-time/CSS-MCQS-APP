@@ -1,31 +1,32 @@
 {
-  "topicId": "pakistan-political-system",
-  "topicTitle": "Political System & Constitution of Pakistan",
-  "sections": [
-    {
-      "subtopicId": "pakistan-political-system-core",
-      "subtopicTitle": "Core Concepts · Political System & Constitution of Pakistan",
-      "items": [
-        {
-          "id": "political-science-2-pakistan-political-system-001",
-          "difficulty": "M",
-          "question": "[Starter · Political Science - II] Core syllabus bank initialized for 'Political System & Constitution of Pakistan'. Ready to populate subtopics and MCQs.",
-          "options": [
-            "Primary Syllabus Principle (Option A)",
-            "Alternative Concept (Option B)",
-            "Secondary Doctrine (Option C)",
-            "Contrasting Viewpoint (Option D)"
-          ],
-          "correctIndex": 0,
-          "explanation": "Starter entry confirming 3-level hierarchy (Political Science - II → Political System & Constitution of Pakistan → Subtopics). Add more subtopics and items to /data/political-science-2/pakistan-political-system.json.",
-          "option_explanations": [
-            "Correct: Matches the primary syllabus concept.",
-            "Incorrect: Refers to an alternative framework.",
-            "Incorrect: Secondary doctrinal distinction.",
-            "Incorrect: Contrasting theoretical position."
-          ]
-        }
-      ]
-    }
-  ]
+    "subjectId":  "political-science-2",
+    "topicId":  "pakistan-political-system",
+    "topicTitle":  "Political System \u0026 Constitution of Pakistan",
+    "sections":  [
+                     {
+                         "subtopicId":  "pakistan-political-system-core",
+                         "subtopicTitle":  "Core Concepts · Political System \u0026 Constitution of Pakistan",
+                         "items":  [
+                                       {
+                                           "id":  "political-science-2-pakistan-political-system-001",
+                                           "difficulty":  "M",
+                                           "question":  "[Starter · Political Science - II] Core syllabus bank initialized for \u0027Political System \u0026 Constitution of Pakistan\u0027. Ready to populate subtopics and MCQs.",
+                                           "options":  [
+                                                           "Primary Syllabus Principle (Option A)",
+                                                           "Alternative Concept (Option B)",
+                                                           "Secondary Doctrine (Option C)",
+                                                           "Contrasting Viewpoint (Option D)"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Starter entry confirming 3-level hierarchy (Political Science - II → Political System \u0026 Constitution of Pakistan → Subtopics). Add more subtopics and items to /data/political-science-2/pakistan-political-system.json.",
+                                           "option_explanations":  [
+                                                                       "Correct: Matches the primary syllabus concept.",
+                                                                       "Incorrect: Refers to an alternative framework.",
+                                                                       "Incorrect: Secondary doctrinal distinction.",
+                                                                       "Incorrect: Contrasting theoretical position."
+                                                                   ]
+                                       }
+                                   ]
+                     }
+                 ]
 }

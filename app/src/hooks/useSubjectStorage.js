@@ -14,7 +14,9 @@ const FONT_SIZE_PX = {
 
 export const STUDY_NOTE_FIELD_OPTIONS = [
   { id: 'answer', label: 'Correct Answer Box' },
+  { id: 'holisticNote', label: 'Key Takeaway / Holistic Note' },
   { id: 'explanation', label: 'Core Explanation' },
+  { id: 'customTags', label: 'Exam Rules, Hooks, Urdu & Pashto Tags' },
   { id: 'optionBreakdown', label: 'All 4 Options Breakdown' },
   { id: 'metaBadges', label: 'Past Paper & Syllabus Tags' },
   { id: 'legal_reference', label: 'Legal & Statutory Citations' },
@@ -33,7 +35,9 @@ export const STUDY_NOTE_FIELD_OPTIONS = [
 
 export const DEFAULT_STUDY_NOTE_FIELDS = {
   answer: true,
+  holisticNote: true,
   explanation: true,
+  customTags: true,
   optionBreakdown: false,
   metaBadges: true,
   legal_reference: true,

@@ -1,41 +1,42 @@
 {
-  "topicId": "quantitative-ability",
-  "topicTitle": "Quantitative & Analytical Ability",
-  "sections": [
-    {
-      "subtopicId": "arithmetic-ratios",
-      "subtopicTitle": "Percentages, Ratios & Averages",
-      "items": [
-        {
-          "id": "gsa-math-001",
-          "difficulty": "E",
-          "question": "If the price of a commodity increases by 25%, by what percentage must a household reduce its consumption so that total expenditure remains unchanged?",
-          "options": [
-            "20%",
-            "25%",
-            "15%",
-            "30%"
-          ],
-          "correctIndex": 0,
-          "explanation": "Reduction % = [R / (100 + R)] × 100 = [25 / 125] × 100 = 20%.",
-          "tags": {
-            "trick": "Percentage Reduction = R / (100 + R) × 100"
-          }
-        },
-        {
-          "id": "gsa-math-002",
-          "difficulty": "M",
-          "question": "The average of 5 consecutive odd numbers is 27. What is the product of the first and the last number?",
-          "options": [
-            "713",
-            "725",
-            "675",
-            "729"
-          ],
-          "correctIndex": 0,
-          "explanation": "The middle (3rd) number is 27, so the five consecutive odd numbers are 23, 25, 27, 29, 31. Product = 23 × 31 = 713."
-        }
-      ]
-    }
-  ]
+    "subjectId":  "general-science",
+    "topicId":  "quantitative-ability",
+    "topicTitle":  "Quantitative \u0026 Analytical Ability",
+    "sections":  [
+                     {
+                         "subtopicId":  "arithmetic-ratios",
+                         "subtopicTitle":  "Percentages, Ratios \u0026 Averages",
+                         "items":  [
+                                       {
+                                           "id":  "gsa-math-001",
+                                           "difficulty":  "E",
+                                           "question":  "If the price of a commodity increases by 25%, by what percentage must a household reduce its consumption so that total expenditure remains unchanged?",
+                                           "options":  [
+                                                           "20%",
+                                                           "25%",
+                                                           "15%",
+                                                           "30%"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Reduction % = [R / (100 + R)] × 100 = [25 / 125] × 100 = 20%.",
+                                           "tags":  {
+                                                        "trick":  "Percentage Reduction = R / (100 + R) × 100"
+                                                    }
+                                       },
+                                       {
+                                           "id":  "gsa-math-002",
+                                           "difficulty":  "M",
+                                           "question":  "The average of 5 consecutive odd numbers is 27. What is the product of the first and the last number?",
+                                           "options":  [
+                                                           "713",
+                                                           "725",
+                                                           "675",
+                                                           "729"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "The middle (3rd) number is 27, so the five consecutive odd numbers are 23, 25, 27, 29, 31. Product = 23 × 31 = 713."
+                                       }
+                                   ]
+                     }
+                 ]
 }

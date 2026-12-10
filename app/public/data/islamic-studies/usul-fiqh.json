@@ -1,25 +1,26 @@
 {
-  "topicId": "usul-fiqh",
-  "topicTitle": "Usul al-Fiqh & Sources",
-  "sections": [
-    {
-      "subtopicId": "primary-secondary-sources",
-      "subtopicTitle": "Ijma, Qiyas & Ijtihad",
-      "items": [
-        {
-          "id": "isl-fiq-001",
-          "difficulty": "E",
-          "question": "In Islamic jurisprudence (Usul al-Fiqh), what is the technical term for analogical deduction extending a known ruling to a new case sharing the same effective cause (Illah)?",
-          "options": [
-            "Qiyas",
-            "Ijma",
-            "Istihsan",
-            "Urf"
-          ],
-          "correctIndex": 0,
-          "explanation": "Qiyas rests on four pillars: Asl (original case), Far' (new case), Hukm (ruling), and Illah (shared effective legal cause)."
-        }
-      ]
-    }
-  ]
+    "subjectId":  "islamic-studies",
+    "topicId":  "usul-fiqh",
+    "topicTitle":  "Usul al-Fiqh \u0026 Sources",
+    "sections":  [
+                     {
+                         "subtopicId":  "primary-secondary-sources",
+                         "subtopicTitle":  "Ijma, Qiyas \u0026 Ijtihad",
+                         "items":  [
+                                       {
+                                           "id":  "isl-fiq-001",
+                                           "difficulty":  "E",
+                                           "question":  "In Islamic jurisprudence (Usul al-Fiqh), what is the technical term for analogical deduction extending a known ruling to a new case sharing the same effective cause (Illah)?",
+                                           "options":  [
+                                                           "Qiyas",
+                                                           "Ijma",
+                                                           "Istihsan",
+                                                           "Urf"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Qiyas rests on four pillars: Asl (original case), Far\u0027 (new case), Hukm (ruling), and Illah (shared effective legal cause)."
+                                       }
+                                   ]
+                     }
+                 ]
 }

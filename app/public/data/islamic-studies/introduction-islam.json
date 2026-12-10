@@ -1,31 +1,32 @@
 {
-  "topicId": "introduction-islam",
-  "topicTitle": "Introduction to Islam & Pillars",
-  "sections": [
-    {
-      "subtopicId": "introduction-islam-core",
-      "subtopicTitle": "Core Concepts · Introduction to Islam & Pillars",
-      "items": [
-        {
-          "id": "islamic-studies-introduction-islam-001",
-          "difficulty": "M",
-          "question": "[Starter · Islamic Studies] Core syllabus bank initialized for 'Introduction to Islam & Pillars'. Ready to populate subtopics and MCQs.",
-          "options": [
-            "Primary Syllabus Principle (Option A)",
-            "Alternative Concept (Option B)",
-            "Secondary Doctrine (Option C)",
-            "Contrasting Viewpoint (Option D)"
-          ],
-          "correctIndex": 0,
-          "explanation": "Starter entry confirming 3-level hierarchy (Islamic Studies → Introduction to Islam & Pillars → Subtopics). Add more subtopics and items to /data/islamic-studies/introduction-islam.json.",
-          "option_explanations": [
-            "Correct: Matches the primary syllabus concept.",
-            "Incorrect: Refers to an alternative framework.",
-            "Incorrect: Secondary doctrinal distinction.",
-            "Incorrect: Contrasting theoretical position."
-          ]
-        }
-      ]
-    }
-  ]
+    "subjectId":  "islamic-studies",
+    "topicId":  "introduction-islam",
+    "topicTitle":  "Introduction to Islam \u0026 Pillars",
+    "sections":  [
+                     {
+                         "subtopicId":  "introduction-islam-core",
+                         "subtopicTitle":  "Core Concepts · Introduction to Islam \u0026 Pillars",
+                         "items":  [
+                                       {
+                                           "id":  "islamic-studies-introduction-islam-001",
+                                           "difficulty":  "M",
+                                           "question":  "[Starter · Islamic Studies] Core syllabus bank initialized for \u0027Introduction to Islam \u0026 Pillars\u0027. Ready to populate subtopics and MCQs.",
+                                           "options":  [
+                                                           "Primary Syllabus Principle (Option A)",
+                                                           "Alternative Concept (Option B)",
+                                                           "Secondary Doctrine (Option C)",
+                                                           "Contrasting Viewpoint (Option D)"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Starter entry confirming 3-level hierarchy (Islamic Studies → Introduction to Islam \u0026 Pillars → Subtopics). Add more subtopics and items to /data/islamic-studies/introduction-islam.json.",
+                                           "option_explanations":  [
+                                                                       "Correct: Matches the primary syllabus concept.",
+                                                                       "Incorrect: Refers to an alternative framework.",
+                                                                       "Incorrect: Secondary doctrinal distinction.",
+                                                                       "Incorrect: Contrasting theoretical position."
+                                                                   ]
+                                       }
+                                   ]
+                     }
+                 ]
 }

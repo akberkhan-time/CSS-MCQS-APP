@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
-import { Star, Check, X, StickyNote, FileText, BookOpenCheck } from 'lucide-react';
+import { Star, Check, X, StickyNote, FileText, BookOpenCheck, Sparkles } from 'lucide-react';
 import ExplanationCard from './ExplanationCard.jsx';
+import TagMetadataRenderer from './TagMetadataRenderer.jsx';
 import EnrichmentBlocks, { hasEnrichmentData } from './EnrichmentBlocks.jsx';
 import { buildParsedOptions } from '../utils/optionParser.js';
 
@@ -61,6 +62,12 @@ export default function PracticeStage({
   const pastPaperBadge = question.tags?.past_paper;
   const paperBadge = question.extra?.paper;
   const hasEnrichedContent = hasEnrichmentData(question);
+  const hasCustomTags = Boolean(
+    question.tags &&
+      Object.entries(question.tags).some(
+        ([k, v]) => k !== 'past_paper' && v !== null && v !== undefined && String(v).trim() !== ''
+      )
+  );
 
   return (
     <div className="max-w-4xl mx-auto px-3 sm:px-6 py-3 sm:py-4">
@@ -257,22 +264,39 @@ export default function PracticeStage({
           </div>
         )}
 
-        {/* Structured Explanation & Enrichment Cards */}
+        {/* Structured Explanation, Custom Tags & Enrichment Cards */}
         {shouldRevealExplanation && (
           isVocabItem ? (
             <ExplanationCard question={question} />
           ) : (
-            (Boolean(question.explanation) || hasEnrichedContent) && (
+            (Boolean(question.explanation) ||
+              Boolean(question.holisticNote) ||
+              hasCustomTags ||
+              hasEnrichedContent) && (
               <div className="mt-4 pt-4 border-t border-slate-200/80 dark:border-slate-800 space-y-3">
                 <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                   <BookOpenCheck className="w-4 h-4" />
                   <span>Concept Analysis & Revision</span>
                 </div>
+
+                {question.holisticNote && (
+                  <div className="flex items-start gap-2.5 rounded-xl bg-amber-50/90 border border-amber-200/90 dark:bg-amber-950/40 dark:border-amber-800/70 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-amber-950 dark:text-amber-200 leading-relaxed">
+                    <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                    <p>{question.holisticNote}</p>
+                  </div>
+                )}
+
                 {question.explanation && (
                   <p className="text-sm sm:text-[15px] font-medium text-slate-800 dark:text-slate-200 leading-relaxed">
                     {question.explanation}
                   </p>
                 )}
+
+                <TagMetadataRenderer
+                  tags={question.tags}
+                  excludeKeys={['past_paper']}
+                />
+
                 <EnrichmentBlocks question={question} />
               </div>
             )

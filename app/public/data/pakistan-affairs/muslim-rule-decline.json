@@ -1,31 +1,32 @@
 {
-  "topicId": "muslim-rule-decline",
-  "topicTitle": "Muslim Rule & Reform Movements (712–1857)",
-  "sections": [
-    {
-      "subtopicId": "muslim-rule-decline-core",
-      "subtopicTitle": "Core Concepts · Muslim Rule & Reform Movements (712–1857)",
-      "items": [
-        {
-          "id": "pakistan-affairs-muslim-rule-decline-001",
-          "difficulty": "M",
-          "question": "[Starter · Pakistan Affairs] Core syllabus bank initialized for 'Muslim Rule & Reform Movements (712–1857)'. Ready to populate subtopics and MCQs.",
-          "options": [
-            "Primary Syllabus Principle (Option A)",
-            "Alternative Concept (Option B)",
-            "Secondary Doctrine (Option C)",
-            "Contrasting Viewpoint (Option D)"
-          ],
-          "correctIndex": 0,
-          "explanation": "Starter entry confirming 3-level hierarchy (Pakistan Affairs → Muslim Rule & Reform Movements (712–1857) → Subtopics). Add more subtopics and items to /data/pakistan-affairs/muslim-rule-decline.json.",
-          "option_explanations": [
-            "Correct: Matches the primary syllabus concept.",
-            "Incorrect: Refers to an alternative framework.",
-            "Incorrect: Secondary doctrinal distinction.",
-            "Incorrect: Contrasting theoretical position."
-          ]
-        }
-      ]
-    }
-  ]
+    "subjectId":  "pakistan-affairs",
+    "topicId":  "muslim-rule-decline",
+    "topicTitle":  "Muslim Rule \u0026 Reform Movements (712–1857)",
+    "sections":  [
+                     {
+                         "subtopicId":  "muslim-rule-decline-core",
+                         "subtopicTitle":  "Core Concepts · Muslim Rule \u0026 Reform Movements (712–1857)",
+                         "items":  [
+                                       {
+                                           "id":  "pakistan-affairs-muslim-rule-decline-001",
+                                           "difficulty":  "M",
+                                           "question":  "[Starter · Pakistan Affairs] Core syllabus bank initialized for \u0027Muslim Rule \u0026 Reform Movements (712–1857)\u0027. Ready to populate subtopics and MCQs.",
+                                           "options":  [
+                                                           "Primary Syllabus Principle (Option A)",
+                                                           "Alternative Concept (Option B)",
+                                                           "Secondary Doctrine (Option C)",
+                                                           "Contrasting Viewpoint (Option D)"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Starter entry confirming 3-level hierarchy (Pakistan Affairs → Muslim Rule \u0026 Reform Movements (712–1857) → Subtopics). Add more subtopics and items to /data/pakistan-affairs/muslim-rule-decline.json.",
+                                           "option_explanations":  [
+                                                                       "Correct: Matches the primary syllabus concept.",
+                                                                       "Incorrect: Refers to an alternative framework.",
+                                                                       "Incorrect: Secondary doctrinal distinction.",
+                                                                       "Incorrect: Contrasting theoretical position."
+                                                                   ]
+                                       }
+                                   ]
+                     }
+                 ]
 }

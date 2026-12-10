@@ -1,31 +1,32 @@
 {
-  "topicId": "pakistan-domestic",
-  "topicTitle": "Pakistan's Domestic Affairs & Economy",
-  "sections": [
-    {
-      "subtopicId": "pakistan-domestic-core",
-      "subtopicTitle": "Core Concepts · Pakistan's Domestic Affairs & Economy",
-      "items": [
-        {
-          "id": "current-affairs-pakistan-domestic-001",
-          "difficulty": "M",
-          "question": "[Starter · Current Affairs] Core syllabus bank initialized for 'Pakistan's Domestic Affairs & Economy'. Ready to populate subtopics and MCQs.",
-          "options": [
-            "Primary Syllabus Principle (Option A)",
-            "Alternative Concept (Option B)",
-            "Secondary Doctrine (Option C)",
-            "Contrasting Viewpoint (Option D)"
-          ],
-          "correctIndex": 0,
-          "explanation": "Starter entry confirming 3-level hierarchy (Current Affairs → Pakistan's Domestic Affairs & Economy → Subtopics). Add more subtopics and items to /data/current-affairs/pakistan-domestic.json.",
-          "option_explanations": [
-            "Correct: Matches the primary syllabus concept.",
-            "Incorrect: Refers to an alternative framework.",
-            "Incorrect: Secondary doctrinal distinction.",
-            "Incorrect: Contrasting theoretical position."
-          ]
-        }
-      ]
-    }
-  ]
+    "subjectId":  "current-affairs",
+    "topicId":  "pakistan-domestic",
+    "topicTitle":  "Pakistan\u0027s Domestic Affairs \u0026 Economy",
+    "sections":  [
+                     {
+                         "subtopicId":  "pakistan-domestic-core",
+                         "subtopicTitle":  "Core Concepts · Pakistan\u0027s Domestic Affairs \u0026 Economy",
+                         "items":  [
+                                       {
+                                           "id":  "current-affairs-pakistan-domestic-001",
+                                           "difficulty":  "M",
+                                           "question":  "[Starter · Current Affairs] Core syllabus bank initialized for \u0027Pakistan\u0027s Domestic Affairs \u0026 Economy\u0027. Ready to populate subtopics and MCQs.",
+                                           "options":  [
+                                                           "Primary Syllabus Principle (Option A)",
+                                                           "Alternative Concept (Option B)",
+                                                           "Secondary Doctrine (Option C)",
+                                                           "Contrasting Viewpoint (Option D)"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Starter entry confirming 3-level hierarchy (Current Affairs → Pakistan\u0027s Domestic Affairs \u0026 Economy → Subtopics). Add more subtopics and items to /data/current-affairs/pakistan-domestic.json.",
+                                           "option_explanations":  [
+                                                                       "Correct: Matches the primary syllabus concept.",
+                                                                       "Incorrect: Refers to an alternative framework.",
+                                                                       "Incorrect: Secondary doctrinal distinction.",
+                                                                       "Incorrect: Contrasting theoretical position."
+                                                                   ]
+                                       }
+                                   ]
+                     }
+                 ]
 }

@@ -1,28 +1,29 @@
 {
-  "topicId": "khilafat-rashida",
-  "topicTitle": "Prophetic Era & Khilafat-e-Rashida",
-  "sections": [
-    {
-      "subtopicId": "administrative-reforms",
-      "subtopicTitle": "Statecraft & Institutions under the Pious Caliphate",
-      "items": [
-        {
-          "id": "ihc-001",
-          "difficulty": "E",
-          "question": "Which Caliph instituted the formal Diwan (state registry/exchequer) and the Hijri calendar system?",
-          "options": [
-            "Caliph Umar ibn al-Khattab (RA)",
-            "Caliph Abu Bakr al-Siddiq (RA)",
-            "Caliph Uthman ibn Affan (RA)",
-            "Caliph Ali ibn Abi Talib (RA)"
-          ],
-          "correctIndex": 0,
-          "explanation": "Caliph Umar (RA) institutionalized the Diwan for stipends and taxation, separated the judiciary (Qada) from executive governors, and adopted the Hijri calendar in 17 AH.",
-          "tags": {
-            "past_paper": "CSS Islamic History & Culture"
-          }
-        }
-      ]
-    }
-  ]
+    "subjectId":  "islamic-history",
+    "topicId":  "khilafat-rashida",
+    "topicTitle":  "Prophetic Era \u0026 Khilafat-e-Rashida",
+    "sections":  [
+                     {
+                         "subtopicId":  "administrative-reforms",
+                         "subtopicTitle":  "Statecraft \u0026 Institutions under the Pious Caliphate",
+                         "items":  [
+                                       {
+                                           "id":  "ihc-001",
+                                           "difficulty":  "E",
+                                           "question":  "Which Caliph instituted the formal Diwan (state registry/exchequer) and the Hijri calendar system?",
+                                           "options":  [
+                                                           "Caliph Umar ibn al-Khattab (RA)",
+                                                           "Caliph Abu Bakr al-Siddiq (RA)",
+                                                           "Caliph Uthman ibn Affan (RA)",
+                                                           "Caliph Ali ibn Abi Talib (RA)"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Caliph Umar (RA) institutionalized the Diwan for stipends and taxation, separated the judiciary (Qada) from executive governors, and adopted the Hijri calendar in 17 AH.",
+                                           "tags":  {
+                                                        "past_paper":  "CSS Islamic History \u0026 Culture"
+                                                    }
+                                       }
+                                   ]
+                     }
+                 ]
 }

@@ -1,31 +1,32 @@
 {
-  "topicId": "economy-development",
-  "topicTitle": "Economy, CPEC & Sustainable Development",
-  "sections": [
-    {
-      "subtopicId": "economy-development-core",
-      "subtopicTitle": "Core Concepts · Economy, CPEC & Sustainable Development",
-      "items": [
-        {
-          "id": "english-essay-economy-development-001",
-          "difficulty": "M",
-          "question": "[Starter · English Essay] Core syllabus bank initialized for 'Economy, CPEC & Sustainable Development'. Ready to populate subtopics and MCQs.",
-          "options": [
-            "Primary Syllabus Principle (Option A)",
-            "Alternative Concept (Option B)",
-            "Secondary Doctrine (Option C)",
-            "Contrasting Viewpoint (Option D)"
-          ],
-          "correctIndex": 0,
-          "explanation": "Starter entry confirming 3-level hierarchy (English Essay → Economy, CPEC & Sustainable Development → Subtopics). Add more subtopics and items to /data/english-essay/economy-development.json.",
-          "option_explanations": [
-            "Correct: Matches the primary syllabus concept.",
-            "Incorrect: Refers to an alternative framework.",
-            "Incorrect: Secondary doctrinal distinction.",
-            "Incorrect: Contrasting theoretical position."
-          ]
-        }
-      ]
-    }
-  ]
+    "subjectId":  "english-essay",
+    "topicId":  "economy-development",
+    "topicTitle":  "Economy, CPEC \u0026 Sustainable Development",
+    "sections":  [
+                     {
+                         "subtopicId":  "economy-development-core",
+                         "subtopicTitle":  "Core Concepts · Economy, CPEC \u0026 Sustainable Development",
+                         "items":  [
+                                       {
+                                           "id":  "english-essay-economy-development-001",
+                                           "difficulty":  "M",
+                                           "question":  "[Starter · English Essay] Core syllabus bank initialized for \u0027Economy, CPEC \u0026 Sustainable Development\u0027. Ready to populate subtopics and MCQs.",
+                                           "options":  [
+                                                           "Primary Syllabus Principle (Option A)",
+                                                           "Alternative Concept (Option B)",
+                                                           "Secondary Doctrine (Option C)",
+                                                           "Contrasting Viewpoint (Option D)"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Starter entry confirming 3-level hierarchy (English Essay → Economy, CPEC \u0026 Sustainable Development → Subtopics). Add more subtopics and items to /data/english-essay/economy-development.json.",
+                                           "option_explanations":  [
+                                                                       "Correct: Matches the primary syllabus concept.",
+                                                                       "Incorrect: Refers to an alternative framework.",
+                                                                       "Incorrect: Secondary doctrinal distinction.",
+                                                                       "Incorrect: Contrasting theoretical position."
+                                                                   ]
+                                       }
+                                   ]
+                     }
+                 ]
 }

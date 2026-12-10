@@ -1,31 +1,32 @@
 {
-  "topicId": "criminal-investigation",
-  "topicTitle": "Criminal Investigation & Forensic Science",
-  "sections": [
-    {
-      "subtopicId": "criminal-investigation-core",
-      "subtopicTitle": "Core Concepts · Criminal Investigation & Forensic Science",
-      "items": [
-        {
-          "id": "criminology-criminal-investigation-001",
-          "difficulty": "M",
-          "question": "[Starter · Criminology] Core syllabus bank initialized for 'Criminal Investigation & Forensic Science'. Ready to populate subtopics and MCQs.",
-          "options": [
-            "Primary Syllabus Principle (Option A)",
-            "Alternative Concept (Option B)",
-            "Secondary Doctrine (Option C)",
-            "Contrasting Viewpoint (Option D)"
-          ],
-          "correctIndex": 0,
-          "explanation": "Starter entry confirming 3-level hierarchy (Criminology → Criminal Investigation & Forensic Science → Subtopics). Add more subtopics and items to /data/criminology/criminal-investigation.json.",
-          "option_explanations": [
-            "Correct: Matches the primary syllabus concept.",
-            "Incorrect: Refers to an alternative framework.",
-            "Incorrect: Secondary doctrinal distinction.",
-            "Incorrect: Contrasting theoretical position."
-          ]
-        }
-      ]
-    }
-  ]
+    "subjectId":  "criminology",
+    "topicId":  "criminal-investigation",
+    "topicTitle":  "Criminal Investigation \u0026 Forensic Science",
+    "sections":  [
+                     {
+                         "subtopicId":  "criminal-investigation-core",
+                         "subtopicTitle":  "Core Concepts · Criminal Investigation \u0026 Forensic Science",
+                         "items":  [
+                                       {
+                                           "id":  "criminology-criminal-investigation-001",
+                                           "difficulty":  "M",
+                                           "question":  "[Starter · Criminology] Core syllabus bank initialized for \u0027Criminal Investigation \u0026 Forensic Science\u0027. Ready to populate subtopics and MCQs.",
+                                           "options":  [
+                                                           "Primary Syllabus Principle (Option A)",
+                                                           "Alternative Concept (Option B)",
+                                                           "Secondary Doctrine (Option C)",
+                                                           "Contrasting Viewpoint (Option D)"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Starter entry confirming 3-level hierarchy (Criminology → Criminal Investigation \u0026 Forensic Science → Subtopics). Add more subtopics and items to /data/criminology/criminal-investigation.json.",
+                                           "option_explanations":  [
+                                                                       "Correct: Matches the primary syllabus concept.",
+                                                                       "Incorrect: Refers to an alternative framework.",
+                                                                       "Incorrect: Secondary doctrinal distinction.",
+                                                                       "Incorrect: Contrasting theoretical position."
+                                                                   ]
+                                       }
+                                   ]
+                     }
+                 ]
 }

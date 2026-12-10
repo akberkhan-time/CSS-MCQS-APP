@@ -1,25 +1,26 @@
 {
-  "topicId": "comparative-constitutions",
-  "topicTitle": "Pakistan & Comparative Constitutions",
-  "sections": [
-    {
-      "subtopicId": "fundamental-rights",
-      "subtopicTitle": "Articles 8–28 & Writs Jurisdiction",
-      "items": [
-        {
-          "id": "claw-002",
-          "difficulty": "M",
-          "question": "Under which Article of the Constitution of Pakistan (1973) does the Supreme Court exercise original jurisdiction in matters of public importance involving Fundamental Rights?",
-          "options": [
-            "Article 184(3)",
-            "Article 199",
-            "Article 185",
-            "Article 203C"
-          ],
-          "correctIndex": 0,
-          "explanation": "Article 184(3) empowers the Supreme Court to enforce Fundamental Rights in questions of public importance, while Article 199 governs High Court writ jurisdiction."
-        }
-      ]
-    }
-  ]
+    "subjectId":  "constitutional-law",
+    "topicId":  "comparative-constitutions",
+    "topicTitle":  "Pakistan \u0026 Comparative Constitutions",
+    "sections":  [
+                     {
+                         "subtopicId":  "fundamental-rights",
+                         "subtopicTitle":  "Articles 8–28 \u0026 Writs Jurisdiction",
+                         "items":  [
+                                       {
+                                           "id":  "claw-002",
+                                           "difficulty":  "M",
+                                           "question":  "Under which Article of the Constitution of Pakistan (1973) does the Supreme Court exercise original jurisdiction in matters of public importance involving Fundamental Rights?",
+                                           "options":  [
+                                                           "Article 184(3)",
+                                                           "Article 199",
+                                                           "Article 185",
+                                                           "Article 203C"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Article 184(3) empowers the Supreme Court to enforce Fundamental Rights in questions of public importance, while Article 199 governs High Court writ jurisdiction."
+                                       }
+                                   ]
+                     }
+                 ]
 }

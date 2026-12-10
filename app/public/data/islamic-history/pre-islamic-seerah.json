@@ -1,31 +1,32 @@
 {
-  "topicId": "pre-islamic-seerah",
-  "topicTitle": "Pre-Islamic Arabia & Prophetic Era",
-  "sections": [
-    {
-      "subtopicId": "pre-islamic-seerah-core",
-      "subtopicTitle": "Core Concepts · Pre-Islamic Arabia & Prophetic Era",
-      "items": [
-        {
-          "id": "islamic-history-pre-islamic-seerah-001",
-          "difficulty": "M",
-          "question": "[Starter · Islamic History & Culture] Core syllabus bank initialized for 'Pre-Islamic Arabia & Prophetic Era'. Ready to populate subtopics and MCQs.",
-          "options": [
-            "Primary Syllabus Principle (Option A)",
-            "Alternative Concept (Option B)",
-            "Secondary Doctrine (Option C)",
-            "Contrasting Viewpoint (Option D)"
-          ],
-          "correctIndex": 0,
-          "explanation": "Starter entry confirming 3-level hierarchy (Islamic History & Culture → Pre-Islamic Arabia & Prophetic Era → Subtopics). Add more subtopics and items to /data/islamic-history/pre-islamic-seerah.json.",
-          "option_explanations": [
-            "Correct: Matches the primary syllabus concept.",
-            "Incorrect: Refers to an alternative framework.",
-            "Incorrect: Secondary doctrinal distinction.",
-            "Incorrect: Contrasting theoretical position."
-          ]
-        }
-      ]
-    }
-  ]
+    "subjectId":  "islamic-history",
+    "topicId":  "pre-islamic-seerah",
+    "topicTitle":  "Pre-Islamic Arabia \u0026 Prophetic Era",
+    "sections":  [
+                     {
+                         "subtopicId":  "pre-islamic-seerah-core",
+                         "subtopicTitle":  "Core Concepts · Pre-Islamic Arabia \u0026 Prophetic Era",
+                         "items":  [
+                                       {
+                                           "id":  "islamic-history-pre-islamic-seerah-001",
+                                           "difficulty":  "M",
+                                           "question":  "[Starter · Islamic History \u0026 Culture] Core syllabus bank initialized for \u0027Pre-Islamic Arabia \u0026 Prophetic Era\u0027. Ready to populate subtopics and MCQs.",
+                                           "options":  [
+                                                           "Primary Syllabus Principle (Option A)",
+                                                           "Alternative Concept (Option B)",
+                                                           "Secondary Doctrine (Option C)",
+                                                           "Contrasting Viewpoint (Option D)"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Starter entry confirming 3-level hierarchy (Islamic History \u0026 Culture → Pre-Islamic Arabia \u0026 Prophetic Era → Subtopics). Add more subtopics and items to /data/islamic-history/pre-islamic-seerah.json.",
+                                           "option_explanations":  [
+                                                                       "Correct: Matches the primary syllabus concept.",
+                                                                       "Incorrect: Refers to an alternative framework.",
+                                                                       "Incorrect: Secondary doctrinal distinction.",
+                                                                       "Incorrect: Contrasting theoretical position."
+                                                                   ]
+                                       }
+                                   ]
+                     }
+                 ]
 }

@@ -1,25 +1,26 @@
 {
-  "topicId": "state-systems",
-  "topicTitle": "State Systems & Comparative Politics",
-  "sections": [
-    {
-      "subtopicId": "separation-of-powers",
-      "subtopicTitle": "Checks, Balances & Federalism",
-      "items": [
-        {
-          "id": "pol-002",
-          "difficulty": "M",
-          "question": "Who systematically articulated the tripartite Separation of Powers in 'The Spirit of the Laws' (1748)?",
-          "options": [
-            "Baron de Montesquieu",
-            "Jean-Jacques Rousseau",
-            "John Stuart Mill",
-            "Niccolò Machiavelli"
-          ],
-          "correctIndex": 0,
-          "explanation": "Montesquieu argued that liberty requires dividing legislative, executive, and judicial powers among distinct institutions."
-        }
-      ]
-    }
-  ]
+    "subjectId":  "political-science-2",
+    "topicId":  "state-systems",
+    "topicTitle":  "State Systems \u0026 Comparative Politics",
+    "sections":  [
+                     {
+                         "subtopicId":  "separation-of-powers",
+                         "subtopicTitle":  "Checks, Balances \u0026 Federalism",
+                         "items":  [
+                                       {
+                                           "id":  "pol-002",
+                                           "difficulty":  "M",
+                                           "question":  "Who systematically articulated the tripartite Separation of Powers in \u0027The Spirit of the Laws\u0027 (1748)?",
+                                           "options":  [
+                                                           "Baron de Montesquieu",
+                                                           "Jean-Jacques Rousseau",
+                                                           "John Stuart Mill",
+                                                           "Niccolò Machiavelli"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Montesquieu argued that liberty requires dividing legislative, executive, and judicial powers among distinct institutions."
+                                       }
+                                   ]
+                     }
+                 ]
 }

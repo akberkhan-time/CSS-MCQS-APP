@@ -1,28 +1,29 @@
 {
-  "topicId": "freedom-movement",
-  "topicTitle": "Freedom Movement (1857–1947)",
-  "sections": [
-    {
-      "subtopicId": "constitutional-milestones",
-      "subtopicTitle": "Aligarh, Simla Deputation & Lahore Resolution",
-      "items": [
-        {
-          "id": "pak-fm-001",
-          "difficulty": "E",
-          "question": "Who moved the historic Lahore Resolution on March 23, 1940 at Minto Park?",
-          "options": [
-            "A.K. Fazlul Huq",
-            "Liaquat Ali Khan",
-            "Chaudhry Khaliquzzaman",
-            "Sardar Abdur Rab Nishtar"
-          ],
-          "correctIndex": 0,
-          "explanation": "A.K. Fazlul Huq (Sher-e-Bangla) moved the resolution, which was seconded by Chaudhry Khaliquzzaman.",
-          "tags": {
-            "past_paper": "CSS Pak Affairs"
-          }
-        }
-      ]
-    }
-  ]
+    "subjectId":  "pakistan-affairs",
+    "topicId":  "freedom-movement",
+    "topicTitle":  "Freedom Movement (1857–1947)",
+    "sections":  [
+                     {
+                         "subtopicId":  "constitutional-milestones",
+                         "subtopicTitle":  "Aligarh, Simla Deputation \u0026 Lahore Resolution",
+                         "items":  [
+                                       {
+                                           "id":  "pak-fm-001",
+                                           "difficulty":  "E",
+                                           "question":  "Who moved the historic Lahore Resolution on March 23, 1940 at Minto Park?",
+                                           "options":  [
+                                                           "A.K. Fazlul Huq",
+                                                           "Liaquat Ali Khan",
+                                                           "Chaudhry Khaliquzzaman",
+                                                           "Sardar Abdur Rab Nishtar"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "A.K. Fazlul Huq (Sher-e-Bangla) moved the resolution, which was seconded by Chaudhry Khaliquzzaman.",
+                                           "tags":  {
+                                                        "past_paper":  "CSS Pak Affairs"
+                                                    }
+                                       }
+                                   ]
+                     }
+                 ]
 }

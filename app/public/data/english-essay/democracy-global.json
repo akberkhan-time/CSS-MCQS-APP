@@ -1,25 +1,26 @@
 {
-  "topicId": "democracy-global",
-  "topicTitle": "Democracy & Global Affairs",
-  "sections": [
-    {
-      "subtopicId": "democratic-consolidation",
-      "subtopicTitle": "Democratic Norms & Multipolarity",
-      "items": [
-        {
-          "id": "essay-dem-001",
-          "difficulty": "M",
-          "question": "What distinguishes substantive democracy from purely procedural democracy?",
-          "options": [
-            "Protection of civil liberties, accountability, and rule of law beyond mere periodic elections",
-            "Holding elections every ten years without political parties",
-            "Eliminating constitutional checks and balances",
-            "Centralizing all legislative power in the executive"
-          ],
-          "correctIndex": 0,
-          "explanation": "Procedural democracy focuses on electoral mechanics, whereas substantive democracy requires institutional accountability, free expression, and constitutionalism."
-        }
-      ]
-    }
-  ]
+    "subjectId":  "english-essay",
+    "topicId":  "democracy-global",
+    "topicTitle":  "Democracy \u0026 Global Affairs",
+    "sections":  [
+                     {
+                         "subtopicId":  "democratic-consolidation",
+                         "subtopicTitle":  "Democratic Norms \u0026 Multipolarity",
+                         "items":  [
+                                       {
+                                           "id":  "essay-dem-001",
+                                           "difficulty":  "M",
+                                           "question":  "What distinguishes substantive democracy from purely procedural democracy?",
+                                           "options":  [
+                                                           "Protection of civil liberties, accountability, and rule of law beyond mere periodic elections",
+                                                           "Holding elections every ten years without political parties",
+                                                           "Eliminating constitutional checks and balances",
+                                                           "Centralizing all legislative power in the executive"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Procedural democracy focuses on electoral mechanics, whereas substantive democracy requires institutional accountability, free expression, and constitutionalism."
+                                       }
+                                   ]
+                     }
+                 ]
 }

@@ -1,31 +1,32 @@
 {
-  "topicId": "muslim-spain-ottomans",
-  "topicTitle": "Muslims in Spain, North Africa & Ottomans",
-  "sections": [
-    {
-      "subtopicId": "muslim-spain-ottomans-core",
-      "subtopicTitle": "Core Concepts · Muslims in Spain, North Africa & Ottomans",
-      "items": [
-        {
-          "id": "islamic-history-muslim-spain-ottomans-001",
-          "difficulty": "M",
-          "question": "[Starter · Islamic History & Culture] Core syllabus bank initialized for 'Muslims in Spain, North Africa & Ottomans'. Ready to populate subtopics and MCQs.",
-          "options": [
-            "Primary Syllabus Principle (Option A)",
-            "Alternative Concept (Option B)",
-            "Secondary Doctrine (Option C)",
-            "Contrasting Viewpoint (Option D)"
-          ],
-          "correctIndex": 0,
-          "explanation": "Starter entry confirming 3-level hierarchy (Islamic History & Culture → Muslims in Spain, North Africa & Ottomans → Subtopics). Add more subtopics and items to /data/islamic-history/muslim-spain-ottomans.json.",
-          "option_explanations": [
-            "Correct: Matches the primary syllabus concept.",
-            "Incorrect: Refers to an alternative framework.",
-            "Incorrect: Secondary doctrinal distinction.",
-            "Incorrect: Contrasting theoretical position."
-          ]
-        }
-      ]
-    }
-  ]
+    "subjectId":  "islamic-history",
+    "topicId":  "muslim-spain-ottomans",
+    "topicTitle":  "Muslims in Spain, North Africa \u0026 Ottomans",
+    "sections":  [
+                     {
+                         "subtopicId":  "muslim-spain-ottomans-core",
+                         "subtopicTitle":  "Core Concepts · Muslims in Spain, North Africa \u0026 Ottomans",
+                         "items":  [
+                                       {
+                                           "id":  "islamic-history-muslim-spain-ottomans-001",
+                                           "difficulty":  "M",
+                                           "question":  "[Starter · Islamic History \u0026 Culture] Core syllabus bank initialized for \u0027Muslims in Spain, North Africa \u0026 Ottomans\u0027. Ready to populate subtopics and MCQs.",
+                                           "options":  [
+                                                           "Primary Syllabus Principle (Option A)",
+                                                           "Alternative Concept (Option B)",
+                                                           "Secondary Doctrine (Option C)",
+                                                           "Contrasting Viewpoint (Option D)"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Starter entry confirming 3-level hierarchy (Islamic History \u0026 Culture → Muslims in Spain, North Africa \u0026 Ottomans → Subtopics). Add more subtopics and items to /data/islamic-history/muslim-spain-ottomans.json.",
+                                           "option_explanations":  [
+                                                                       "Correct: Matches the primary syllabus concept.",
+                                                                       "Incorrect: Refers to an alternative framework.",
+                                                                       "Incorrect: Secondary doctrinal distinction.",
+                                                                       "Incorrect: Contrasting theoretical position."
+                                                                   ]
+                                       }
+                                   ]
+                     }
+                 ]
 }

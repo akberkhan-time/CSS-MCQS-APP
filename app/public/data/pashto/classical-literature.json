@@ -1,41 +1,42 @@
 {
-  "topicId": "classical-literature",
-  "topicTitle": "Classical Poetry & Literature",
-  "sections": [
-    {
-      "subtopicId": "classical-masters",
-      "subtopicTitle": "Khushal Khan Khattak, Rahman Baba & Bayazid Ansari",
-      "items": [
-        {
-          "id": "psh-001",
-          "difficulty": "E",
-          "question": "Who authored 'Khair-ul-Bayan', widely recognized as one of the earliest foundational prose works in Pashto literature?",
-          "options": [
-            "Bayazid Ansari (Pir Roshan)",
-            "Khushal Khan Khattak",
-            "Abdur Rahman Baba",
-            "Amir Hamza Khan Shinwari"
-          ],
-          "correctIndex": 0,
-          "explanation": "Bayazid Ansari (1525–1585), founder of the Roshani movement, composed Khair-ul-Bayan and standardized several Pashto orthographic characters.",
-          "tags": {
-            "past_paper": "CSS Pashto"
-          }
-        },
-        {
-          "id": "psh-002",
-          "difficulty": "M",
-          "question": "Which renowned Pashto poet is celebrated as the 'Father of Pashto Ghazal' (Baba-e-Ghazal)?",
-          "options": [
-            "Amir Hamza Khan Shinwari",
-            "Ghani Khan",
-            "Abdul Hamid Baba",
-            "Kazim Khan Shaida"
-          ],
-          "correctIndex": 0,
-          "explanation": "Amir Hamza Khan Shinwari synthesized classical mystical themes with modern Pashtun cultural consciousness in the Pashto ghazal."
-        }
-      ]
-    }
-  ]
+    "subjectId":  "pashto",
+    "topicId":  "classical-literature",
+    "topicTitle":  "Classical Poetry \u0026 Literature",
+    "sections":  [
+                     {
+                         "subtopicId":  "classical-masters",
+                         "subtopicTitle":  "Khushal Khan Khattak, Rahman Baba \u0026 Bayazid Ansari",
+                         "items":  [
+                                       {
+                                           "id":  "psh-001",
+                                           "difficulty":  "E",
+                                           "question":  "Who authored \u0027Khair-ul-Bayan\u0027, widely recognized as one of the earliest foundational prose works in Pashto literature?",
+                                           "options":  [
+                                                           "Bayazid Ansari (Pir Roshan)",
+                                                           "Khushal Khan Khattak",
+                                                           "Abdur Rahman Baba",
+                                                           "Amir Hamza Khan Shinwari"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Bayazid Ansari (1525–1585), founder of the Roshani movement, composed Khair-ul-Bayan and standardized several Pashto orthographic characters.",
+                                           "tags":  {
+                                                        "past_paper":  "CSS Pashto"
+                                                    }
+                                       },
+                                       {
+                                           "id":  "psh-002",
+                                           "difficulty":  "M",
+                                           "question":  "Which renowned Pashto poet is celebrated as the \u0027Father of Pashto Ghazal\u0027 (Baba-e-Ghazal)?",
+                                           "options":  [
+                                                           "Amir Hamza Khan Shinwari",
+                                                           "Ghani Khan",
+                                                           "Abdul Hamid Baba",
+                                                           "Kazim Khan Shaida"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Amir Hamza Khan Shinwari synthesized classical mystical themes with modern Pashtun cultural consciousness in the Pashto ghazal."
+                                       }
+                                   ]
+                     }
+                 ]
 }

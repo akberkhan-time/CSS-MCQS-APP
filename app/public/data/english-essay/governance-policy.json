@@ -1,28 +1,29 @@
 {
-  "topicId": "governance-policy",
-  "topicTitle": "Governance & Public Policy",
-  "sections": [
-    {
-      "subtopicId": "institutional-reform",
-      "subtopicTitle": "Rule of Law & Institutional Capacity",
-      "items": [
-        {
-          "id": "essay-gov-001",
-          "difficulty": "M",
-          "question": "In public policy literature, 'extractive institutions' (Acemoglu & Robinson) primarily refer to:",
-          "options": [
-            "Institutions designed to concentrate power and wealth in the hands of a narrow elite",
-            "Agencies dedicated solely to mining and natural resource extraction",
-            "Decentralized local governments with broad citizen participation",
-            "Independent judicial review commissions"
-          ],
-          "correctIndex": 0,
-          "explanation": "Daron Acemoglu and James Robinson contrast inclusive institutions (broad property rights and rule of law) with extractive institutions that stifle long-term prosperity.",
-          "tags": {
-            "reference": "Why Nations Fail — Acemoglu & Robinson"
-          }
-        }
-      ]
-    }
-  ]
+    "subjectId":  "english-essay",
+    "topicId":  "governance-policy",
+    "topicTitle":  "Governance \u0026 Public Policy",
+    "sections":  [
+                     {
+                         "subtopicId":  "institutional-reform",
+                         "subtopicTitle":  "Rule of Law \u0026 Institutional Capacity",
+                         "items":  [
+                                       {
+                                           "id":  "essay-gov-001",
+                                           "difficulty":  "M",
+                                           "question":  "In public policy literature, \u0027extractive institutions\u0027 (Acemoglu \u0026 Robinson) primarily refer to:",
+                                           "options":  [
+                                                           "Institutions designed to concentrate power and wealth in the hands of a narrow elite",
+                                                           "Agencies dedicated solely to mining and natural resource extraction",
+                                                           "Decentralized local governments with broad citizen participation",
+                                                           "Independent judicial review commissions"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Daron Acemoglu and James Robinson contrast inclusive institutions (broad property rights and rule of law) with extractive institutions that stifle long-term prosperity.",
+                                           "tags":  {
+                                                        "reference":  "Why Nations Fail — Acemoglu \u0026 Robinson"
+                                                    }
+                                       }
+                                   ]
+                     }
+                 ]
 }

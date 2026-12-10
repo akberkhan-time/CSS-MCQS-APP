@@ -1,31 +1,32 @@
 {
-  "topicId": "human-rights-women",
-  "topicTitle": "Human Rights & Status of Women in Islam",
-  "sections": [
-    {
-      "subtopicId": "human-rights-women-core",
-      "subtopicTitle": "Core Concepts · Human Rights & Status of Women in Islam",
-      "items": [
-        {
-          "id": "islamic-studies-human-rights-women-001",
-          "difficulty": "M",
-          "question": "[Starter · Islamic Studies] Core syllabus bank initialized for 'Human Rights & Status of Women in Islam'. Ready to populate subtopics and MCQs.",
-          "options": [
-            "Primary Syllabus Principle (Option A)",
-            "Alternative Concept (Option B)",
-            "Secondary Doctrine (Option C)",
-            "Contrasting Viewpoint (Option D)"
-          ],
-          "correctIndex": 0,
-          "explanation": "Starter entry confirming 3-level hierarchy (Islamic Studies → Human Rights & Status of Women in Islam → Subtopics). Add more subtopics and items to /data/islamic-studies/human-rights-women.json.",
-          "option_explanations": [
-            "Correct: Matches the primary syllabus concept.",
-            "Incorrect: Refers to an alternative framework.",
-            "Incorrect: Secondary doctrinal distinction.",
-            "Incorrect: Contrasting theoretical position."
-          ]
-        }
-      ]
-    }
-  ]
+    "subjectId":  "islamic-studies",
+    "topicId":  "human-rights-women",
+    "topicTitle":  "Human Rights \u0026 Status of Women in Islam",
+    "sections":  [
+                     {
+                         "subtopicId":  "human-rights-women-core",
+                         "subtopicTitle":  "Core Concepts · Human Rights \u0026 Status of Women in Islam",
+                         "items":  [
+                                       {
+                                           "id":  "islamic-studies-human-rights-women-001",
+                                           "difficulty":  "M",
+                                           "question":  "[Starter · Islamic Studies] Core syllabus bank initialized for \u0027Human Rights \u0026 Status of Women in Islam\u0027. Ready to populate subtopics and MCQs.",
+                                           "options":  [
+                                                           "Primary Syllabus Principle (Option A)",
+                                                           "Alternative Concept (Option B)",
+                                                           "Secondary Doctrine (Option C)",
+                                                           "Contrasting Viewpoint (Option D)"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Starter entry confirming 3-level hierarchy (Islamic Studies → Human Rights \u0026 Status of Women in Islam → Subtopics). Add more subtopics and items to /data/islamic-studies/human-rights-women.json.",
+                                           "option_explanations":  [
+                                                                       "Correct: Matches the primary syllabus concept.",
+                                                                       "Incorrect: Refers to an alternative framework.",
+                                                                       "Incorrect: Secondary doctrinal distinction.",
+                                                                       "Incorrect: Contrasting theoretical position."
+                                                                   ]
+                                       }
+                                   ]
+                     }
+                 ]
 }

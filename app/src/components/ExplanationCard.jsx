@@ -1,6 +1,7 @@
 import React from 'react';
 import { CheckCircle2, Lightbulb, BookMarked, Quote, Sparkles } from 'lucide-react';
 import TagMetadataRenderer from './TagMetadataRenderer.jsx';
+import EnrichmentBlocks from './EnrichmentBlocks.jsx';
 
 function getTermWord(entry) {
   if (!entry) return '';
@@ -188,6 +189,7 @@ export default function ExplanationCard({ question }) {
           tags={tags}
           excludeKeys={isVocab ? ['urdu_meaning', 'trick'] : []}
         />
+        <EnrichmentBlocks question={question} />
       </div>
     </div>
   );

@@ -1,28 +1,29 @@
 {
-  "topicId": "thesis-outlines",
-  "topicTitle": "Thesis & Outline Architecture",
-  "sections": [
-    {
-      "subtopicId": "structural-logic",
-      "subtopicTitle": "Thesis Statements & Paragraph Cohesion",
-      "items": [
-        {
-          "id": "essay-001",
-          "difficulty": "E",
-          "question": "Where should the thesis statement ideally appear in a formal CSS analytical essay?",
-          "options": [
-            "At the end of the introductory paragraph, bridging background context to the outline",
-            "As the very first sentence of the introduction before any context",
-            "Only inside the concluding paragraph after all arguments",
-            "Inside a footnote below the title"
-          ],
-          "correctIndex": 0,
-          "explanation": "Placing a clear, arguable thesis at the close of the introduction anchors the examiner before reading your structured outline and body paragraphs.",
-          "tags": {
-            "rule": "Hook -> Context -> Bridge -> Thesis Statement"
-          }
-        }
-      ]
-    }
-  ]
+    "subjectId":  "english-essay",
+    "topicId":  "thesis-outlines",
+    "topicTitle":  "Thesis \u0026 Outline Architecture",
+    "sections":  [
+                     {
+                         "subtopicId":  "structural-logic",
+                         "subtopicTitle":  "Thesis Statements \u0026 Paragraph Cohesion",
+                         "items":  [
+                                       {
+                                           "id":  "essay-001",
+                                           "difficulty":  "E",
+                                           "question":  "Where should the thesis statement ideally appear in a formal CSS analytical essay?",
+                                           "options":  [
+                                                           "At the end of the introductory paragraph, bridging background context to the outline",
+                                                           "As the very first sentence of the introduction before any context",
+                                                           "Only inside the concluding paragraph after all arguments",
+                                                           "Inside a footnote below the title"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Placing a clear, arguable thesis at the close of the introduction anchors the examiner before reading your structured outline and body paragraphs.",
+                                           "tags":  {
+                                                        "rule":  "Hook -\u003e Context -\u003e Bridge -\u003e Thesis Statement"
+                                                    }
+                                       }
+                                   ]
+                     }
+                 ]
 }

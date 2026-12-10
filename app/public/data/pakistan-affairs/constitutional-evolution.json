@@ -1,25 +1,26 @@
 {
-  "topicId": "constitutional-evolution",
-  "topicTitle": "Constitutional Evolution",
-  "sections": [
-    {
-      "subtopicId": "1973-constitution",
-      "subtopicTitle": "Objectives Resolution & 1973 Constitution",
-      "items": [
-        {
-          "id": "pak-con-001",
-          "difficulty": "M",
-          "question": "Which Constitutional Amendment incorporated the Objectives Resolution (1949) as a substantive part of the 1973 Constitution via Article 2A?",
-          "options": [
-            "Eighth Amendment (1985)",
-            "Eighteenth Amendment (2010)",
-            "First Amendment (1974)",
-            "Thirteenth Amendment (1997)"
-          ],
-          "correctIndex": 0,
-          "explanation": "Presidential Order No. 14 of 1985 and the Eighth Amendment inserted Article 2A, making the Objectives Resolution an operative part of the Constitution."
-        }
-      ]
-    }
-  ]
+    "subjectId":  "pakistan-affairs",
+    "topicId":  "constitutional-evolution",
+    "topicTitle":  "Constitutional Evolution",
+    "sections":  [
+                     {
+                         "subtopicId":  "1973-constitution",
+                         "subtopicTitle":  "Objectives Resolution \u0026 1973 Constitution",
+                         "items":  [
+                                       {
+                                           "id":  "pak-con-001",
+                                           "difficulty":  "M",
+                                           "question":  "Which Constitutional Amendment incorporated the Objectives Resolution (1949) as a substantive part of the 1973 Constitution via Article 2A?",
+                                           "options":  [
+                                                           "Eighth Amendment (1985)",
+                                                           "Eighteenth Amendment (2010)",
+                                                           "First Amendment (1974)",
+                                                           "Thirteenth Amendment (1997)"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Presidential Order No. 14 of 1985 and the Eighth Amendment inserted Article 2A, making the Objectives Resolution an operative part of the Constitution."
+                                       }
+                                   ]
+                     }
+                 ]
 }

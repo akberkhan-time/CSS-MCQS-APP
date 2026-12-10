@@ -70,6 +70,12 @@ export function normalizeFixedMcqData(rawJson, options = {}) {
           : 0;
 
       const stemText = String(item.question || item.prompt);
+      const rawHolistic =
+        typeof item.holistic_note === 'string'
+          ? item.holistic_note.trim()
+          : typeof item.holisticNote === 'string'
+          ? item.holisticNote.trim()
+          : '';
 
       normalized.push({
         id,
@@ -85,6 +91,7 @@ export function normalizeFixedMcqData(rawJson, options = {}) {
         options: opts,
         correctIndex: safeCorrectIdx,
         explanation: typeof item.explanation === 'string' ? item.explanation : '',
+        holisticNote: rawHolistic || null,
         option_explanations: optExps,
         option_tags: optTags,
         tags: rawTags,

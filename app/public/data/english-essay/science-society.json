@@ -1,31 +1,32 @@
 {
-  "topicId": "science-society",
-  "topicTitle": "Education, Technology & Social Change",
-  "sections": [
-    {
-      "subtopicId": "science-society-core",
-      "subtopicTitle": "Core Concepts · Education, Technology & Social Change",
-      "items": [
-        {
-          "id": "english-essay-science-society-001",
-          "difficulty": "M",
-          "question": "[Starter · English Essay] Core syllabus bank initialized for 'Education, Technology & Social Change'. Ready to populate subtopics and MCQs.",
-          "options": [
-            "Primary Syllabus Principle (Option A)",
-            "Alternative Concept (Option B)",
-            "Secondary Doctrine (Option C)",
-            "Contrasting Viewpoint (Option D)"
-          ],
-          "correctIndex": 0,
-          "explanation": "Starter entry confirming 3-level hierarchy (English Essay → Education, Technology & Social Change → Subtopics). Add more subtopics and items to /data/english-essay/science-society.json.",
-          "option_explanations": [
-            "Correct: Matches the primary syllabus concept.",
-            "Incorrect: Refers to an alternative framework.",
-            "Incorrect: Secondary doctrinal distinction.",
-            "Incorrect: Contrasting theoretical position."
-          ]
-        }
-      ]
-    }
-  ]
+    "subjectId":  "english-essay",
+    "topicId":  "science-society",
+    "topicTitle":  "Education, Technology \u0026 Social Change",
+    "sections":  [
+                     {
+                         "subtopicId":  "science-society-core",
+                         "subtopicTitle":  "Core Concepts · Education, Technology \u0026 Social Change",
+                         "items":  [
+                                       {
+                                           "id":  "english-essay-science-society-001",
+                                           "difficulty":  "M",
+                                           "question":  "[Starter · English Essay] Core syllabus bank initialized for \u0027Education, Technology \u0026 Social Change\u0027. Ready to populate subtopics and MCQs.",
+                                           "options":  [
+                                                           "Primary Syllabus Principle (Option A)",
+                                                           "Alternative Concept (Option B)",
+                                                           "Secondary Doctrine (Option C)",
+                                                           "Contrasting Viewpoint (Option D)"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Starter entry confirming 3-level hierarchy (English Essay → Education, Technology \u0026 Social Change → Subtopics). Add more subtopics and items to /data/english-essay/science-society.json.",
+                                           "option_explanations":  [
+                                                                       "Correct: Matches the primary syllabus concept.",
+                                                                       "Incorrect: Refers to an alternative framework.",
+                                                                       "Incorrect: Secondary doctrinal distinction.",
+                                                                       "Incorrect: Contrasting theoretical position."
+                                                                   ]
+                                       }
+                                   ]
+                     }
+                 ]
 }

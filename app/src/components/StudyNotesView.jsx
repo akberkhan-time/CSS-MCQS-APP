@@ -63,6 +63,21 @@ function matchesSearch(q, term) {
     q.tags?.urdu_meaning,
     q.tags?.trick,
     q.tags?.past_paper,
+    q.tags?.rule,
+    q.tags?.confusables,
+    q.tags?.simple_explanation,
+    q.tags?.root_etymology,
+    q.tags?.pronunciation,
+    q.tags?.register,
+    q.tags?.css_usage_tip,
+    q.tags?.memory_tip,
+    q.tags?.related_urdu_idiom,
+    q.tags?.pashto_related?.pashto,
+    q.tags?.pashto_related?.roman,
+    q.tags?.pashto_related?.urdu_meaning,
+    q.tags?.pashto_related?.english_meaning,
+    ...(Array.isArray(q.tags?.related_english_idioms) ? q.tags.related_english_idioms : []),
+    ...(Array.isArray(q.tags?.collocations) ? q.tags.collocations : []),
     q.extra?.paper,
     q.extra?.syllabus_link,
     q.extra?.example,
@@ -546,10 +561,10 @@ export default function StudyNotesView({
                                 rec.explanation &&
                                 rec.explanation !== rec.meaning && <p>{rec.explanation}</p>}
 
-                              {activeFields.metaBadges !== false && (
+                              {activeFields.customTags !== false && (
                                 <TagMetadataRenderer
                                   tags={tags}
-                                  excludeKeys={['urdu_meaning', 'trick']}
+                                  excludeKeys={['urdu_meaning', 'trick', 'past_paper']}
                                 />
                               )}
                             </div>
@@ -630,11 +645,27 @@ export default function StudyNotesView({
                             </div>
                           )}
 
+                          {/* Holistic Note / Key Takeaway */}
+                          {activeFields.holisticNote !== false && q.holisticNote && (
+                            <div className="flex items-start gap-2 rounded-xl bg-amber-50/90 border border-amber-200/90 dark:bg-amber-950/40 dark:border-amber-800/70 px-3 py-2 text-xs sm:text-sm font-semibold text-amber-950 dark:text-amber-200 leading-relaxed">
+                              <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                              <p>{q.holisticNote}</p>
+                            </div>
+                          )}
+
                           {/* Core Explanation */}
                           {activeFields.explanation !== false && q.explanation && (
                             <p className="text-xs sm:text-[14px] font-medium text-slate-700 dark:text-slate-300 leading-relaxed">
                               {q.explanation}
                             </p>
+                          )}
+
+                          {/* Structured Exam Rules, Hooks, Urdu, Pashto & Idiom Tags */}
+                          {activeFields.customTags !== false && (
+                            <TagMetadataRenderer
+                              tags={q.tags}
+                              excludeKeys={['past_paper']}
+                            />
                           )}
 
                           {/* All-Options Breakdown */}

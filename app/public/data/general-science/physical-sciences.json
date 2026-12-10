@@ -1,41 +1,42 @@
 {
-  "topicId": "physical-sciences",
-  "topicTitle": "Physical Sciences",
-  "sections": [
-    {
-      "subtopicId": "astronomy-physics",
-      "subtopicTitle": "Astronomy, Optics & Energy",
-      "items": [
-        {
-          "id": "gsa-phys-001",
-          "difficulty": "E",
-          "question": "Which atmospheric phenomenon causes the blue color of the clear daytime sky?",
-          "options": [
-            "Rayleigh scattering of shorter-wavelength sunlight by air molecules",
-            "Total internal reflection in stratospheric ozone",
-            "Diffraction of infrared radiation by water vapor",
-            "Absorption of red light by nitrogen gas"
-          ],
-          "correctIndex": 0,
-          "explanation": "Rayleigh scattering is inversely proportional to the fourth power of wavelength, scattering shorter blue wavelengths much more strongly than red.",
-          "tags": {
-            "past_paper": "CSS GSA 2019"
-          }
-        },
-        {
-          "id": "gsa-phys-002",
-          "difficulty": "M",
-          "question": "Which semiconductor device converts direct solar irradiance directly into electrical current via the photovoltaic effect?",
-          "options": [
-            "p-n junction silicon solar cell",
-            "Thermionic vacuum diode",
-            "Piezoelectric quartz oscillator",
-            "Electrolytic capacitor"
-          ],
-          "correctIndex": 0,
-          "explanation": "Photons with energy exceeding silicon's bandgap (~1.1 eV) excite electron-hole pairs across the p-n junction, generating DC power."
-        }
-      ]
-    }
-  ]
+    "subjectId":  "general-science",
+    "topicId":  "physical-sciences",
+    "topicTitle":  "Physical Sciences",
+    "sections":  [
+                     {
+                         "subtopicId":  "astronomy-physics",
+                         "subtopicTitle":  "Astronomy, Optics \u0026 Energy",
+                         "items":  [
+                                       {
+                                           "id":  "gsa-phys-001",
+                                           "difficulty":  "E",
+                                           "question":  "Which atmospheric phenomenon causes the blue color of the clear daytime sky?",
+                                           "options":  [
+                                                           "Rayleigh scattering of shorter-wavelength sunlight by air molecules",
+                                                           "Total internal reflection in stratospheric ozone",
+                                                           "Diffraction of infrared radiation by water vapor",
+                                                           "Absorption of red light by nitrogen gas"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Rayleigh scattering is inversely proportional to the fourth power of wavelength, scattering shorter blue wavelengths much more strongly than red.",
+                                           "tags":  {
+                                                        "past_paper":  "CSS GSA 2019"
+                                                    }
+                                       },
+                                       {
+                                           "id":  "gsa-phys-002",
+                                           "difficulty":  "M",
+                                           "question":  "Which semiconductor device converts direct solar irradiance directly into electrical current via the photovoltaic effect?",
+                                           "options":  [
+                                                           "p-n junction silicon solar cell",
+                                                           "Thermionic vacuum diode",
+                                                           "Piezoelectric quartz oscillator",
+                                                           "Electrolytic capacitor"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Photons with energy exceeding silicon\u0027s bandgap (~1.1 eV) excite electron-hole pairs across the p-n junction, generating DC power."
+                                       }
+                                   ]
+                     }
+                 ]
 }

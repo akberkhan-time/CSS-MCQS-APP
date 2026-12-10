@@ -1,25 +1,26 @@
 {
-  "topicId": "umayyad-abbasid-heritage",
-  "topicTitle": "Umayyad, Abbasid & Muslim Heritage",
-  "sections": [
-    {
-      "subtopicId": "golden-age-science",
-      "subtopicTitle": "Bayt al-Hikmah & Andalusian Scholarship",
-      "items": [
-        {
-          "id": "ihc-002",
-          "difficulty": "M",
-          "question": "During whose Abbasid Caliphate did Bayt al-Hikmah (House of Wisdom) in Baghdad reach its zenith as a premier center of translation and scientific research?",
-          "options": [
-            "Caliph Al-Ma'mun",
-            "Caliph Al-Mansur",
-            "Caliph Al-Mutawakkil",
-            "Caliph Al-Mu'tasim"
-          ],
-          "correctIndex": 0,
-          "explanation": "Founded under Harun al-Rashid and greatly expanded by Al-Ma'mun (r. 813–833), Bayt al-Hikmah fostered scholars like Al-Khwarizmi and Hunayn ibn Ishaq."
-        }
-      ]
-    }
-  ]
+    "subjectId":  "islamic-history",
+    "topicId":  "umayyad-abbasid-heritage",
+    "topicTitle":  "Umayyad, Abbasid \u0026 Muslim Heritage",
+    "sections":  [
+                     {
+                         "subtopicId":  "golden-age-science",
+                         "subtopicTitle":  "Bayt al-Hikmah \u0026 Andalusian Scholarship",
+                         "items":  [
+                                       {
+                                           "id":  "ihc-002",
+                                           "difficulty":  "M",
+                                           "question":  "During whose Abbasid Caliphate did Bayt al-Hikmah (House of Wisdom) in Baghdad reach its zenith as a premier center of translation and scientific research?",
+                                           "options":  [
+                                                           "Caliph Al-Ma\u0027mun",
+                                                           "Caliph Al-Mansur",
+                                                           "Caliph Al-Mutawakkil",
+                                                           "Caliph Al-Mu\u0027tasim"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Founded under Harun al-Rashid and greatly expanded by Al-Ma\u0027mun (r. 813–833), Bayt al-Hikmah fostered scholars like Al-Khwarizmi and Hunayn ibn Ishaq."
+                                       }
+                                   ]
+                     }
+                 ]
 }

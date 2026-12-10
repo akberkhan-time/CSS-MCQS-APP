@@ -1,25 +1,26 @@
 {
-  "topicId": "criminal-justice",
-  "topicTitle": "Criminal Justice & Investigation",
-  "sections": [
-    {
-      "subtopicId": "policing-forensics",
-      "subtopicTitle": "Community Policing & Forensics",
-      "items": [
-        {
-          "id": "crim-002",
-          "difficulty": "M",
-          "question": "What does Locard's Exchange Principle state in forensic science?",
-          "options": [
-            "Every contact between two objects leaves a trace",
-            "Eyewitness testimony outweighs physical evidence",
-            "Fingerprints change every seven years",
-            "Circumstantial evidence is inadmissible in felony trials"
-          ],
-          "correctIndex": 0,
-          "explanation": "Dr. Edmond Locard formulated the foundational forensic maxim that whenever two objects come into contact, there is always a transfer of material."
-        }
-      ]
-    }
-  ]
+    "subjectId":  "criminology",
+    "topicId":  "criminal-justice",
+    "topicTitle":  "Criminal Justice \u0026 Investigation",
+    "sections":  [
+                     {
+                         "subtopicId":  "policing-forensics",
+                         "subtopicTitle":  "Community Policing \u0026 Forensics",
+                         "items":  [
+                                       {
+                                           "id":  "crim-002",
+                                           "difficulty":  "M",
+                                           "question":  "What does Locard\u0027s Exchange Principle state in forensic science?",
+                                           "options":  [
+                                                           "Every contact between two objects leaves a trace",
+                                                           "Eyewitness testimony outweighs physical evidence",
+                                                           "Fingerprints change every seven years",
+                                                           "Circumstantial evidence is inadmissible in felony trials"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Dr. Edmond Locard formulated the foundational forensic maxim that whenever two objects come into contact, there is always a transfer of material."
+                                       }
+                                   ]
+                     }
+                 ]
 }

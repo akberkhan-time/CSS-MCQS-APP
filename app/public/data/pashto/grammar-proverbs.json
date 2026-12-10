@@ -1,25 +1,26 @@
 {
-  "topicId": "grammar-proverbs",
-  "topicTitle": "Grammar, Folk Genres & Proverbs",
-  "sections": [
-    {
-      "subtopicId": "folk-forms",
-      "subtopicTitle": "Tappa, Charbaita & Pashto Proverbs",
-      "items": [
-        {
-          "id": "psh-003",
-          "difficulty": "E",
-          "question": "What is the traditional metrical structure of a Pashto 'Tappa' (Landay)?",
-          "options": [
-            "Two unrhymed lines: the first of 9 syllables and the second of 13 syllables",
-            "Four rhyming quatrains in AAAA meter",
-            "A fourteen-line sonnet with a closing couplet",
-            "Three lines of equal 10-syllable length"
-          ],
-          "correctIndex": 0,
-          "explanation": "The Tappa is the oldest and most iconic folk genre in Pashto oral literature, consisting of a 9-syllable opening line followed by a 13-syllable second line."
-        }
-      ]
-    }
-  ]
+    "subjectId":  "pashto",
+    "topicId":  "grammar-proverbs",
+    "topicTitle":  "Grammar, Folk Genres \u0026 Proverbs",
+    "sections":  [
+                     {
+                         "subtopicId":  "folk-forms",
+                         "subtopicTitle":  "Tappa, Charbaita \u0026 Pashto Proverbs",
+                         "items":  [
+                                       {
+                                           "id":  "psh-003",
+                                           "difficulty":  "E",
+                                           "question":  "What is the traditional metrical structure of a Pashto \u0027Tappa\u0027 (Landay)?",
+                                           "options":  [
+                                                           "Two unrhymed lines: the first of 9 syllables and the second of 13 syllables",
+                                                           "Four rhyming quatrains in AAAA meter",
+                                                           "A fourteen-line sonnet with a closing couplet",
+                                                           "Three lines of equal 10-syllable length"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "The Tappa is the oldest and most iconic folk genre in Pashto oral literature, consisting of a 9-syllable opening line followed by a 13-syllable second line."
+                                       }
+                                   ]
+                     }
+                 ]
 }

@@ -1,31 +1,32 @@
 {
-  "topicId": "state-sovereignty",
-  "topicTitle": "State, Sovereignty & Political Concepts",
-  "sections": [
-    {
-      "subtopicId": "state-sovereignty-core",
-      "subtopicTitle": "Core Concepts · State, Sovereignty & Political Concepts",
-      "items": [
-        {
-          "id": "political-science-1-state-sovereignty-001",
-          "difficulty": "M",
-          "question": "[Starter · Political Science - I] Core syllabus bank initialized for 'State, Sovereignty & Political Concepts'. Ready to populate subtopics and MCQs.",
-          "options": [
-            "Primary Syllabus Principle (Option A)",
-            "Alternative Concept (Option B)",
-            "Secondary Doctrine (Option C)",
-            "Contrasting Viewpoint (Option D)"
-          ],
-          "correctIndex": 0,
-          "explanation": "Starter entry confirming 3-level hierarchy (Political Science - I → State, Sovereignty & Political Concepts → Subtopics). Add more subtopics and items to /data/political-science-1/state-sovereignty.json.",
-          "option_explanations": [
-            "Correct: Matches the primary syllabus concept.",
-            "Incorrect: Refers to an alternative framework.",
-            "Incorrect: Secondary doctrinal distinction.",
-            "Incorrect: Contrasting theoretical position."
-          ]
-        }
-      ]
-    }
-  ]
+    "subjectId":  "political-science-1",
+    "topicId":  "state-sovereignty",
+    "topicTitle":  "State, Sovereignty \u0026 Political Concepts",
+    "sections":  [
+                     {
+                         "subtopicId":  "state-sovereignty-core",
+                         "subtopicTitle":  "Core Concepts · State, Sovereignty \u0026 Political Concepts",
+                         "items":  [
+                                       {
+                                           "id":  "political-science-1-state-sovereignty-001",
+                                           "difficulty":  "M",
+                                           "question":  "[Starter · Political Science - I] Core syllabus bank initialized for \u0027State, Sovereignty \u0026 Political Concepts\u0027. Ready to populate subtopics and MCQs.",
+                                           "options":  [
+                                                           "Primary Syllabus Principle (Option A)",
+                                                           "Alternative Concept (Option B)",
+                                                           "Secondary Doctrine (Option C)",
+                                                           "Contrasting Viewpoint (Option D)"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Starter entry confirming 3-level hierarchy (Political Science - I → State, Sovereignty \u0026 Political Concepts → Subtopics). Add more subtopics and items to /data/political-science-1/state-sovereignty.json.",
+                                           "option_explanations":  [
+                                                                       "Correct: Matches the primary syllabus concept.",
+                                                                       "Incorrect: Refers to an alternative framework.",
+                                                                       "Incorrect: Secondary doctrinal distinction.",
+                                                                       "Incorrect: Contrasting theoretical position."
+                                                                   ]
+                                       }
+                                   ]
+                     }
+                 ]
 }

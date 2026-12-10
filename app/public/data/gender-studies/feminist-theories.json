@@ -1,25 +1,26 @@
 {
-  "topicId": "feminist-theories",
-  "topicTitle": "Feminist Theories & Movements",
-  "sections": [
-    {
-      "subtopicId": "waves-perspectives",
-      "subtopicTitle": "Waves of Feminism & Intersectionality",
-      "items": [
-        {
-          "id": "gen-001",
-          "difficulty": "E",
-          "question": "Who coined the analytical framework 'Intersectionality' in 1989 to examine overlapping systems of discrimination?",
-          "options": [
-            "Kimberlé Crenshaw",
-            "Simone de Beauvoir",
-            "Betty Friedan",
-            "Judith Butler"
-          ],
-          "correctIndex": 0,
-          "explanation": "Legal scholar Kimberlé Crenshaw introduced intersectionality to explain how race, class, and gender intersect to shape lived experiences."
-        }
-      ]
-    }
-  ]
+    "subjectId":  "gender-studies",
+    "topicId":  "feminist-theories",
+    "topicTitle":  "Feminist Theories \u0026 Movements",
+    "sections":  [
+                     {
+                         "subtopicId":  "waves-perspectives",
+                         "subtopicTitle":  "Waves of Feminism \u0026 Intersectionality",
+                         "items":  [
+                                       {
+                                           "id":  "gen-001",
+                                           "difficulty":  "E",
+                                           "question":  "Who coined the analytical framework \u0027Intersectionality\u0027 in 1989 to examine overlapping systems of discrimination?",
+                                           "options":  [
+                                                           "Kimberlé Crenshaw",
+                                                           "Simone de Beauvoir",
+                                                           "Betty Friedan",
+                                                           "Judith Butler"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Legal scholar Kimberlé Crenshaw introduced intersectionality to explain how race, class, and gender intersect to shape lived experiences."
+                                       }
+                                   ]
+                     }
+                 ]
 }

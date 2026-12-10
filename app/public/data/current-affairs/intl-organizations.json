@@ -1,25 +1,26 @@
 {
-  "topicId": "intl-organizations",
-  "topicTitle": "International Organizations",
-  "sections": [
-    {
-      "subtopicId": "un-system",
-      "subtopicTitle": "United Nations, Bretton Woods & Regional Bodies",
-      "items": [
-        {
-          "id": "ca-org-001",
-          "difficulty": "E",
-          "question": "Where is the permanent seat of the International Court of Justice (ICJ)?",
-          "options": [
-            "The Hague, Netherlands",
-            "Geneva, Switzerland",
-            "Vienna, Austria",
-            "New York, USA"
-          ],
-          "correctIndex": 0,
-          "explanation": "The ICJ is the only principal organ of the United Nations located outside New York, seated at the Peace Palace in The Hague."
-        }
-      ]
-    }
-  ]
+    "subjectId":  "current-affairs",
+    "topicId":  "intl-organizations",
+    "topicTitle":  "International Organizations",
+    "sections":  [
+                     {
+                         "subtopicId":  "un-system",
+                         "subtopicTitle":  "United Nations, Bretton Woods \u0026 Regional Bodies",
+                         "items":  [
+                                       {
+                                           "id":  "ca-org-001",
+                                           "difficulty":  "E",
+                                           "question":  "Where is the permanent seat of the International Court of Justice (ICJ)?",
+                                           "options":  [
+                                                           "The Hague, Netherlands",
+                                                           "Geneva, Switzerland",
+                                                           "Vienna, Austria",
+                                                           "New York, USA"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "The ICJ is the only principal organ of the United Nations located outside New York, seated at the Peace Palace in The Hague."
+                                       }
+                                   ]
+                     }
+                 ]
 }

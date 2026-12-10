@@ -1,25 +1,26 @@
 {
-  "topicId": "contemporary-muslim-world",
-  "topicTitle": "Contemporary Muslim World",
-  "sections": [
-    {
-      "subtopicId": "oic-challenges",
-      "subtopicTitle": "OIC & Intellectual Renewal",
-      "items": [
-        {
-          "id": "isl-con-001",
-          "difficulty": "E",
-          "question": "In which city and year was the Organisation of Islamic Cooperation (OIC) founded?",
-          "options": [
-            "Rabat, 1969",
-            "Jeddah, 1972",
-            "Makkah, 1962",
-            "Cairo, 1970"
-          ],
-          "correctIndex": 0,
-          "explanation": "The OIC was established following the first Islamic Summit in Rabat, Morocco on September 25, 1969."
-        }
-      ]
-    }
-  ]
+    "subjectId":  "islamic-studies",
+    "topicId":  "contemporary-muslim-world",
+    "topicTitle":  "Contemporary Muslim World",
+    "sections":  [
+                     {
+                         "subtopicId":  "oic-challenges",
+                         "subtopicTitle":  "OIC \u0026 Intellectual Renewal",
+                         "items":  [
+                                       {
+                                           "id":  "isl-con-001",
+                                           "difficulty":  "E",
+                                           "question":  "In which city and year was the Organisation of Islamic Cooperation (OIC) founded?",
+                                           "options":  [
+                                                           "Rabat, 1969",
+                                                           "Jeddah, 1972",
+                                                           "Makkah, 1962",
+                                                           "Cairo, 1970"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "The OIC was established following the first Islamic Summit in Rabat, Morocco on September 25, 1969."
+                                       }
+                                   ]
+                     }
+                 ]
 }

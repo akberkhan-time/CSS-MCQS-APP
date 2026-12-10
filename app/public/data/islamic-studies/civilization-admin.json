@@ -1,25 +1,26 @@
 {
-  "topicId": "civilization-admin",
-  "topicTitle": "Civilization & Administration",
-  "sections": [
-    {
-      "subtopicId": "public-finance",
-      "subtopicTitle": "Bayt al-Mal & Public Welfare",
-      "items": [
-        {
-          "id": "isl-civ-001",
-          "difficulty": "M",
-          "question": "Which revenue head in classical Islamic public finance was levied specifically on agricultural produce of rain-fed land at a rate of 10%?",
-          "options": [
-            "Ushr",
-            "Kharaj",
-            "Jizya",
-            "Rikaz"
-          ],
-          "correctIndex": 0,
-          "explanation": "Ushr (one-tenth) applies to naturally irrigated agricultural land, whereas irrigated land pays Nisf-Ushr (5%)."
-        }
-      ]
-    }
-  ]
+    "subjectId":  "islamic-studies",
+    "topicId":  "civilization-admin",
+    "topicTitle":  "Civilization \u0026 Administration",
+    "sections":  [
+                     {
+                         "subtopicId":  "public-finance",
+                         "subtopicTitle":  "Bayt al-Mal \u0026 Public Welfare",
+                         "items":  [
+                                       {
+                                           "id":  "isl-civ-001",
+                                           "difficulty":  "M",
+                                           "question":  "Which revenue head in classical Islamic public finance was levied specifically on agricultural produce of rain-fed land at a rate of 10%?",
+                                           "options":  [
+                                                           "Ushr",
+                                                           "Kharaj",
+                                                           "Jizya",
+                                                           "Rikaz"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Ushr (one-tenth) applies to naturally irrigated agricultural land, whereas irrigated land pays Nisf-Ushr (5%)."
+                                       }
+                                   ]
+                     }
+                 ]
 }

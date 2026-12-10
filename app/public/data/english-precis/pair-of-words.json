@@ -1,29 +1,30 @@
 {
-  "topicId": "pair-of-words",
-  "topicTitle": "Pair of Words & Homophones",
-  "sections": [
-    {
-      "subtopicId": "confusable-verbs-nouns",
-      "subtopicTitle": "Frequently Confused CSS Pairs",
-      "items": [
-        {
-          "id": "eng-pow-001",
-          "difficulty": "E",
-          "question": "Distinguish correctly between 'Compliment' and 'Complement':",
-          "options": [
-            "Compliment means praise; Complement means something that completes or enhances",
-            "Compliment means free goods; Complement means criticism",
-            "Compliment refers to angles; Complement refers to courtesy",
-            "Both words are interchangeable in formal prose"
-          ],
-          "correctIndex": 0,
-          "explanation": "Mnemonic: 'Compliment' has an 'I' (I like to receive praise); 'Complement' has an 'E' (Enhances or completes a whole).",
-          "tags": {
-            "past_paper": "CSS 2018",
-            "trick": "ComplIment = I praise; ComplEment = Enhances"
-          }
-        }
-      ]
-    }
-  ]
+    "subjectId":  "english-precis",
+    "topicId":  "pair-of-words",
+    "topicTitle":  "Pair of Words \u0026 Homophones",
+    "sections":  [
+                     {
+                         "subtopicId":  "confusable-verbs-nouns",
+                         "subtopicTitle":  "Frequently Confused CSS Pairs",
+                         "items":  [
+                                       {
+                                           "id":  "eng-pow-001",
+                                           "difficulty":  "E",
+                                           "question":  "Distinguish correctly between \u0027Compliment\u0027 and \u0027Complement\u0027:",
+                                           "options":  [
+                                                           "Compliment means praise; Complement means something that completes or enhances",
+                                                           "Compliment means free goods; Complement means criticism",
+                                                           "Compliment refers to angles; Complement refers to courtesy",
+                                                           "Both words are interchangeable in formal prose"
+                                                       ],
+                                           "correctIndex":  0,
+                                           "explanation":  "Mnemonic: \u0027Compliment\u0027 has an \u0027I\u0027 (I like to receive praise); \u0027Complement\u0027 has an \u0027E\u0027 (Enhances or completes a whole).",
+                                           "tags":  {
+                                                        "past_paper":  "CSS 2018",
+                                                        "trick":  "ComplIment = I praise; ComplEment = Enhances"
+                                                    }
+                                       }
+                                   ]
+                     }
+                 ]
 }
