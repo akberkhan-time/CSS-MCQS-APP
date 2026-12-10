@@ -338,13 +338,7 @@ export default function App() {
         <TopHeader
           studySeconds={globalStudySeconds}
           onResetTimer={resetGlobalTimer}
-          leftSidebarCollapsed={Boolean(prefs.sidebarCollapsed)}
-          onToggleLeftSidebar={() => updatePref('sidebarCollapsed', !prefs.sidebarCollapsed)}
           onOpenMobileLeftSidebar={() => setMobileLeftSidebarOpen(true)}
-          rightSidebarCollapsed={Boolean(prefs.rightSidebarCollapsed)}
-          onToggleRightSidebar={() =>
-            updatePref('rightSidebarCollapsed', !prefs.rightSidebarCollapsed)
-          }
           onOpenMobileRightSidebar={() => setMobileRightSidebarOpen(true)}
           activeFilterCount={activeFilterCount}
           workspaceMode={workspaceMode}

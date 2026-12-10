@@ -4,10 +4,6 @@ import {
   GraduationCap,
   Clock,
   RotateCcw,
-  PanelLeftClose,
-  PanelLeftOpen,
-  PanelRightClose,
-  PanelRightOpen,
   SlidersHorizontal,
   CheckCircle2,
   BookOpen,
@@ -28,11 +24,7 @@ function formatTimer(totalSeconds) {
 export default function TopHeader({
   studySeconds,
   onResetTimer,
-  leftSidebarCollapsed = false,
-  onToggleLeftSidebar,
   onOpenMobileLeftSidebar,
-  rightSidebarCollapsed = false,
-  onToggleRightSidebar,
   onOpenMobileRightSidebar,
   activeFilterCount = 0,
   workspaceMode = 'practice',
@@ -44,10 +36,10 @@ export default function TopHeader({
   onJumpTo
 }) {
   return (
-    <header className="h-12 bg-white border-b border-slate-200 dark:bg-slate-900 dark:border-slate-800 px-2 sm:px-4 shrink-0 select-none z-20">
+    <header className="h-12 bg-white border-b border-slate-200 dark:bg-slate-900 dark:border-slate-800 px-2.5 sm:px-4 shrink-0 select-none z-20">
       {/* MOBILE & TABLET (< xl): Single Unified 48px Top Bar */}
       <div className="h-full flex xl:hidden items-center justify-between gap-1.5">
-        {/* Left: Menu Icon + Practice / Study Notes 2-Icon Toggle */}
+        {/* Left: Mobile Drawer Button (< lg) + Practice / Study Notes 2-Icon Toggle */}
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
@@ -59,21 +51,6 @@ export default function TopHeader({
             <Menu className="w-5 h-5" />
           </button>
 
-          <button
-            type="button"
-            onClick={onToggleLeftSidebar}
-            className="hidden lg:inline-flex w-9 h-9 rounded-xl items-center justify-center text-slate-600 hover:bg-slate-100 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-indigo-400 transition-colors shrink-0"
-            aria-label={leftSidebarCollapsed ? 'Expand Subjects Sidebar' : 'Collapse Subjects Sidebar'}
-            title={leftSidebarCollapsed ? 'Expand Subjects' : 'Collapse Subjects'}
-          >
-            {leftSidebarCollapsed ? (
-              <PanelLeftOpen className="w-4 h-4" />
-            ) : (
-              <PanelLeftClose className="w-4 h-4" />
-            )}
-          </button>
-
-          {/* 2-Icon Practice / Study Notes Switch */}
           <div className="inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 border border-slate-200/70 dark:border-slate-700/70">
             <button
               type="button"
@@ -157,7 +134,7 @@ export default function TopHeader({
           </div>
         )}
 
-        {/* Right: Compact Timer (Landscape/Tablet) + Icon-Only Controls Button */}
+        {/* Right: Compact Timer (Landscape/Tablet) + Icon-Only Controls Drawer Button (< xl) */}
         <div className="flex items-center gap-1.5 shrink-0">
           <div
             title="Study Timer (tap Reset icon to reset)"
@@ -199,31 +176,15 @@ export default function TopHeader({
         </div>
       </div>
 
-      {/* DESKTOP (xl+): 3-Column Header Paired with WorkspaceBar */}
+      {/* DESKTOP (xl+): Clean Brand + Center Study Timer (Sidebar toggles live inside each sidebar) */}
       <div className="h-full hidden xl:grid grid-cols-[1fr_auto_1fr] items-center gap-2">
         <div className="flex items-center gap-2 min-w-0 justify-self-start">
-          <button
-            type="button"
-            onClick={onToggleLeftSidebar}
-            className="inline-flex p-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-indigo-400 transition-colors shrink-0"
-            aria-label={leftSidebarCollapsed ? 'Expand Subjects Sidebar' : 'Collapse Subjects Sidebar'}
-            title={leftSidebarCollapsed ? 'Expand Subjects Sidebar' : 'Collapse Subjects Sidebar'}
-          >
-            {leftSidebarCollapsed ? (
-              <PanelLeftOpen className="w-4 h-4" />
-            ) : (
-              <PanelLeftClose className="w-4 h-4" />
-            )}
-          </button>
-
-          <div className="flex items-center gap-2 min-w-0">
-            <div className="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center shadow-2xs shrink-0">
-              <GraduationCap className="w-4 h-4" />
-            </div>
-            <span className="text-sm font-extrabold tracking-tight text-slate-900 dark:text-white leading-none truncate">
-              CSS Prep Hub
-            </span>
+          <div className="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center shadow-2xs shrink-0">
+            <GraduationCap className="w-4 h-4" />
           </div>
+          <span className="text-sm font-extrabold tracking-tight text-slate-900 dark:text-white leading-none truncate">
+            CSS Prep Hub
+          </span>
         </div>
 
         <div
@@ -246,26 +207,7 @@ export default function TopHeader({
           </button>
         </div>
 
-        <div className="flex items-center gap-1.5 justify-self-end">
-          <button
-            type="button"
-            onClick={onToggleRightSidebar}
-            className="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-indigo-400 transition-colors"
-            aria-label={rightSidebarCollapsed ? 'Expand Controls Sidebar' : 'Collapse Controls Sidebar'}
-            title={rightSidebarCollapsed ? 'Expand Controls & Filters' : 'Collapse Controls Sidebar'}
-          >
-            {activeFilterCount > 0 && rightSidebarCollapsed && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-indigo-600 text-white">
-                {activeFilterCount}
-              </span>
-            )}
-            {rightSidebarCollapsed ? (
-              <PanelRightOpen className="w-4 h-4" />
-            ) : (
-              <PanelRightClose className="w-4 h-4" />
-            )}
-          </button>
-        </div>
+        <div />
       </div>
     </header>
   );

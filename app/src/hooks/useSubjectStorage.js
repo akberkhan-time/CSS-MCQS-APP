@@ -115,7 +115,8 @@ const DEFAULT_PREFS = {
   showFooterBar: true,
   instantCheck: true,
   autoNext: false,
-  shuffleOptions: false,
+  shuffleOptions: true,
+  shuffleDefaultedV2: true,
   showAnswer: false,
   showAllOptionsAnalysis: true,
   autoNextMode: 'off',
@@ -187,6 +188,10 @@ const storageAdapter = {
       }
       const parsed = JSON.parse(raw);
       const merged = { ...DEFAULT_PREFS, ...parsed };
+      if (!parsed.shuffleDefaultedV2) {
+        merged.shuffleOptions = true;
+        merged.shuffleDefaultedV2 = true;
+      }
       merged.theme = normalizeThemeId(merged.theme);
       if (typeof merged.showFooterBar !== 'boolean') {
         merged.showFooterBar = true;

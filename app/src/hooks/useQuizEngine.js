@@ -1,20 +1,38 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 
 function hashSeed(str) {
-  let h = 2166136261;
+  let h1 = 0xdeadbeef;
+  let h2 = 0x41c6ce57;
   for (let i = 0; i < str.length; i += 1) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
   }
-  return h >>> 0;
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)) >>> 0;
+}
+
+function createMulberry32(seed) {
+  let a = seed >>> 0;
+  return function next() {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
 function seededShuffle(items, seedStr) {
   const arr = [...items];
-  let state = hashSeed(seedStr) || 1;
+  const rand = createMulberry32(hashSeed(seedStr));
+  // Warm up generator 3 rounds so adjacent IDs diverge completely
+  rand();
+  rand();
+  rand();
   for (let i = arr.length - 1; i > 0; i -= 1) {
-    state = (Math.imul(1664525, state) + 1013904223) >>> 0;
-    const j = state % (i + 1);
+    const j = Math.floor(rand() * (i + 1));
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
   return arr;
@@ -61,12 +79,12 @@ export function useQuizEngine({ questions = [], subjectState, prefs, recordAnswe
       text,
       origIdx
     }));
-    if (!prefs?.shuffleOptions) return mapped;
+    if (prefs?.shuffleOptions === false) return mapped;
     return seededShuffle(
       mapped,
-      `${currentQuestion.id}::${subjectState?.sessionSeed || 0}`
+      `${currentQuestion.id}::${currentIndex}::${subjectState?.sessionSeed || 0}`
     );
-  }, [currentQuestion, prefs?.shuffleOptions, subjectState?.sessionSeed]);
+  }, [currentQuestion, currentIndex, prefs?.shuffleOptions, subjectState?.sessionSeed]);
 
   const answerKey = currentQuestion ? currentQuestion.answerKey || currentQuestion.id : null;
   const savedRaw = answerKey ? subjectState?.answers?.[answerKey] : undefined;
