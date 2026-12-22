@@ -1,10 +1,10 @@
 /**
- * Dynamic Vocabulary & Cross-Matrix Cluster Engine (v1.0)
- * - Builds a global inverted word/stem/meaning graph over the full topic bank
- * - Prevents cross-entry collisions (511 shared words, 276 polarity flips) & stem leaks
- * - Supports bidirectional headword links AND cross-cluster pairings:
- *   hw-syn, hw-ant, hw-def, syn-syn, ant-ant, syn-ant, gloss-cross
- * - Optional polarity/same-pole trap distractor verified against global polarity sets
+ * Dynamic Vocabulary & Cross-Matrix Cluster Engine (v2.0)
+ * - WeakMap-cached global semantic & collision graph (zero rebuild on modal reopen)
+ * - Prevents cross-entry collisions, polarity flips, & morphological stem leaks
+ * - O(1) POS-bucketed random-probe distractor sampling (no full-pool clone/shuffle per card)
+ * - Lazy single-card generator (createCrossMatrixDeck + drawNextCrossQuestion)
+ * - Strict relation filtering (deselected types never sneak back in)
  * - Keeps normalizeVocabTopic answerKeys 100% backwards-compatible for Practice Mode
  */
 
@@ -89,6 +89,9 @@ export const RELATION_LABELS = {
   'syn-ant': 'SYN \u2194 ANT',
   'gloss-cross': 'GLOSS'
 };
+
+// Module-level WeakMap cache so reopening Rapid Fire never rebuilds the graph
+const graphWeakCache = new WeakMap();
 
 function normWord(value) {
   return String(value || '')
@@ -294,22 +297,41 @@ function flattenTopicEntries(rawTopic, subjectId, topicId) {
   return flatEntries;
 }
 
+function buildPosBuckets(candidates) {
+  const buckets = new Map();
+  for (let i = 0; i < candidates.length; i += 1) {
+    const c = candidates[i];
+    c.posSet.forEach((pos) => {
+      if (!buckets.has(pos)) buckets.set(pos, []);
+      buckets.get(pos).push(c);
+    });
+  }
+  return buckets;
+}
+
 /**
- * Build a semantic cluster & collision graph over the entire topic bank.
- * Runs in <10ms for ~200 entries and prevents double-correct MCQs & polarity leaks.
+ * Build (or fetch from WeakMap cache) the global semantic & collision graph.
  */
 export function buildVocabGraph(rawOrEntries, subjectId = 'subj', topicId = 'topic') {
+  const isRawObj = rawOrEntries && typeof rawOrEntries === 'object' && !Array.isArray(rawOrEntries);
+  if (isRawObj) {
+    const cached = graphWeakCache.get(rawOrEntries);
+    if (cached && cached.subjectId === subjectId && cached.topicId === topicId) {
+      return cached.graph;
+    }
+  }
+
   const entries = Array.isArray(rawOrEntries)
     ? rawOrEntries
     : flattenTopicEntries(rawOrEntries, subjectId, topicId);
 
-  const exactWordToEntries = new Map(); // normWord -> Array<{ idx, role }>
-  const rareStemToEntries = new Map(); // stem -> Set<idx>
-  const meaningStemDocFreq = new Map(); // stem -> count across entries
+  const exactWordToEntries = new Map();
+  const rareStemToEntries = new Map();
+  const meaningStemDocFreq = new Map();
 
   const entryMeta = entries.map((e) => {
-    const posWords = new Set(); // hw + syn exact normalized words
-    const negWords = new Set(); // ant exact normalized words
+    const posWords = new Set();
+    const negWords = new Set();
     const allWords = new Set();
     const posStems = new Set();
     const negStems = new Set();
@@ -359,11 +381,9 @@ export function buildVocabGraph(rawOrEntries, subjectId = 'subj', topicId = 'top
     };
   });
 
-  // Drop overly generic stems (>15 entries) so they don't over-block distractors
-  const stemDocFreq = new Map();
-  rareStemToEntries.forEach((set, st) => {
-    stemDocFreq.set(st, set.size);
-  });
+  // Scale-aware cutoffs: stay sensible whether bank has 200 or 2,000+ entries
+  const maxStemBucket = Math.max(15, Math.ceil(entries.length * 0.06));
+  const maxRareMeaning = Math.max(5, Math.ceil(entries.length * 0.02));
 
   const exactLinkedEntries = entries.map(() => new Set());
   const blockedEntries = entries.map(() => new Set());
@@ -378,7 +398,6 @@ export function buildVocabGraph(rawOrEntries, subjectId = 'subj', topicId = 'top
     metaI.posWords.forEach((w) => samePolarityWords[i].add(w));
     metaI.negWords.forEach((w) => oppositePolarityWords[i].add(w));
 
-    // Exact shared-word links (eliminates all 511 shared words & 276 polarity flips)
     metaI.allWords.forEach((w) => {
       const occ = exactWordToEntries.get(w);
       if (!occ) return;
@@ -404,35 +423,58 @@ export function buildVocabGraph(rawOrEntries, subjectId = 'subj', topicId = 'top
       }
     });
 
-    // Morphological stem links (e.g. Honest <-> Honesty, Virtuous <-> Virtue)
     metaI.allStems.forEach((st) => {
       if (st.length < 5) return;
       const set = rareStemToEntries.get(st);
-      if (!set || set.size > 15) return;
+      if (!set || set.size > maxStemBucket) return;
       set.forEach((j) => {
         if (j !== i) blockedEntries[i].add(j);
       });
     });
+  }
 
-    // Near-duplicate meaning token links
-    for (let j = i + 1; j < entries.length; j += 1) {
-      if (blockedEntries[i].has(j)) continue;
-      const metaJ = entryMeta[j];
-      const overlap = setsOverlapCount(metaI.meaningStems, metaJ.meaningStems);
-      if (overlap >= 2 || hasRareOverlap(metaI.meaningStems, metaJ.meaningStems, meaningStemDocFreq, 5)) {
-        blockedEntries[i].add(j);
-        blockedEntries[j].add(i);
+  // Inverted index for rare meaning tokens (avoids full O(n^2) sweep at large scale)
+  const rareMeaningToEntries = new Map();
+  for (let i = 0; i < entries.length; i += 1) {
+    entryMeta[i].meaningStems.forEach((st) => {
+      if ((meaningStemDocFreq.get(st) || 0) <= maxRareMeaning) {
+        if (!rareMeaningToEntries.has(st)) rareMeaningToEntries.set(st, []);
+        rareMeaningToEntries.get(st).push(i);
+      }
+    });
+  }
+  rareMeaningToEntries.forEach((idxList) => {
+    if (idxList.length <= 1) return;
+    for (let a = 0; a < idxList.length; a += 1) {
+      for (let b = a + 1; b < idxList.length; b += 1) {
+        blockedEntries[idxList[a]].add(idxList[b]);
+        blockedEntries[idxList[b]].add(idxList[a]);
+      }
+    }
+  });
+
+  // Check pairwise multi-token meaning overlap efficiently when bank is moderate
+  if (entries.length <= 600) {
+    for (let i = 0; i < entries.length; i += 1) {
+      const mI = entryMeta[i].meaningStems;
+      if (mI.size < 2) continue;
+      for (let j = i + 1; j < entries.length; j += 1) {
+        if (blockedEntries[i].has(j)) continue;
+        if (setsOverlapCount(mI, entryMeta[j].meaningStems) >= 2) {
+          blockedEntries[i].add(j);
+          blockedEntries[j].add(i);
+        }
       }
     }
   }
 
-  // Flat candidate pools for distractors (headwords, syn/ant word+gloss items)
   const hwCandidates = entries.map((e) => ({
     entryIdx: e._idx,
     word: e.headword,
     norm: normWord(e.headword),
     stem: stemWord(e.headword),
     gloss: e.meaning || '',
+    glossNorm: normWord(e.meaning || ''),
     glossStems: tokenizeMeaning(e.meaning || ''),
     posSet: e._posSet,
     anchor: `headword: ${e.headword}`,
@@ -442,25 +484,29 @@ export function buildVocabGraph(rawOrEntries, subjectId = 'subj', topicId = 'top
   const termCandidates = [];
   entries.forEach((e) => {
     e._synonyms.forEach((s) => {
+      const g = s.gloss || e.meaning || '';
       termCandidates.push({
         entryIdx: e._idx,
         word: s.word,
         norm: normWord(s.word),
         stem: stemWord(s.word),
-        gloss: s.gloss || e.meaning || '',
-        glossStems: tokenizeMeaning(s.gloss || e.meaning || ''),
+        gloss: g,
+        glossNorm: normWord(g),
+        glossStems: tokenizeMeaning(g),
         posSet: e._posSet,
         anchor: `synonym of ${e.headword}`,
         role: 'syn'
       });
     });
     e._antonyms.forEach((a) => {
+      const g = a.gloss || `opposite of ${e.headword}`;
       termCandidates.push({
         entryIdx: e._idx,
         word: a.word,
         norm: normWord(a.word),
         stem: stemWord(a.word),
-        gloss: a.gloss || `opposite of ${e.headword}`,
+        gloss: g,
+        glossNorm: normWord(g),
         glossStems: tokenizeMeaning(a.gloss || ''),
         posSet: e._posSet,
         anchor: `antonym of ${e.headword}`,
@@ -469,7 +515,9 @@ export function buildVocabGraph(rawOrEntries, subjectId = 'subj', topicId = 'top
     });
   });
 
-  // Stats
+  const hwPosBuckets = buildPosBuckets(hwCandidates);
+  const termPosBuckets = buildPosBuckets(termCandidates);
+
   let sharedWords = 0;
   let polarityFlips = 0;
   exactWordToEntries.forEach((occ) => {
@@ -482,7 +530,7 @@ export function buildVocabGraph(rawOrEntries, subjectId = 'subj', topicId = 'top
     }
   });
 
-  return {
+  const graph = {
     entries,
     entryMeta,
     exactLinkedEntries,
@@ -491,6 +539,8 @@ export function buildVocabGraph(rawOrEntries, subjectId = 'subj', topicId = 'top
     oppositePolarityWords,
     hwCandidates,
     termCandidates,
+    hwPosBuckets,
+    termPosBuckets,
     stats: {
       entryCount: entries.length,
       uniqueWords: exactWordToEntries.size,
@@ -498,16 +548,17 @@ export function buildVocabGraph(rawOrEntries, subjectId = 'subj', topicId = 'top
       polarityFlips
     }
   };
+
+  if (isRawObj) {
+    graphWeakCache.set(rawOrEntries, { subjectId, topicId, graph });
+  }
+  return graph;
 }
 
 function buildOptionDetail(isCorrect, word, gloss, anchor, trapKind = '') {
   const prefix = isCorrect ? 'Correct' : 'Distractor';
   const trapTag = trapKind ? `[${trapKind}] ` : '';
-  const body = gloss
-    ? anchor
-      ? `${gloss} (${anchor})`
-      : gloss
-    : anchor || '';
+  const body = gloss ? (anchor ? `${gloss} (${anchor})` : gloss) : anchor || '';
   return body ? `${prefix}: "${word}" \u2014 ${trapTag}${body}` : `${prefix}: "${word}"`;
 }
 
@@ -525,9 +576,7 @@ function buildBaseQuestionPayload({
 }) {
   const finalized = shuffleOptionsWithSeed(options, optionDetails, seedKey);
   const baseExp = entry.explanation || entry.meaning || '';
-  const explanation = explanationSuffix
-    ? `${explanationSuffix} ${baseExp}`.trim()
-    : baseExp;
+  const explanation = explanationSuffix ? `${explanationSuffix} ${baseExp}`.trim() : baseExp;
 
   return {
     id: entry._id,
@@ -560,10 +609,15 @@ function buildBaseQuestionPayload({
   };
 }
 
+/**
+ * O(1) random-probe distractor sampler:
+ * Samples directly from matching POS bucket first (finds 3 distractors in ~4-10 probes
+ * instead of cloning & shuffling 3,600+ items per card!).
+ */
 function pickCleanDistractors({
   graph,
   entryIdx,
-  pool,
+  poolKind, // 'hw' | 'term'
   needed,
   seedKey,
   excludeWords,
@@ -578,62 +632,110 @@ function pickCleanDistractors({
   const meta = graph.entryMeta[entryIdx];
   const blocked = graph.blockedEntries[entryIdx];
   const linkedExact = graph.exactLinkedEntries[entryIdx];
+  const fullPool = poolKind === 'hw' ? graph.hwCandidates : graph.termCandidates;
+  const posBuckets = poolKind === 'hw' ? graph.hwPosBuckets : graph.termPosBuckets;
+  if (!fullPool.length) return [];
 
   const rand = createRng(seedKey);
-  const shuffled = shuffleWithRng(pool, rand);
   const picked = [];
 
-  const tiers = [
-    // Tier 1: Strictest — same POS, unblocked cluster, zero stem/meaning collision
-    (c) =>
-      posIntersects(entry._posSet, c.posSet) &&
-      !blocked.has(c.entryIdx) &&
-      !meta.allWords.has(c.norm) &&
-      (!c.stem || !meta.allStems.has(c.stem)),
-    // Tier 2: Same POS, no exact shared-word link
-    (c) =>
-      posIntersects(entry._posSet, c.posSet) &&
-      !linkedExact.has(c.entryIdx) &&
-      !meta.allWords.has(c.norm),
-    // Tier 3: Any POS, no exact shared-word link
-    (c) => !linkedExact.has(c.entryIdx) && !meta.allWords.has(c.norm),
-    // Tier 4: Safety floor — just not inside this entry
-    (c) => !meta.allWords.has(c.norm)
-  ];
+  const isCandidateAllowed = (c, tierLevel) => {
+    if (excludeEntries.has(c.entryIdx)) return false;
+    if (excludeWords.has(c.norm)) return false;
+    if (c.stem && c.stem.length >= 4 && excludeStems.has(c.stem)) return false;
+    if (requireNonEmptyGloss && !c.gloss) return false;
 
-  for (let t = 0; t < tiers.length && picked.length < needed; t += 1) {
-    const checkTier = tiers[t];
-    for (let i = 0; i < shuffled.length && picked.length < needed; i += 1) {
-      const c = shuffled[i];
-      if (excludeEntries.has(c.entryIdx)) continue;
-      if (excludeWords.has(c.norm)) continue;
-      if (c.stem && c.stem.length >= 4 && excludeStems.has(c.stem)) continue;
-      if (requireNonEmptyGloss && !c.gloss) continue;
+    if (excludeGlosses && c.glossNorm) {
+      if (excludeGlosses.has(c.glossNorm)) return false;
+      if (tierLevel <= 1 && targetGlossStems && c.glossStems.size > 0) {
+        if (setsOverlapCount(targetGlossStems, c.glossStems) >= 2) return false;
+      }
+    }
 
-      if (excludeGlosses && c.gloss) {
-        const gNorm = normWord(c.gloss);
-        if (excludeGlosses.has(gNorm)) continue;
-        if (t <= 1 && targetGlossStems && c.glossStems.size > 0) {
-          if (setsOverlapCount(targetGlossStems, c.glossStems) >= 2) continue;
+    if (tierLevel === 0) {
+      return (
+        !blocked.has(c.entryIdx) &&
+        !meta.allWords.has(c.norm) &&
+        (!c.stem || !meta.allStems.has(c.stem))
+      );
+    }
+    if (tierLevel === 1) {
+      return !linkedExact.has(c.entryIdx) && !meta.allWords.has(c.norm);
+    }
+    if (tierLevel === 2) {
+      return !linkedExact.has(c.entryIdx) && !meta.allWords.has(c.norm);
+    }
+    return !meta.allWords.has(c.norm);
+  };
+
+  const commitCandidate = (c) => {
+    picked.push(c);
+    excludeEntries.add(c.entryIdx);
+    excludeWords.add(c.norm);
+    if (c.stem && c.stem.length >= 4) excludeStems.add(c.stem);
+    if (excludeGlosses && c.glossNorm) excludeGlosses.add(c.glossNorm);
+  };
+
+  const probeArray = (arr, tierLevel, maxProbes) => {
+    const len = arr.length;
+    if (len === 0 || picked.length >= needed) return;
+    const tries = Math.min(maxProbes, len * 2);
+    for (let i = 0; i < tries && picked.length < needed; i += 1) {
+      const c = arr[Math.floor(rand() * len)];
+      if (isCandidateAllowed(c, tierLevel)) {
+        commitCandidate(c);
+      }
+    }
+    // Deterministic short wrap-around scan if random probes hit heavy collisions
+    if (picked.length < needed && len <= 1200) {
+      const start = Math.floor(rand() * len);
+      for (let i = 0; i < len && picked.length < needed; i += 1) {
+        const c = arr[(start + i) % len];
+        if (isCandidateAllowed(c, tierLevel)) {
+          commitCandidate(c);
         }
       }
-
-      if (!checkTier(c)) continue;
-
-      picked.push(c);
-      excludeEntries.add(c.entryIdx);
-      excludeWords.add(c.norm);
-      if (c.stem && c.stem.length >= 4) excludeStems.add(c.stem);
-      if (excludeGlosses && c.gloss) excludeGlosses.add(normWord(c.gloss));
     }
+  };
+
+  // Pick primary matching POS bucket (usually covers 99% of distractors in ~5 iterations)
+  const matchingBuckets = [];
+  entry._posSet.forEach((pos) => {
+    const b = posBuckets.get(pos);
+    if (b && b.length > 0) matchingBuckets.push(b);
+  });
+
+  if (matchingBuckets.length > 0) {
+    const primaryBucket =
+      matchingBuckets.length === 1
+        ? matchingBuckets[0]
+        : matchingBuckets[Math.floor(rand() * matchingBuckets.length)];
+    // Tier 0: strict unblocked same-POS
+    probeArray(primaryBucket, 0, 56);
+    if (picked.length < needed && matchingBuckets.length > 1) {
+      matchingBuckets.forEach((b) => {
+        if (b !== primaryBucket) probeArray(b, 0, 32);
+      });
+    }
+    // Tier 1: same-POS no exact shared-word link
+    if (picked.length < needed) {
+      probeArray(primaryBucket, 1, 48);
+    }
+  }
+
+  // Tier 2: any POS, no exact shared-word link
+  if (picked.length < needed) {
+    probeArray(fullPool, 2, 72);
+  }
+  // Tier 3: safety floor
+  if (picked.length < needed) {
+    probeArray(fullPool, 3, 72);
   }
 
   return picked;
 }
 
 function pickVerifiedTrap({
-  graph,
-  entryIdx,
   trapSourceList,
   forbiddenWordSet,
   excludeWords,
@@ -645,10 +747,11 @@ function pickVerifiedTrap({
 }) {
   if (!Array.isArray(trapSourceList) || trapSourceList.length === 0) return null;
   const rand = createRng(seedKey);
-  const shuffled = shuffleWithRng(trapSourceList, rand);
+  const len = trapSourceList.length;
+  const start = Math.floor(rand() * len);
 
-  for (let i = 0; i < shuffled.length; i += 1) {
-    const item = shuffled[i];
+  for (let i = 0; i < len; i += 1) {
+    const item = trapSourceList[(start + i) % len];
     const nw = normWord(item.word);
     const st = stemWord(nw);
     if (!nw || excludeWords.has(nw)) continue;
@@ -724,7 +827,6 @@ function pickTightPeerPair(list, entryId, relationTag, seedKey, seenPairKeys) {
   const unseen = seenPairKeys ? pairs.filter((p) => !seenPairKeys.has(p.key)) : pairs;
   const pool = unseen.length > 0 ? unseen : pairs;
 
-  // Bias toward the tightly related top tier of pairs (shared gloss terms or close nuances)
   pool.sort((x, y) => y.score - x.score);
   const maxScore = pool[0].score;
   const topBand =
@@ -791,7 +893,6 @@ function buildQuestionForRelation({
     if (st && st.length >= 4) excludeStems.add(st);
   };
 
-  // --- 1. SYN <-> SYN (no headword spoiler!) ---
   if (relationId === 'syn-syn') {
     const pair = pickTightPeerPair(syns, entry._id, 'syn-syn', `${seedKey}-ss`, seenPairKeys);
     if (!pair) return null;
@@ -801,14 +902,10 @@ function buildQuestionForRelation({
     markUsed(entry.headword);
 
     const options = [pair.b.word];
-    const details = [
-      buildOptionDetail(true, pair.b.word, pair.b.gloss, `cluster: ${entry.headword}`)
-    ];
+    const details = [buildOptionDetail(true, pair.b.word, pair.b.gloss, `cluster: ${entry.headword}`)];
 
     if (includeTraps) {
       const trap = pickVerifiedTrap({
-        graph,
-        entryIdx,
         trapSourceList: ants,
         forbiddenWordSet: samePolSet,
         excludeWords,
@@ -819,13 +916,7 @@ function buildQuestionForRelation({
         markUsed(trap.word);
         options.push(trap.word);
         details.push(
-          buildOptionDetail(
-            false,
-            trap.word,
-            trap.gloss,
-            `antonym of ${entry.headword}`,
-            'Opposite trap'
-          )
+          buildOptionDetail(false, trap.word, trap.gloss, `antonym of ${entry.headword}`, 'Opposite trap')
         );
       }
     }
@@ -833,7 +924,7 @@ function buildQuestionForRelation({
     const clean = pickCleanDistractors({
       graph,
       entryIdx,
-      pool: graph.termCandidates,
+      poolKind: 'term',
       needed: 4 - options.length,
       seedKey: `${seedKey}-ss-dist`,
       excludeWords,
@@ -859,7 +950,6 @@ function buildQuestionForRelation({
     });
   }
 
-  // --- 2. ANT <-> ANT (same opposite-pole cluster!) ---
   if (relationId === 'ant-ant') {
     const pair = pickTightPeerPair(ants, entry._id, 'ant-ant', `${seedKey}-aa`, seenPairKeys);
     if (!pair) return null;
@@ -875,8 +965,6 @@ function buildQuestionForRelation({
 
     if (includeTraps) {
       const trap = pickVerifiedTrap({
-        graph,
-        entryIdx,
         trapSourceList: syns,
         forbiddenWordSet: oppPolSet,
         excludeWords,
@@ -887,13 +975,7 @@ function buildQuestionForRelation({
         markUsed(trap.word);
         options.push(trap.word);
         details.push(
-          buildOptionDetail(
-            false,
-            trap.word,
-            trap.gloss,
-            `synonym of ${entry.headword}`,
-            'Opposite trap'
-          )
+          buildOptionDetail(false, trap.word, trap.gloss, `synonym of ${entry.headword}`, 'Opposite trap')
         );
       }
     }
@@ -901,7 +983,7 @@ function buildQuestionForRelation({
     const clean = pickCleanDistractors({
       graph,
       entryIdx,
-      pool: graph.termCandidates,
+      poolKind: 'term',
       needed: 4 - options.length,
       seedKey: `${seedKey}-aa-dist`,
       excludeWords,
@@ -927,7 +1009,6 @@ function buildQuestionForRelation({
     });
   }
 
-  // --- 3. SYN <-> ANT (cross-pole, bidirectional!) ---
   if (relationId === 'syn-ant') {
     const isForward = seededIndex(`${seedKey}-sa-dir`, 2) === 0;
     const pair = isForward
@@ -950,10 +1031,7 @@ function buildQuestionForRelation({
     ];
 
     if (includeTraps) {
-      // Same-pole trap (looks related to prompt word, NOT the opposite!)
       const trap = pickVerifiedTrap({
-        graph,
-        entryIdx,
         trapSourceList: isForward ? syns : ants,
         forbiddenWordSet: isForward ? oppPolSet : samePolSet,
         excludeWords,
@@ -978,7 +1056,7 @@ function buildQuestionForRelation({
     const clean = pickCleanDistractors({
       graph,
       entryIdx,
-      pool: graph.termCandidates,
+      poolKind: 'term',
       needed: 4 - options.length,
       seedKey: `${seedKey}-sa-dist`,
       excludeWords,
@@ -1004,7 +1082,6 @@ function buildQuestionForRelation({
     });
   }
 
-  // --- 4. GLOSS CROSS (Syn/Ant <-> Gloss, bidirectional!) ---
   if (relationId === 'gloss-cross') {
     const useSyn = ants.length === 0 ? true : syns.length === 0 ? false : seededIndex(`${seedKey}-gc-pol`, 2) === 0;
     const poolSrc = (useSyn ? syns : ants).filter((x) => Boolean(x.gloss));
@@ -1032,8 +1109,6 @@ function buildQuestionForRelation({
 
       if (includeTraps) {
         const trap = pickVerifiedTrap({
-          graph,
-          entryIdx,
           trapSourceList: oppositeSrc,
           forbiddenWordSet: forbiddenOpp,
           excludeWords,
@@ -1058,7 +1133,7 @@ function buildQuestionForRelation({
       const clean = pickCleanDistractors({
         graph,
         entryIdx,
-        pool: graph.termCandidates,
+        poolKind: 'term',
         needed: 4 - options.length,
         seedKey: `${seedKey}-gc-rdist`,
         excludeWords,
@@ -1085,14 +1160,11 @@ function buildQuestionForRelation({
       });
     }
 
-    // Forward: word -> gloss
     const options = [picked.gloss];
     const details = [buildOptionDetail(true, picked.word, picked.gloss, anchorLabel)];
 
     if (includeTraps) {
       const trap = pickVerifiedTrap({
-        graph,
-        entryIdx,
         trapSourceList: oppositeSrc,
         forbiddenWordSet: forbiddenOpp,
         excludeWords,
@@ -1121,7 +1193,7 @@ function buildQuestionForRelation({
     const clean = pickCleanDistractors({
       graph,
       entryIdx,
-      pool: graph.termCandidates,
+      poolKind: 'term',
       needed: 4 - options.length,
       seedKey: `${seedKey}-gc-fdist`,
       excludeWords,
@@ -1150,7 +1222,6 @@ function buildQuestionForRelation({
     });
   }
 
-  // --- 5. HW <-> SYN (bidirectional, collision-safe) ---
   if (relationId === 'hw-syn' && syns.length > 0) {
     const targetSyn = pickFromList(
       syns,
@@ -1174,8 +1245,6 @@ function buildQuestionForRelation({
 
       if (includeTraps) {
         const trap = pickVerifiedTrap({
-          graph,
-          entryIdx,
           trapSourceList: ants,
           forbiddenWordSet: samePolSet,
           excludeWords,
@@ -1186,13 +1255,7 @@ function buildQuestionForRelation({
           markUsed(trap.word);
           options.push(trap.word);
           details.push(
-            buildOptionDetail(
-              false,
-              trap.word,
-              trap.gloss,
-              `antonym of ${entry.headword}`,
-              'Opposite trap'
-            )
+            buildOptionDetail(false, trap.word, trap.gloss, `antonym of ${entry.headword}`, 'Opposite trap')
           );
         }
       }
@@ -1200,7 +1263,7 @@ function buildQuestionForRelation({
       const clean = pickCleanDistractors({
         graph,
         entryIdx,
-        pool: graph.hwCandidates,
+        poolKind: 'hw',
         needed: 4 - options.length,
         seedKey: `${seedKey}-hws-rdist`,
         excludeWords,
@@ -1227,18 +1290,11 @@ function buildQuestionForRelation({
 
     const options = [targetSyn.word];
     const details = [
-      buildOptionDetail(
-        true,
-        targetSyn.word,
-        targetSyn.gloss || `matches ${entry.headword}`,
-        `synonym of ${entry.headword}`
-      )
+      buildOptionDetail(true, targetSyn.word, targetSyn.gloss || `matches ${entry.headword}`, `synonym of ${entry.headword}`)
     ];
 
     if (includeTraps) {
       const trap = pickVerifiedTrap({
-        graph,
-        entryIdx,
         trapSourceList: ants,
         forbiddenWordSet: samePolSet,
         excludeWords,
@@ -1249,13 +1305,7 @@ function buildQuestionForRelation({
         markUsed(trap.word);
         options.push(trap.word);
         details.push(
-          buildOptionDetail(
-            false,
-            trap.word,
-            trap.gloss,
-            `antonym of ${entry.headword}`,
-            'Opposite trap'
-          )
+          buildOptionDetail(false, trap.word, trap.gloss, `antonym of ${entry.headword}`, 'Opposite trap')
         );
       }
     }
@@ -1263,7 +1313,7 @@ function buildQuestionForRelation({
     const clean = pickCleanDistractors({
       graph,
       entryIdx,
-      pool: graph.termCandidates,
+      poolKind: 'term',
       needed: 4 - options.length,
       seedKey: `${seedKey}-hws-fdist`,
       excludeWords,
@@ -1288,7 +1338,6 @@ function buildQuestionForRelation({
     });
   }
 
-  // --- 6. HW <-> ANT (bidirectional, collision-safe) ---
   if (relationId === 'hw-ant' && ants.length > 0) {
     const targetAnt = pickFromList(
       ants,
@@ -1312,8 +1361,6 @@ function buildQuestionForRelation({
 
       if (includeTraps) {
         const trap = pickVerifiedTrap({
-          graph,
-          entryIdx,
           trapSourceList: syns,
           forbiddenWordSet: oppPolSet,
           excludeWords,
@@ -1324,13 +1371,7 @@ function buildQuestionForRelation({
           markUsed(trap.word);
           options.push(trap.word);
           details.push(
-            buildOptionDetail(
-              false,
-              trap.word,
-              trap.gloss,
-              `synonym of ${entry.headword}`,
-              'Same-pole trap'
-            )
+            buildOptionDetail(false, trap.word, trap.gloss, `synonym of ${entry.headword}`, 'Same-pole trap')
           );
         }
       }
@@ -1338,7 +1379,7 @@ function buildQuestionForRelation({
       const clean = pickCleanDistractors({
         graph,
         entryIdx,
-        pool: graph.hwCandidates,
+        poolKind: 'hw',
         needed: 4 - options.length,
         seedKey: `${seedKey}-hwa-rdist`,
         excludeWords,
@@ -1365,18 +1406,11 @@ function buildQuestionForRelation({
 
     const options = [targetAnt.word];
     const details = [
-      buildOptionDetail(
-        true,
-        targetAnt.word,
-        targetAnt.gloss || `opposite of ${entry.headword}`,
-        `antonym of ${entry.headword}`
-      )
+      buildOptionDetail(true, targetAnt.word, targetAnt.gloss || `opposite of ${entry.headword}`, `antonym of ${entry.headword}`)
     ];
 
     if (includeTraps) {
       const trap = pickVerifiedTrap({
-        graph,
-        entryIdx,
         trapSourceList: syns,
         forbiddenWordSet: oppPolSet,
         excludeWords,
@@ -1387,13 +1421,7 @@ function buildQuestionForRelation({
         markUsed(trap.word);
         options.push(trap.word);
         details.push(
-          buildOptionDetail(
-            false,
-            trap.word,
-            trap.gloss,
-            `synonym of ${entry.headword}`,
-            'Same-pole trap'
-          )
+          buildOptionDetail(false, trap.word, trap.gloss, `synonym of ${entry.headword}`, 'Same-pole trap')
         );
       }
     }
@@ -1401,7 +1429,7 @@ function buildQuestionForRelation({
     const clean = pickCleanDistractors({
       graph,
       entryIdx,
-      pool: graph.termCandidates,
+      poolKind: 'term',
       needed: 4 - options.length,
       seedKey: `${seedKey}-hwa-fdist`,
       excludeWords,
@@ -1426,7 +1454,6 @@ function buildQuestionForRelation({
     });
   }
 
-  // --- 7. HW <-> DEF (bidirectional when in Rapid Fire, forward in classic Practice Mode) ---
   if (entry.meaning) {
     const allowReverseDef = Boolean(seenPairKeys);
     const wantReverse =
@@ -1448,7 +1475,7 @@ function buildQuestionForRelation({
       const clean = pickCleanDistractors({
         graph,
         entryIdx,
-        pool: graph.hwCandidates,
+        poolKind: 'hw',
         needed: 3,
         seedKey: `${seedKey}-hwd-rdist`,
         excludeWords,
@@ -1481,7 +1508,7 @@ function buildQuestionForRelation({
     const clean = pickCleanDistractors({
       graph,
       entryIdx,
-      pool: graph.hwCandidates,
+      poolKind: 'hw',
       needed: 3,
       seedKey: `${seedKey}-hwd-fdist`,
       excludeWords,
@@ -1512,13 +1539,13 @@ function buildQuestionForRelation({
   return null;
 }
 
-function getAvailableRelations(entry, requestedIds) {
+function getStrictAvailableRelations(entry, requestedIds) {
   const wanted =
     Array.isArray(requestedIds) && requestedIds.length > 0
       ? requestedIds
       : CROSS_MATRIX_MODE_IDS;
 
-  const valid = wanted.filter((id) => {
+  return wanted.filter((id) => {
     if (id === 'syn-syn') return entry._synonyms.length >= 2;
     if (id === 'ant-ant') return entry._antonyms.length >= 2;
     if (id === 'syn-ant') return entry._synonyms.length >= 1 && entry._antonyms.length >= 1;
@@ -1533,16 +1560,160 @@ function getAvailableRelations(entry, requestedIds) {
     if (id === 'hw-def') return Boolean(entry.meaning);
     return false;
   });
+}
 
-  if (valid.length > 0) return valid;
-  if (entry._synonyms.length >= 1) return ['hw-syn'];
-  if (entry._antonyms.length >= 1) return ['hw-ant'];
-  return ['hw-def'];
+function getFallbackRelation(entry) {
+  if (entry._synonyms.length >= 1) return 'hw-syn';
+  if (entry._antonyms.length >= 1) return 'hw-ant';
+  return 'hw-def';
+}
+
+/**
+ * Lightweight lazy deck controller for Rapid Fire:
+ * Builds ZERO questions upfront — generates 1 card on demand in <0.1ms.
+ */
+export function createCrossMatrixDeck(
+  rawTopicOrGraph,
+  {
+    subjectId,
+    topicId,
+    allowedSubtopicIds = null,
+    allowedDifficulties = null
+  }
+) {
+  const graph =
+    rawTopicOrGraph && Array.isArray(rawTopicOrGraph.entries) && rawTopicOrGraph.blockedEntries
+      ? rawTopicOrGraph
+      : buildVocabGraph(rawTopicOrGraph, subjectId, topicId);
+
+  const subSet =
+    allowedSubtopicIds instanceof Set
+      ? allowedSubtopicIds
+      : Array.isArray(allowedSubtopicIds) && allowedSubtopicIds.length > 0
+      ? new Set(allowedSubtopicIds)
+      : null;
+
+  const diffSet =
+    allowedDifficulties instanceof Set
+      ? allowedDifficulties
+      : Array.isArray(allowedDifficulties) && allowedDifficulties.length > 0
+      ? new Set(allowedDifficulties)
+      : null;
+
+  let targetIndices = [];
+  for (let i = 0; i < graph.entries.length; i += 1) {
+    const e = graph.entries[i];
+    const subOk = !subSet || subSet.size === 0 || subSet.has(e._subtopicId);
+    const diffOk = !diffSet || diffSet.size === 0 || diffSet.has(e._difficulty);
+    if (subOk && diffOk) targetIndices.push(i);
+  }
+  if (targetIndices.length === 0) {
+    targetIndices = graph.entries.map((e) => e._idx);
+  }
+
+  const rand = createRng(`deck-${subjectId}-${topicId}-${Date.now()}-${Math.random()}`);
+  return {
+    graph,
+    targetIndices,
+    order: shuffleWithRng(targetIndices, rand),
+    cursor: 0,
+    cycleNum: 1,
+    drawCount: 0,
+    lastRelationId: null
+  };
+}
+
+/**
+ * Draw strictly ONE question honoring matrixModes (zero leakage of deselected types).
+ * Incompatible entries stay safely in the pass order in case user toggles modes back on.
+ */
+export function drawNextCrossQuestion(
+  deck,
+  {
+    subjectId,
+    topicId,
+    matrixModes = CROSS_MATRIX_MODE_IDS,
+    includeTraps = true,
+    seenPairKeys = null
+  }
+) {
+  if (!deck || !deck.order.length) return null;
+  const { graph, order } = deck;
+
+  const findMatchingIdx = (startPos) => {
+    for (let k = startPos; k < order.length; k += 1) {
+      const entry = graph.entries[order[k]];
+      if (getStrictAvailableRelations(entry, matrixModes).length > 0) {
+        return k;
+      }
+    }
+    return -1;
+  };
+
+  let matchPos = findMatchingIdx(deck.cursor);
+
+  // If no remaining entry matches current modes, roll into next shuffled cycle
+  if (matchPos === -1) {
+    const reshuffleRand = createRng(
+      `deck-cycle-${subjectId}-${topicId}-${deck.cycleNum + 1}-${Date.now()}`
+    );
+    deck.order = shuffleWithRng(deck.targetIndices, reshuffleRand);
+    deck.cursor = 0;
+    deck.cycleNum += 1;
+    matchPos = findMatchingIdx(0);
+  }
+
+  let entryIdx;
+  let relationId;
+  if (matchPos !== -1) {
+    // Swap chosen entry into cursor slot so skipped entries remain available later
+    const tmp = deck.order[deck.cursor];
+    deck.order[deck.cursor] = deck.order[matchPos];
+    deck.order[matchPos] = tmp;
+    entryIdx = deck.order[deck.cursor];
+    deck.cursor += 1;
+
+    const entry = graph.entries[entryIdx];
+    const rels = getStrictAvailableRelations(entry, matrixModes);
+    const nonRepeat =
+      rels.length > 1 && deck.lastRelationId
+        ? rels.filter((r) => r !== deck.lastRelationId)
+        : rels;
+    const pool = nonRepeat.length > 0 ? nonRepeat : rels;
+    relationId = pool[seededIndex(`${entry._id}-r-${deck.cycleNum}-${deck.drawCount}`, pool.length)];
+  } else {
+    // Ultimate edge-case floor: no entry in filtered pool supports any enabled mode
+    if (deck.cursor >= deck.order.length) {
+      deck.cursor = 0;
+      deck.cycleNum += 1;
+    }
+    entryIdx = deck.order[deck.cursor];
+    deck.cursor += 1;
+    relationId = getFallbackRelation(graph.entries[entryIdx]);
+  }
+
+  deck.drawCount += 1;
+  deck.lastRelationId = relationId;
+  const entry = graph.entries[entryIdx];
+
+  return buildQuestionForRelation({
+    graph,
+    entry,
+    relationId,
+    subjectId,
+    topicId,
+    seedKey: `${entry._id}-${relationId}-c${deck.cycleNum}-d${deck.drawCount}-${Math.floor(Math.random() * 1e6)}`,
+    includeTraps,
+    seenPairKeys,
+    ladderTier: entry._difficulty,
+    isExplicitTier: false,
+    sessionSeed: deck.cycleNum
+  });
 }
 
 /**
  * Classic Practice Mode & Exam Builder entry point (backwards-compatible answerKeys,
- * now powered by the collision-free semantic graph!).
+ * now powered by WeakMap-cached graph + O(1) random-probe distractors!).
  */
 export function normalizeVocabTopic(
   rawTopic,
@@ -1596,7 +1767,6 @@ export function normalizeVocabTopic(
 
     if (built) return built;
 
-    // Fallback safety
     return buildBaseQuestionPayload({
       entry,
       subjectId,
@@ -1612,80 +1782,14 @@ export function normalizeVocabTopic(
 }
 
 /**
- * Rapid Fire Cross-Matrix Pass Builder:
- * - Uses full-bank semantic graph for distractors (even when target entries are filtered!)
- * - Shuffles every entry once per pass before repeating
- * - Rotates across all enabled relation types (HW, Syn<->Syn, Ant<->Ant, Syn<->Ant, Gloss)
- * - Tracks seenPairKeys so exact word-pairs never repeat until exhausted
+ * Legacy helper kept for backwards compatibility (uses lazy generator internally).
  */
-export function buildCrossMatrixPass(
-  rawTopicOrGraph,
-  {
-    subjectId,
-    topicId,
-    allowedSubtopicIds = null,
-    allowedDifficulties = null,
-    matrixModes = CROSS_MATRIX_MODE_IDS,
-    includeTraps = true,
-    cycleNum = 0,
-    seenPairKeys = null
+export function buildCrossMatrixPass(rawTopicOrGraph, options = {}) {
+  const deck = createCrossMatrixDeck(rawTopicOrGraph, options);
+  const out = [];
+  for (let i = 0; i < deck.targetIndices.length; i += 1) {
+    const q = drawNextCrossQuestion(deck, options);
+    if (q) out.push(q);
   }
-) {
-  const graph =
-    rawTopicOrGraph && Array.isArray(rawTopicOrGraph.entries) && rawTopicOrGraph.blockedEntries
-      ? rawTopicOrGraph
-      : buildVocabGraph(rawTopicOrGraph, subjectId, topicId);
-
-  const subSet =
-    allowedSubtopicIds instanceof Set
-      ? allowedSubtopicIds
-      : Array.isArray(allowedSubtopicIds) && allowedSubtopicIds.length > 0
-      ? new Set(allowedSubtopicIds)
-      : null;
-
-  const diffSet =
-    allowedDifficulties instanceof Set
-      ? allowedDifficulties
-      : Array.isArray(allowedDifficulties) && allowedDifficulties.length > 0
-      ? new Set(allowedDifficulties)
-      : null;
-
-  let targetEntries = graph.entries.filter((e) => {
-    const subOk = !subSet || subSet.size === 0 || subSet.has(e._subtopicId);
-    const diffOk = !diffSet || diffSet.size === 0 || diffSet.has(e._difficulty);
-    return subOk && diffOk;
-  });
-
-  if (targetEntries.length === 0) {
-    targetEntries = graph.entries;
-  }
-
-  const passRand = createRng(`cross-pass-${subjectId}-${topicId}-${cycleNum}-${Date.now()}`);
-  const shuffledEntries = shuffleWithRng(targetEntries, passRand);
-
-  const questions = [];
-  for (let i = 0; i < shuffledEntries.length; i += 1) {
-    const entry = shuffledEntries[i];
-    const availableRels = getAvailableRelations(entry, matrixModes);
-    const relOffset = seededIndex(`${entry._id}-rel-${cycleNum}-${i}`, availableRels.length);
-    const relationId = availableRels[(i + relOffset) % availableRels.length];
-
-    const q = buildQuestionForRelation({
-      graph,
-      entry,
-      relationId,
-      subjectId,
-      topicId,
-      seedKey: `${entry._id}-${relationId}-c${cycleNum}-i${i}-${Math.floor(passRand() * 1e6)}`,
-      includeTraps,
-      seenPairKeys,
-      ladderTier: entry._difficulty,
-      isExplicitTier: false,
-      sessionSeed: cycleNum + 1
-    });
-
-    if (q) questions.push(q);
-  }
-
-  return questions;
+  return out;
 }

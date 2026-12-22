@@ -3119,6 +3119,119 @@
                                                         "register":  "Formal / Academic",
                                                         "css_usage_tip":  "Strong verb for essay introductions and conclusions when urging policymakers to weigh long-term consequences."
                                                     }
+                                       },
+                                       {
+                                           "id":  "vocab-206",
+                                           "difficulty":  "M",
+                                           "headword":  "Extrapolate",
+                                           "pos":  "verb",
+                                           "meaning":  "To predict, estimate, or conclude something unknown from existing facts or trends",
+                                           "explanation":  "In economic and policy analysis, extrapolate highlights projecting current data forward — often with a warning about assumptions breaking down.",
+                                           "example":  "Economists extrapolated inflation trends from the past three quarters to forecast energy costs.",
+                                           "synonyms":  [
+                                                            {
+                                                                "word":  "Conclude",
+                                                                "gloss":  "arrive at a judgment by reasoning"
+                                                            },
+                                                            {
+                                                                "word":  "Decide",
+                                                                "gloss":  "come to a resolution"
+                                                            },
+                                                            {
+                                                                "word":  "Deduce",
+                                                                "gloss":  "reason from general facts to a specific case"
+                                                            },
+                                                            {
+                                                                "word":  "Derive",
+                                                                "gloss":  "obtain or reason from a source"
+                                                            },
+                                                            {
+                                                                "word":  "Infer",
+                                                                "gloss":  "conclude from evidence and reasoning"
+                                                            },
+                                                            {
+                                                                "word":  "Judge",
+                                                                "gloss":  "form an opinion or conclusion"
+                                                            },
+                                                            {
+                                                                "word":  "Interpret",
+                                                                "gloss":  "explain the meaning of"
+                                                            },
+                                                            {
+                                                                "word":  "Find out",
+                                                                "gloss":  "discover information"
+                                                            },
+                                                            {
+                                                                "word":  "Dope out",
+                                                                "gloss":  "figure out (informal)"
+                                                            },
+                                                            {
+                                                                "word":  "Estimate",
+                                                                "gloss":  "roughly calculate or judge"
+                                                            },
+                                                            {
+                                                                "word":  "Guess",
+                                                                "gloss":  "estimate without sufficient information"
+                                                            },
+                                                            {
+                                                                "word":  "Conject",
+                                                                "gloss":  "guess or conjecture"
+                                                            },
+                                                            {
+                                                                "word":  "Hypothesize",
+                                                                "gloss":  "propose an explanation for testing"
+                                                            },
+                                                            {
+                                                                "word":  "Speculate",
+                                                                "gloss":  "form a theory without firm proof"
+                                                            },
+                                                            {
+                                                                "word":  "Anticipate",
+                                                                "gloss":  "expect or predict"
+                                                            }
+                                                        ],
+                                           "antonyms":  [
+                                                            {
+                                                                "word":  "Doubt",
+                                                                "gloss":  "feel uncertain about"
+                                                            },
+                                                            {
+                                                                "word":  "Disbelieve",
+                                                                "gloss":  "refuse to accept as true"
+                                                            },
+                                                            {
+                                                                "word":  "Suspect",
+                                                                "gloss":  "doubt the truth or validity of"
+                                                            },
+                                                            {
+                                                                "word":  "Distrust",
+                                                                "gloss":  "have no trust in"
+                                                            },
+                                                            {
+                                                                "word":  "Call into question",
+                                                                "gloss":  "challenge or doubt"
+                                                            },
+                                                            {
+                                                                "word":  "Take with a pinch of salt",
+                                                                "gloss":  "view with skepticism"
+                                                            }
+                                                        ],
+                                           "tags":  {
+                                                        "past_paper":  null,
+                                                        "urdu_meaning":  "موجودہ اعداد و شمار سے اندازہ لگانا / استخراج کرنا",
+                                                        "trick":  "Extra- (outside) + pol- (calculate/line) = extending a chart line outside known data.",
+                                                        "confusables":  "Extrapolate (project trends outward) vs. Deduce (apply a rule) vs. Speculate (guess without firm data).",
+                                                        "simple_explanation":  "To use current facts or patterns to guess what will happen next or in another situation.",
+                                                        "root_etymology":  "From extra + pol (outside + calculate: extrapolate), allied with duc (lead: deduce) and fer (carry: infer).",
+                                                        "pronunciation":  "/ɪkˈstræpəleɪt/ (ik-STRAP-uh-layt)",
+                                                        "collocations":  [
+                                                                             "extrapolate from data",
+                                                                             "extrapolate trends",
+                                                                             "extrapolate results"
+                                                                         ],
+                                                        "register":  "Academic / Technical",
+                                                        "css_usage_tip":  "Use in economic or demographic essays to note limits of long-range forecasting."
+                                                    }
                                        }
                                    ]
                      },
@@ -4816,6 +4929,280 @@
                                                         "register":  "Neutral / Formal",
                                                         "css_usage_tip":  "Use \u0027something is fundamentally amiss\u0027 in analytical essays to signal deep structural flaws in a policy or system."
                                                     }
+                                       },
+                                       {
+                                           "id":  "vocab-202",
+                                           "difficulty":  "M",
+                                           "headword":  "Accuse",
+                                           "pos":  "verb",
+                                           "meaning":  "To charge someone with a crime, fault, or wrongdoing",
+                                           "explanation":  "In governance and legal-policy essays, accuse frames allegations of misconduct — distinct from proving guilt in a court of law.",
+                                           "example":  "Opposition leaders accused the department of mismanaging flood-relief funds.",
+                                           "synonyms":  [
+                                                            {
+                                                                "word":  "Charge",
+                                                                "gloss":  "formally accuse of an offense"
+                                                            },
+                                                            {
+                                                                "word":  "Prosecute",
+                                                                "gloss":  "institute legal proceedings against"
+                                                            },
+                                                            {
+                                                                "word":  "Inculpate",
+                                                                "gloss":  "incriminate or blame"
+                                                            },
+                                                            {
+                                                                "word":  "Indict",
+                                                                "gloss":  "formally charge with a serious crime"
+                                                            },
+                                                            {
+                                                                "word":  "Arraign",
+                                                                "gloss":  "call before a court to answer a charge"
+                                                            },
+                                                            {
+                                                                "word":  "Blame",
+                                                                "gloss":  "assign responsibility for a fault or wrong"
+                                                            },
+                                                            {
+                                                                "word":  "Allege",
+                                                                "gloss":  "claim or assert without proof"
+                                                            },
+                                                            {
+                                                                "word":  "Implicate",
+                                                                "gloss":  "show to be involved in a crime or fault"
+                                                            },
+                                                            {
+                                                                "word":  "Incriminate",
+                                                                "gloss":  "make appear guilty"
+                                                            },
+                                                            {
+                                                                "word":  "Convict",
+                                                                "gloss":  "declare guilty after a trial"
+                                                            },
+                                                            {
+                                                                "word":  "Impeach",
+                                                                "gloss":  "charge a public official with misconduct"
+                                                            }
+                                                        ],
+                                           "antonyms":  [
+                                                            {
+                                                                "word":  "Exculpate",
+                                                                "gloss":  "free from guilt or blame"
+                                                            },
+                                                            {
+                                                                "word":  "Absolve",
+                                                                "gloss":  "declare free from guilt or obligation"
+                                                            },
+                                                            {
+                                                                "word":  "Acquit",
+                                                                "gloss":  "declare not guilty in court"
+                                                            },
+                                                            {
+                                                                "word":  "Free",
+                                                                "gloss":  "release from restraint or blame"
+                                                            },
+                                                            {
+                                                                "word":  "Defend",
+                                                                "gloss":  "protect or resist attacks against"
+                                                            },
+                                                            {
+                                                                "word":  "Exonerate",
+                                                                "gloss":  "officially clear from blame"
+                                                            },
+                                                            {
+                                                                "word":  "Excuse",
+                                                                "gloss":  "attempt to lessen blame or pardon"
+                                                            },
+                                                            {
+                                                                "word":  "Forgive",
+                                                                "gloss":  "stop feeling resentment toward"
+                                                            },
+                                                            {
+                                                                "word":  "Pardon",
+                                                                "gloss":  "forgive or legally remit a penalty"
+                                                            },
+                                                            {
+                                                                "word":  "Vindicate",
+                                                                "gloss":  "clear of suspicion or justify"
+                                                            },
+                                                            {
+                                                                "word":  "Release",
+                                                                "gloss":  "set free"
+                                                            },
+                                                            {
+                                                                "word":  "Exempt",
+                                                                "gloss":  "free from an obligation or liability"
+                                                            }
+                                                        ],
+                                           "tags":  {
+                                                        "past_paper":  null,
+                                                        "urdu_meaning":  "الزام لگانا / ماخوذ کرنا",
+                                                        "trick":  "Ac- (toward) + cuse (cause/case) = bringing a case against someone.",
+                                                        "confusables":  "Accuse (charge with fault) vs. Indict (formal grand-jury/legal charge) vs. Exonerate (clear of blame).",
+                                                        "simple_explanation":  "To say that someone did something wrong, illegal, or harmful.",
+                                                        "root_etymology":  "From caus/cus (blame/lawsuit: accuse, excuse), linked with culp (blame: inculpate, exculpate) and dict (declare: indict).",
+                                                        "pronunciation":  "/əˈkjuːz/ (uh-KYOOZ)",
+                                                        "collocations":  [
+                                                                             "accuse of corruption",
+                                                                             "falsely accuse",
+                                                                             "accuse publicly"
+                                                                         ],
+                                                        "register":  "General / Legal",
+                                                        "css_usage_tip":  "Pair with \u0027allege\u0027 when describing unproven claims in precis and essay writing."
+                                                    }
+                                       },
+                                       {
+                                           "id":  "vocab-208",
+                                           "difficulty":  "H",
+                                           "headword":  "Confute",
+                                           "pos":  "verb",
+                                           "meaning":  "To prove a person, statement, or argument to be wrong or false",
+                                           "explanation":  "In argumentative essays and debates, confute carries a stronger sense of decisive disproof than merely disagreeing.",
+                                           "example":  "Empirical audit findings confuted claims that subsidies had reached small farmers.",
+                                           "synonyms":  [
+                                                            {
+                                                                "word":  "Refuse",
+                                                                "gloss":  "indicate unwillingness to accept"
+                                                            },
+                                                            {
+                                                                "word":  "Reject",
+                                                                "gloss":  "refuse to accept or believe"
+                                                            },
+                                                            {
+                                                                "word":  "Refute",
+                                                                "gloss":  "prove a claim or theory wrong"
+                                                            },
+                                                            {
+                                                                "word":  "Repudiate",
+                                                                "gloss":  "reject completely or disown"
+                                                            },
+                                                            {
+                                                                "word":  "Rebut",
+                                                                "gloss":  "disprove or counter with evidence"
+                                                            },
+                                                            {
+                                                                "word":  "Rebuff",
+                                                                "gloss":  "reject bluntly or ungraciously"
+                                                            },
+                                                            {
+                                                                "word":  "Deny",
+                                                                "gloss":  "state that something is not true"
+                                                            },
+                                                            {
+                                                                "word":  "Disapprove",
+                                                                "gloss":  "have an unfavorable opinion of"
+                                                            },
+                                                            {
+                                                                "word":  "Contradict",
+                                                                "gloss":  "assert the opposite of"
+                                                            },
+                                                            {
+                                                                "word":  "Veto",
+                                                                "gloss":  "officially reject or forbid"
+                                                            },
+                                                            {
+                                                                "word":  "Gainsay",
+                                                                "gloss":  "deny or contradict"
+                                                            },
+                                                            {
+                                                                "word":  "Invalidate",
+                                                                "gloss":  "render legally or logically void"
+                                                            },
+                                                            {
+                                                                "word":  "Dismiss",
+                                                                "gloss":  "treat as unworthy of consideration"
+                                                            },
+                                                            {
+                                                                "word":  "Controvert",
+                                                                "gloss":  "argue against or dispute"
+                                                            }
+                                                        ],
+                                           "antonyms":  [
+                                                            {
+                                                                "word":  "Accept",
+                                                                "gloss":  "consent to receive or believe"
+                                                            },
+                                                            {
+                                                                "word":  "Embrace",
+                                                                "gloss":  "accept willingly or enthusiastically"
+                                                            },
+                                                            {
+                                                                "word":  "Ratify",
+                                                                "gloss":  "formally approve or confirm"
+                                                            },
+                                                            {
+                                                                "word":  "Enforce",
+                                                                "gloss":  "compel observance of"
+                                                            },
+                                                            {
+                                                                "word":  "Implement",
+                                                                "gloss":  "put a plan or decision into effect"
+                                                            },
+                                                            {
+                                                                "word":  "Execute",
+                                                                "gloss":  "carry out or put into effect"
+                                                            },
+                                                            {
+                                                                "word":  "Approve",
+                                                                "gloss":  "officially agree to or accept"
+                                                            },
+                                                            {
+                                                                "word":  "Sanction",
+                                                                "gloss":  "officially approve or authorize"
+                                                            },
+                                                            {
+                                                                "word":  "Concede",
+                                                                "gloss":  "admit as true, often reluctantly"
+                                                            },
+                                                            {
+                                                                "word":  "Agree",
+                                                                "gloss":  "have the same opinion"
+                                                            },
+                                                            {
+                                                                "word":  "Espouse",
+                                                                "gloss":  "adopt or support a cause or theory"
+                                                            },
+                                                            {
+                                                                "word":  "Corroborate",
+                                                                "gloss":  "confirm or give support to with evidence"
+                                                            },
+                                                            {
+                                                                "word":  "Validate",
+                                                                "gloss":  "demonstrate or confirm the validity of"
+                                                            },
+                                                            {
+                                                                "word":  "Affirm",
+                                                                "gloss":  "state firmly as true"
+                                                            },
+                                                            {
+                                                                "word":  "Adopt",
+                                                                "gloss":  "choose to take up or follow"
+                                                            },
+                                                            {
+                                                                "word":  "Profess",
+                                                                "gloss":  "claim openly"
+                                                            },
+                                                            {
+                                                                "word":  "Acknowledge",
+                                                                "gloss":  "accept or admit the existence or truth of"
+                                                            }
+                                                        ],
+                                           "tags":  {
+                                                        "past_paper":  null,
+                                                        "urdu_meaning":  "غلط ثابت کرنا / تردید کرنا",
+                                                        "trick":  "Fut (beat/refute) = beating down a false claim with proof.",
+                                                        "confusables":  "Confute/Refute (disprove with evidence) vs. Deny (merely say no) vs. Corroborate (back up).",
+                                                        "simple_explanation":  "To prove beyond doubt that an argument or claim is false.",
+                                                        "root_etymology":  "From fut (beat/refute: confute, refute), linked with dict (say: contradict) and valid (strong: invalidate, validate).",
+                                                        "pronunciation":  "/kənˈfjuːt/ (kuhn-FYOOT)",
+                                                        "collocations":  [
+                                                                             "confute an argument",
+                                                                             "confute a hypothesis",
+                                                                             "confute allegations"
+                                                                         ],
+                                                        "register":  "Formal / Academic",
+                                                        "css_usage_tip":  "Use \u0027refute\u0027 or \u0027confute\u0027 only when evidence actually disproves the claim, not just when you disagree."
+                                                    }
                                        }
                                    ]
                      },
@@ -5473,6 +5860,115 @@
                                                         "register":  "Formal / Neutral",
                                                         "css_usage_tip":  "Use \u0027not an iota of evidence\u0027 or \u0027not an iota of remorse\u0027 for emphatic, crisp negation in argumentative essays."
                                                     }
+                                       },
+                                       {
+                                           "id":  "vocab-205",
+                                           "difficulty":  "H",
+                                           "headword":  "Promulgate",
+                                           "pos":  "verb",
+                                           "meaning":  "To officially announce, publish, or make a law or idea widely known",
+                                           "explanation":  "In constitutional and administrative writing, promulgate refers specifically to formal enactment or public issuance of statutes, decrees, or doctrines.",
+                                           "example":  "The ordinance was promulgated ahead of the fiscal year to regulate digital payments.",
+                                           "synonyms":  [
+                                                            {
+                                                                "word":  "Announce",
+                                                                "gloss":  "make publicly known"
+                                                            },
+                                                            {
+                                                                "word":  "Proclaim",
+                                                                "gloss":  "announce officially or publicly"
+                                                            },
+                                                            {
+                                                                "word":  "Publicize",
+                                                                "gloss":  "make widely known through media"
+                                                            },
+                                                            {
+                                                                "word":  "Declare",
+                                                                "gloss":  "say something solemnly or officially"
+                                                            },
+                                                            {
+                                                                "word":  "Herald",
+                                                                "gloss":  "signal or announce something approaching"
+                                                            },
+                                                            {
+                                                                "word":  "Annunciate",
+                                                                "gloss":  "announce formally"
+                                                            },
+                                                            {
+                                                                "word":  "Aver",
+                                                                "gloss":  "state firmly as truth"
+                                                            },
+                                                            {
+                                                                "word":  "Trumpet",
+                                                                "gloss":  "proclaim loudly or widely"
+                                                            },
+                                                            {
+                                                                "word":  "Profess",
+                                                                "gloss":  "claim openly"
+                                                            },
+                                                            {
+                                                                "word":  "Affirm",
+                                                                "gloss":  "state positively or confirm"
+                                                            },
+                                                            {
+                                                                "word":  "Blazon",
+                                                                "gloss":  "display or proclaim widely"
+                                                            },
+                                                            {
+                                                                "word":  "Set forth",
+                                                                "gloss":  "state or present clearly"
+                                                            }
+                                                        ],
+                                           "antonyms":  [
+                                                            {
+                                                                "word":  "Conceal",
+                                                                "gloss":  "keep from sight or discovery"
+                                                            },
+                                                            {
+                                                                "word":  "Hide",
+                                                                "gloss":  "put out of sight or keep secret"
+                                                            },
+                                                            {
+                                                                "word":  "Suppress",
+                                                                "gloss":  "forcibly hold back or stop publication"
+                                                            },
+                                                            {
+                                                                "word":  "Withhold",
+                                                                "gloss":  "refuse to give or reveal"
+                                                            },
+                                                            {
+                                                                "word":  "Hush up",
+                                                                "gloss":  "keep secret to avoid scandal"
+                                                            },
+                                                            {
+                                                                "word":  "Enshroud",
+                                                                "gloss":  "cover or hide completely"
+                                                            },
+                                                            {
+                                                                "word":  "Obscure",
+                                                                "gloss":  "make unclear or hidden"
+                                                            },
+                                                            {
+                                                                "word":  "Disguise",
+                                                                "gloss":  "conceal the true nature of"
+                                                            }
+                                                        ],
+                                           "tags":  {
+                                                        "past_paper":  null,
+                                                        "urdu_meaning":  "نفاذ کا اعلان کرنا / باضابطہ شائع کرنا",
+                                                        "trick":  "Promulgate = \u0027pro\u0027 (forth) + \u0027mulgate\u0027 (think: publishing a decree for the multitude).",
+                                                        "confusables":  "Promulgate (officially enact/publish) vs. Publicize (promote in media) vs. Suppress (block/hide).",
+                                                        "simple_explanation":  "To formally issue or announce a law, rule, or policy so everyone knows it is in effect.",
+                                                        "root_etymology":  "From promulg (bring forth/publish: promulgate), linked with nunci (messenger: announce, annunciate) and claim (call out: proclaim).",
+                                                        "pronunciation":  "/ˈprɒmʌlɡeɪt/ (PROM-uhl-gayt)",
+                                                        "collocations":  [
+                                                                             "promulgate a law",
+                                                                             "promulgate regulations",
+                                                                             "promulgate a decree"
+                                                                         ],
+                                                        "register":  "Formal / Legal",
+                                                        "css_usage_tip":  "Ideal for constitutional law, ordinances, and executive orders in precis and essays."
+                                                    }
                                        }
                                    ]
                      },
@@ -6044,6 +6540,115 @@
                                                                          ],
                                                         "register":  "Formal / Academic",
                                                         "css_usage_tip":  "A key Precis \u0026 Composition word—always strip \u0027extraneous details\u0027 when condensing a passage."
+                                                    }
+                                       },
+                                       {
+                                           "id":  "vocab-203",
+                                           "difficulty":  "M",
+                                           "headword":  "Contemplate",
+                                           "pos":  "verb",
+                                           "meaning":  "To think deeply and carefully for a long time",
+                                           "explanation":  "In essays on reform and foreign policy, contemplate signals deliberate reflection or weighing future options before acting.",
+                                           "example":  "Policymakers are contemplating structural reforms to stabilize provincial finances.",
+                                           "synonyms":  [
+                                                            {
+                                                                "word":  "Ponder",
+                                                                "gloss":  "think about carefully"
+                                                            },
+                                                            {
+                                                                "word":  "Mull",
+                                                                "gloss":  "think over deeply or at length"
+                                                            },
+                                                            {
+                                                                "word":  "Brood",
+                                                                "gloss":  "think anxiously or unhappily about"
+                                                            },
+                                                            {
+                                                                "word":  "Think",
+                                                                "gloss":  "exercise the mind"
+                                                            },
+                                                            {
+                                                                "word":  "Consider",
+                                                                "gloss":  "think carefully about"
+                                                            },
+                                                            {
+                                                                "word":  "Meditate",
+                                                                "gloss":  "focus thought deeply and calmly"
+                                                            },
+                                                            {
+                                                                "word":  "Muse",
+                                                                "gloss":  "reflect thoughtfully"
+                                                            },
+                                                            {
+                                                                "word":  "Cogitate",
+                                                                "gloss":  "think deeply"
+                                                            },
+                                                            {
+                                                                "word":  "Ruminate",
+                                                                "gloss":  "turn over repeatedly in the mind"
+                                                            },
+                                                            {
+                                                                "word":  "Perpend",
+                                                                "gloss":  "consider carefully"
+                                                            },
+                                                            {
+                                                                "word":  "Dwell on",
+                                                                "gloss":  "keep thinking about"
+                                                            },
+                                                            {
+                                                                "word":  "Chew over",
+                                                                "gloss":  "discuss or think through carefully"
+                                                            },
+                                                            {
+                                                                "word":  "Chew the cud",
+                                                                "gloss":  "reflect slowly"
+                                                            }
+                                                        ],
+                                           "antonyms":  [
+                                                            {
+                                                                "word":  "Ignore",
+                                                                "gloss":  "refuse to take notice of"
+                                                            },
+                                                            {
+                                                                "word":  "Disregard",
+                                                                "gloss":  "pay no attention to"
+                                                            },
+                                                            {
+                                                                "word":  "Neglect",
+                                                                "gloss":  "fail to care for or attend to"
+                                                            },
+                                                            {
+                                                                "word":  "Forget",
+                                                                "gloss":  "fail to remember"
+                                                            },
+                                                            {
+                                                                "word":  "Discard",
+                                                                "gloss":  "get rid of as useless"
+                                                            },
+                                                            {
+                                                                "word":  "Dismiss",
+                                                                "gloss":  "reject without serious thought"
+                                                            },
+                                                            {
+                                                                "word":  "Reject",
+                                                                "gloss":  "refuse to accept"
+                                                            }
+                                                        ],
+                                           "tags":  {
+                                                        "past_paper":  null,
+                                                        "urdu_meaning":  "غور و فکر کرنا / تامل کرنا",
+                                                        "trick":  "Templ (observe/temple) = gazing attentively inside a quiet space.",
+                                                        "confusables":  "Contemplate (reflect deeply/plan) vs. Brood (obsess anxiously) vs. Ruminate (chew over repeatedly).",
+                                                        "simple_explanation":  "To spend time thinking carefully about an idea, situation, or possibility.",
+                                                        "root_etymology":  "From templ (observe: contemplate), allied with pond/pend (weigh: ponder, perpend) and cogit (think: cogitate).",
+                                                        "pronunciation":  "/ˈkɒntəmpleɪt/ (KON-tuhm-playt)",
+                                                        "collocations":  [
+                                                                             "contemplate action",
+                                                                             "contemplate a move",
+                                                                             "contemplate retirement"
+                                                                         ],
+                                                        "register":  "Formal / Literary",
+                                                        "css_usage_tip":  "Use \u0027contemplate + gerund\u0027 (e.g., contemplating enacting) for concise policy framing."
                                                     }
                                        }
                                    ]
@@ -7698,6 +8303,123 @@
                                                                          ],
                                                         "register":  "Neutral",
                                                         "css_usage_tip":  "Effective for describing simmering public dissatisfaction before it erupts into open protest."
+                                                    }
+                                       },
+                                       {
+                                           "id":  "vocab-214",
+                                           "difficulty":  "E",
+                                           "headword":  "Grumble",
+                                           "pos":  "verb",
+                                           "meaning":  "To complain or mutter discontentedly in a low, bad-tempered voice",
+                                           "explanation":  "Captures low-grade public or workplace dissatisfaction before it turns into formal protest.",
+                                           "example":  "Commuters grumbled about fare hikes and erratic bus schedules.",
+                                           "synonyms":  [
+                                                            {
+                                                                "word":  "Groan",
+                                                                "gloss":  "make a low sound of pain or discontent"
+                                                            },
+                                                            {
+                                                                "word":  "Moan",
+                                                                "gloss":  "complain or make a low mournful sound"
+                                                            },
+                                                            {
+                                                                "word":  "Whine",
+                                                                "gloss":  "complain in a high-pitched or fretful tone"
+                                                            },
+                                                            {
+                                                                "word":  "Whimper",
+                                                                "gloss":  "cry or complain softly"
+                                                            },
+                                                            {
+                                                                "word":  "Wail",
+                                                                "gloss":  "cry loudly in grief or complaint"
+                                                            },
+                                                            {
+                                                                "word":  "Cry",
+                                                                "gloss":  "shed tears or call out"
+                                                            },
+                                                            {
+                                                                "word":  "Weep",
+                                                                "gloss":  "shed tears"
+                                                            },
+                                                            {
+                                                                "word":  "Sob",
+                                                                "gloss":  "cry noisily with convulsive breaths"
+                                                            },
+                                                            {
+                                                                "word":  "Complain",
+                                                                "gloss":  "express dissatisfaction or annoyance"
+                                                            },
+                                                            {
+                                                                "word":  "Repine",
+                                                                "gloss":  "feel or express discontent"
+                                                            },
+                                                            {
+                                                                "word":  "Gripe",
+                                                                "gloss":  "complain persistently about petty matters"
+                                                            },
+                                                            {
+                                                                "word":  "Carp",
+                                                                "gloss":  "find fault continually or pettily"
+                                                            },
+                                                            {
+                                                                "word":  "Grouch",
+                                                                "gloss":  "complain in a bad-tempered way"
+                                                            }
+                                                        ],
+                                           "antonyms":  [
+                                                            {
+                                                                "word":  "Delight",
+                                                                "gloss":  "feel or cause great pleasure"
+                                                            },
+                                                            {
+                                                                "word":  "Rejoice",
+                                                                "gloss":  "feel or show great joy"
+                                                            },
+                                                            {
+                                                                "word":  "Cherish",
+                                                                "gloss":  "hold dear or treasure"
+                                                            },
+                                                            {
+                                                                "word":  "Revel",
+                                                                "gloss":  "enjoy oneself greatly"
+                                                            },
+                                                            {
+                                                                "word":  "Celebrate",
+                                                                "gloss":  "mark a happy occasion with festivities"
+                                                            },
+                                                            {
+                                                                "word":  "Carouse",
+                                                                "gloss":  "drink and party noisily"
+                                                            },
+                                                            {
+                                                                "word":  "Relish",
+                                                                "gloss":  "greatly enjoy"
+                                                            },
+                                                            {
+                                                                "word":  "Wallow",
+                                                                "gloss":  "indulge fully in a state or pleasure"
+                                                            },
+                                                            {
+                                                                "word":  "Savour",
+                                                                "gloss":  "enjoy slowly and appreciatively"
+                                                            }
+                                                        ],
+                                           "tags":  {
+                                                        "past_paper":  null,
+                                                        "urdu_meaning":  "بڑبڑانا / شکایت کرنا / ناخوشی جتانا",
+                                                        "trick":  "Sounds like a low rumble of discontent.",
+                                                        "confusables":  "Grumble (mutter discontent) vs. Carp (nitpick constantly) vs. Repine (longing/discontent, literary).",
+                                                        "simple_explanation":  "To complain quietly and in a grumpy way.",
+                                                        "root_etymology":  "Main word has no classical root; related root sets in the notes include plain (complain) and celebr (celebrate).",
+                                                        "pronunciation":  "/ˈɡrʌmbəl/ (GRUHM-buhl)",
+                                                        "collocations":  [
+                                                                             "grumble about costs",
+                                                                             "muted grumbling",
+                                                                             "grumble under one\u0027s breath"
+                                                                         ],
+                                                        "register":  "Informal / General",
+                                                        "css_usage_tip":  "Useful for summarizing grassroots discontent in narrative or socio-economic paragraphs."
                                                     }
                                        }
                                    ]
@@ -10018,6 +10740,191 @@
                                                         "register":  "Formal / Academic",
                                                         "css_usage_tip":  "Especially useful in essays on discrimination or policy trade-offs (e.g., \u0027making invidious distinctions among citizens\u0027)."
                                                     }
+                                       },
+                                       {
+                                           "id":  "vocab-207",
+                                           "difficulty":  "M",
+                                           "headword":  "Affront",
+                                           "pos":  "verb",
+                                           "meaning":  "To insult, offend, or disrespect someone openly",
+                                           "explanation":  "In diplomatic and social commentary, affront denotes a direct slap at dignity, norms, or democratic values.",
+                                           "example":  "The unilateral border closure was seen as an affront to regional cooperation.",
+                                           "synonyms":  [
+                                                            {
+                                                                "word":  "Mortify",
+                                                                "gloss":  "cause deep embarrassment"
+                                                            },
+                                                            {
+                                                                "word":  "Insult",
+                                                                "gloss":  "speak to or treat with disrespect"
+                                                            },
+                                                            {
+                                                                "word":  "Abuse",
+                                                                "gloss":  "treat cruelly or speak insultingly to"
+                                                            },
+                                                            {
+                                                                "word":  "Offend",
+                                                                "gloss":  "cause resentment or displeasure"
+                                                            },
+                                                            {
+                                                                "word":  "Tarnish",
+                                                                "gloss":  "damage a reputation"
+                                                            },
+                                                            {
+                                                                "word":  "Traduce",
+                                                                "gloss":  "slander or speak badly of"
+                                                            },
+                                                            {
+                                                                "word":  "Snub",
+                                                                "gloss":  "ignore or reject coldly"
+                                                            },
+                                                            {
+                                                                "word":  "Ridicule",
+                                                                "gloss":  "mock or make fun of"
+                                                            },
+                                                            {
+                                                                "word":  "Humiliate",
+                                                                "gloss":  "make feel ashamed and foolish"
+                                                            },
+                                                            {
+                                                                "word":  "Embarrass",
+                                                                "gloss":  "cause self-consciousness or shame"
+                                                            },
+                                                            {
+                                                                "word":  "Malign",
+                                                                "gloss":  "speak evil of"
+                                                            },
+                                                            {
+                                                                "word":  "Belittle",
+                                                                "gloss":  "make seem unimportant"
+                                                            },
+                                                            {
+                                                                "word":  "Demean",
+                                                                "gloss":  "lower the dignity of"
+                                                            },
+                                                            {
+                                                                "word":  "Debase",
+                                                                "gloss":  "lower the moral value or character of"
+                                                            },
+                                                            {
+                                                                "word":  "Degrade",
+                                                                "gloss":  "reduce in rank, quality, or dignity"
+                                                            },
+                                                            {
+                                                                "word":  "Besmirch",
+                                                                "gloss":  "stain or damage a reputation"
+                                                            },
+                                                            {
+                                                                "word":  "Deride",
+                                                                "gloss":  "mock with contempt"
+                                                            },
+                                                            {
+                                                                "word":  "Chaff",
+                                                                "gloss":  "tease or banter"
+                                                            },
+                                                            {
+                                                                "word":  "Satirise",
+                                                                "gloss":  "mock using irony or satire"
+                                                            },
+                                                            {
+                                                                "word":  "Disparage",
+                                                                "gloss":  "regard or represent as worthless"
+                                                            },
+                                                            {
+                                                                "word":  "Disdain",
+                                                                "gloss":  "treat with contempt"
+                                                            },
+                                                            {
+                                                                "word":  "Denigrate",
+                                                                "gloss":  "criticize unfairly"
+                                                            },
+                                                            {
+                                                                "word":  "Mock",
+                                                                "gloss":  "tease or laugh at scornfully"
+                                                            },
+                                                            {
+                                                                "word":  "Scorn",
+                                                                "gloss":  "feel or express contempt for"
+                                                            },
+                                                            {
+                                                                "word":  "Deprecate",
+                                                                "gloss":  "express strong disapproval of"
+                                                            },
+                                                            {
+                                                                "word":  "Trivialise",
+                                                                "gloss":  "make seem unimportant"
+                                                            },
+                                                            {
+                                                                "word":  "Stigmatise",
+                                                                "gloss":  "brand as disgraceful"
+                                                            }
+                                                        ],
+                                           "antonyms":  [
+                                                            {
+                                                                "word":  "Aggrandize",
+                                                                "gloss":  "increase power, status, or prestige"
+                                                            },
+                                                            {
+                                                                "word":  "Glorify",
+                                                                "gloss":  "praise or honor highly"
+                                                            },
+                                                            {
+                                                                "word":  "Praise",
+                                                                "gloss":  "express warm approval or admiration"
+                                                            },
+                                                            {
+                                                                "word":  "Upgrade",
+                                                                "gloss":  "raise to a higher standard or rank"
+                                                            },
+                                                            {
+                                                                "word":  "Respect",
+                                                                "gloss":  "admire deeply due to qualities or actions"
+                                                            },
+                                                            {
+                                                                "word":  "Encourage",
+                                                                "gloss":  "give support or confidence"
+                                                            },
+                                                            {
+                                                                "word":  "Commend",
+                                                                "gloss":  "praise formally"
+                                                            },
+                                                            {
+                                                                "word":  "Regard",
+                                                                "gloss":  "consider or esteem"
+                                                            },
+                                                            {
+                                                                "word":  "Dignify",
+                                                                "gloss":  "make seem worthy or honorable"
+                                                            },
+                                                            {
+                                                                "word":  "Applaud",
+                                                                "gloss":  "show approval or praise"
+                                                            },
+                                                            {
+                                                                "word":  "Eulogise",
+                                                                "gloss":  "praise highly in speech or writing"
+                                                            },
+                                                            {
+                                                                "word":  "Panegyric",
+                                                                "gloss":  "formal praise (noun; used here as antonym entry)"
+                                                            }
+                                                        ],
+                                           "tags":  {
+                                                        "past_paper":  null,
+                                                        "urdu_meaning":  "توہین کرنا / کھلم کھلا بے عزتی کرنا",
+                                                        "trick":  "Af- (to) + front (face) = hitting someone right in the face with an insult.",
+                                                        "confusables":  "Affront (open insult/offense) vs. Confront (face directly/challenge).",
+                                                        "simple_explanation":  "To openly disrespect or offend someone\u0027s dignity.",
+                                                        "root_etymology":  "From front (forehead/face: affront), linked with mort (death: mortify) and rid (laugh: ridicule, deride).",
+                                                        "pronunciation":  "/əˈfrʌnt/ (uh-FRUHNT)",
+                                                        "collocations":  [
+                                                                             "an affront to justice",
+                                                                             "an affront to dignity",
+                                                                             "feel affronted"
+                                                                         ],
+                                                        "register":  "Formal / Literary",
+                                                        "css_usage_tip":  "Commonly used as a noun (\u0027an affront to...\u0027) in international relations and rights essays."
+                                                    }
                                        }
                                    ]
                      },
@@ -11510,6 +12417,131 @@
                                                         "register":  "Formal / Academic",
                                                         "css_usage_tip":  "A staple noun in CSS International Relations and Current Affairs essays for deadlocked talks."
                                                     }
+                                       },
+                                       {
+                                           "id":  "vocab-212",
+                                           "difficulty":  "E",
+                                           "headword":  "Hit",
+                                           "pos":  "verb",
+                                           "meaning":  "To strike, beat, or deliver a forceful blow to someone or something",
+                                           "explanation":  "Beyond literal blows, hit is used idiomatically in policy and media writing for impacts, targets, or sudden downturns.",
+                                           "example":  "Coastal districts were hit hard by the monsoon surge.",
+                                           "synonyms":  [
+                                                            {
+                                                                "word":  "Strike",
+                                                                "gloss":  "deliver a blow to"
+                                                            },
+                                                            {
+                                                                "word":  "Slap",
+                                                                "gloss":  "hit with an open hand or flat object"
+                                                            },
+                                                            {
+                                                                "word":  "Smack",
+                                                                "gloss":  "hit sharply with an open hand"
+                                                            },
+                                                            {
+                                                                "word":  "Thump",
+                                                                "gloss":  "hit heavily, producing a dull sound"
+                                                            },
+                                                            {
+                                                                "word":  "Thrash",
+                                                                "gloss":  "beat violently"
+                                                            },
+                                                            {
+                                                                "word":  "Beat",
+                                                                "gloss":  "strike repeatedly"
+                                                            },
+                                                            {
+                                                                "word":  "Blow",
+                                                                "gloss":  "a hard stroke or hit (noun/verb sense)"
+                                                            },
+                                                            {
+                                                                "word":  "Punch",
+                                                                "gloss":  "strike with the fist"
+                                                            },
+                                                            {
+                                                                "word":  "Bang",
+                                                                "gloss":  "strike or shut with a loud noise"
+                                                            },
+                                                            {
+                                                                "word":  "Pound",
+                                                                "gloss":  "strike heavily and repeatedly"
+                                                            },
+                                                            {
+                                                                "word":  "Whack",
+                                                                "gloss":  "strike sharply"
+                                                            },
+                                                            {
+                                                                "word":  "Batter",
+                                                                "gloss":  "beat repeatedly with heavy blows"
+                                                            },
+                                                            {
+                                                                "word":  "Lash",
+                                                                "gloss":  "hit with a whip or sharp motion"
+                                                            },
+                                                            {
+                                                                "word":  "Flog",
+                                                                "gloss":  "whip or beat severely"
+                                                            },
+                                                            {
+                                                                "word":  "Whip",
+                                                                "gloss":  "strike with a whip or lash"
+                                                            },
+                                                            {
+                                                                "word":  "Flail",
+                                                                "gloss":  "swing or strike wildly"
+                                                            },
+                                                            {
+                                                                "word":  "Flagellate",
+                                                                "gloss":  "whip or flog"
+                                                            },
+                                                            {
+                                                                "word":  "Spank",
+                                                                "gloss":  "slap on the buttocks as punishment"
+                                                            },
+                                                            {
+                                                                "word":  "Clout",
+                                                                "gloss":  "hit hard"
+                                                            },
+                                                            {
+                                                                "word":  "Wallop",
+                                                                "gloss":  "strike very hard"
+                                                            }
+                                                        ],
+                                           "antonyms":  [
+                                                            {
+                                                                "word":  "Miss",
+                                                                "gloss":  "fail to hit or reach"
+                                                            },
+                                                            {
+                                                                "word":  "Dodge",
+                                                                "gloss":  "evade or sidestep a blow"
+                                                            },
+                                                            {
+                                                                "word":  "Shield",
+                                                                "gloss":  "protect from danger or impact"
+                                                            },
+                                                            {
+                                                                "word":  "Protect",
+                                                                "gloss":  "keep safe from harm"
+                                                            }
+                                                        ],
+                                           "tags":  {
+                                                        "past_paper":  null,
+                                                        "urdu_meaning":  "مارنا / ٹکر مارنا / ضرب لگانا",
+                                                        "trick":  "Direct one-syllable action verb; swap to \u0027batter\u0027 or \u0027flagellate\u0027 for formal/severe tones.",
+                                                        "confusables":  "Hit (strike/impact) vs. Flagellate (whip/flog, formal/archaic).",
+                                                        "simple_explanation":  "To strike something or someone with force.",
+                                                        "root_etymology":  "Main word has no classical root; related root sets in the notes include bat (batter) and flagell (flagellate).",
+                                                        "pronunciation":  "/hɪt/ (HIT)",
+                                                        "collocations":  [
+                                                                             "hit a target",
+                                                                             "hit hard",
+                                                                             "hit a snag"
+                                                                         ],
+                                                        "register":  "Informal / General",
+                                                        "css_usage_tip":  "In formal CSS precis, prefer \u0027affect\u0027, \u0027impact\u0027, or \u0027strikes\u0027 unless quoting or describing physical force."
+                                                    }
                                        }
                                    ]
                      },
@@ -12615,6 +13647,276 @@
                                                                          ],
                                                         "register":  "Formal / Neutral",
                                                         "css_usage_tip":  "Key economic-statecraft term for CSS essays on sanctions, WTO rules, and geopolitical leverage."
+                                                    }
+                                       },
+                                       {
+                                           "id":  "vocab-201",
+                                           "difficulty":  "M",
+                                           "headword":  "Dodge",
+                                           "pos":  "verb",
+                                           "meaning":  "To avoid, escape, or evade quickly or cleverly",
+                                           "explanation":  "In CSS essays and political commentary, dodge describes evading accountability, tough questions, or legal scrutiny — useful when critiquing bureaucratic deflection.",
+                                           "example":  "The minister tried to dodge reporters\u0027 questions about the supplementary grant.",
+                                           "synonyms":  [
+                                                            {
+                                                                "word":  "Avoid",
+                                                                "gloss":  "keep away from or stop oneself from doing"
+                                                            },
+                                                            {
+                                                                "word":  "Elude",
+                                                                "gloss":  "cleverly escape from"
+                                                            },
+                                                            {
+                                                                "word":  "Evade",
+                                                                "gloss":  "escape or avoid by cleverness or trickery"
+                                                            },
+                                                            {
+                                                                "word":  "Escape",
+                                                                "gloss":  "break free from confinement or danger"
+                                                            },
+                                                            {
+                                                                "word":  "Avert",
+                                                                "gloss":  "turn away or prevent"
+                                                            },
+                                                            {
+                                                                "word":  "Eschew",
+                                                                "gloss":  "deliberately abstain from"
+                                                            },
+                                                            {
+                                                                "word":  "Obviate",
+                                                                "gloss":  "remove a need or make unnecessary"
+                                                            },
+                                                            {
+                                                                "word":  "Preclude",
+                                                                "gloss":  "prevent from happening"
+                                                            },
+                                                            {
+                                                                "word":  "Circumvent",
+                                                                "gloss":  "find a way around an obstacle or rule"
+                                                            },
+                                                            {
+                                                                "word":  "Duck",
+                                                                "gloss":  "lower the head or body to avoid a blow or sight"
+                                                            },
+                                                            {
+                                                                "word":  "Parry",
+                                                                "gloss":  "ward off a blow, attack, or question"
+                                                            },
+                                                            {
+                                                                "word":  "Fend off",
+                                                                "gloss":  "defend against or keep at bay"
+                                                            },
+                                                            {
+                                                                "word":  "Stave off",
+                                                                "gloss":  "delay or ward off"
+                                                            },
+                                                            {
+                                                                "word":  "Preempt",
+                                                                "gloss":  "act first to prevent or forestall"
+                                                            },
+                                                            {
+                                                                "word":  "Shirk",
+                                                                "gloss":  "avoid duty or work"
+                                                            }
+                                                        ],
+                                           "antonyms":  [
+                                                            {
+                                                                "word":  "Face",
+                                                                "gloss":  "confront or deal with directly"
+                                                            },
+                                                            {
+                                                                "word":  "Confront",
+                                                                "gloss":  "meet face to face with hostility or resolve"
+                                                            },
+                                                            {
+                                                                "word":  "Encounter",
+                                                                "gloss":  "unexpectedly experience or meet"
+                                                            },
+                                                            {
+                                                                "word":  "Assist",
+                                                                "gloss":  "help or support"
+                                                            },
+                                                            {
+                                                                "word":  "Encourage",
+                                                                "gloss":  "support, urge, or give confidence"
+                                                            },
+                                                            {
+                                                                "word":  "Pursue",
+                                                                "gloss":  "chase or follow"
+                                                            },
+                                                            {
+                                                                "word":  "Accept",
+                                                                "gloss":  "consent to receive or undertake"
+                                                            },
+                                                            {
+                                                                "word":  "Seek",
+                                                                "gloss":  "attempt to find or obtain"
+                                                            }
+                                                        ],
+                                           "tags":  {
+                                                        "past_paper":  null,
+                                                        "urdu_meaning":  "ٹال جانا / کنی کترا جانا / بچ نکلنا",
+                                                        "trick":  "Dodge = quick sidestep; think of \u0027dodgeball\u0027 (evading a hit).",
+                                                        "confusables":  "Dodge (evade quickly/cleverly) vs. Circumvent (bypass a rule/system) vs. Preclude (rule out in advance).",
+                                                        "simple_explanation":  "To move out of the way or deflect a question or problem so you don\u0027t have to deal with it directly.",
+                                                        "root_etymology":  "Main word has no classical root; related root sets include vert (turn: avert), clud (close: preclude), and ven (come: circumvent).",
+                                                        "pronunciation":  "/dɒdʒ/ (DOJ)",
+                                                        "collocations":  [
+                                                                             "dodge responsibility",
+                                                                             "dodge a question",
+                                                                             "dodge taxes"
+                                                                         ],
+                                                        "register":  "Informal / General",
+                                                        "css_usage_tip":  "Use \u0027evade\u0027 or \u0027circumvent\u0027 in formal CSS prose, reserving \u0027dodge\u0027 for vivid critique of evasion."
+                                                    }
+                                       },
+                                       {
+                                           "id":  "vocab-210",
+                                           "difficulty":  "M",
+                                           "headword":  "Seize",
+                                           "pos":  "verb",
+                                           "meaning":  "To take hold of suddenly and forcibly, or take possession of by force or law",
+                                           "explanation":  "In geopolitics and law, seize covers both physical capture and state confiscation of assets, contraband, or territory.",
+                                           "example":  "Customs authorities seized smuggled electronics at the port terminal.",
+                                           "synonyms":  [
+                                                            {
+                                                                "word":  "Grab",
+                                                                "gloss":  "take hold of suddenly and roughly"
+                                                            },
+                                                            {
+                                                                "word":  "Grasp",
+                                                                "gloss":  "seize and hold firmly"
+                                                            },
+                                                            {
+                                                                "word":  "Snatch",
+                                                                "gloss":  "take quickly or steal"
+                                                            },
+                                                            {
+                                                                "word":  "Clutch",
+                                                                "gloss":  "grasp or hold tightly"
+                                                            },
+                                                            {
+                                                                "word":  "Clasp",
+                                                                "gloss":  "hold tightly with arms or hands"
+                                                            },
+                                                            {
+                                                                "word":  "Grip",
+                                                                "gloss":  "take and keep a firm hold of"
+                                                            },
+                                                            {
+                                                                "word":  "Capture",
+                                                                "gloss":  "take into one\u0027s possession or control by force"
+                                                            },
+                                                            {
+                                                                "word":  "Annex",
+                                                                "gloss":  "seize territory and incorporate it into a state"
+                                                            },
+                                                            {
+                                                                "word":  "Conquer",
+                                                                "gloss":  "overcome and take control of by force"
+                                                            },
+                                                            {
+                                                                "word":  "Usurp",
+                                                                "gloss":  "seize power or position illegally"
+                                                            },
+                                                            {
+                                                                "word":  "Subjugate",
+                                                                "gloss":  "bring under domination or control"
+                                                            },
+                                                            {
+                                                                "word":  "Impound",
+                                                                "gloss":  "seize and hold legally"
+                                                            },
+                                                            {
+                                                                "word":  "Commandeer",
+                                                                "gloss":  "seize for official or military use"
+                                                            },
+                                                            {
+                                                                "word":  "Sequester",
+                                                                "gloss":  "isolate or take possession of"
+                                                            },
+                                                            {
+                                                                "word":  "Expropriate",
+                                                                "gloss":  "take property for public use"
+                                                            },
+                                                            {
+                                                                "word":  "Hijack",
+                                                                "gloss":  "seize control of a vehicle or operation illegally"
+                                                            },
+                                                            {
+                                                                "word":  "Clench",
+                                                                "gloss":  "clasp or close tightly"
+                                                            },
+                                                            {
+                                                                "word":  "Sequestrate",
+                                                                "gloss":  "legally seize or hold assets"
+                                                            },
+                                                            {
+                                                                "word":  "Confiscate",
+                                                                "gloss":  "officially seize as a penalty or by authority"
+                                                            }
+                                                        ],
+                                           "antonyms":  [
+                                                            {
+                                                                "word":  "Free",
+                                                                "gloss":  "release from capture or control"
+                                                            },
+                                                            {
+                                                                "word":  "Liberate",
+                                                                "gloss":  "set free from imprisonment or oppression"
+                                                            },
+                                                            {
+                                                                "word":  "Release",
+                                                                "gloss":  "allow to move or go free"
+                                                            },
+                                                            {
+                                                                "word":  "Loosen",
+                                                                "gloss":  "make less tight or secure"
+                                                            },
+                                                            {
+                                                                "word":  "Unfasten",
+                                                                "gloss":  "undo or open"
+                                                            },
+                                                            {
+                                                                "word":  "Let out",
+                                                                "gloss":  "allow to exit or escape"
+                                                            },
+                                                            {
+                                                                "word":  "Extricate",
+                                                                "gloss":  "free from difficulty or entanglement"
+                                                            },
+                                                            {
+                                                                "word":  "Deliver",
+                                                                "gloss":  "rescue or set free"
+                                                            },
+                                                            {
+                                                                "word":  "Leave",
+                                                                "gloss":  "go away from or relinquish"
+                                                            },
+                                                            {
+                                                                "word":  "Emancipate",
+                                                                "gloss":  "free from legal, social, or political restrictions"
+                                                            },
+                                                            {
+                                                                "word":  "Discharge",
+                                                                "gloss":  "release from duty, custody, or obligation"
+                                                            }
+                                                        ],
+                                           "tags":  {
+                                                        "past_paper":  null,
+                                                        "urdu_meaning":  "ضبط کرنا / قبضہ کرنا / جھپٹ لینا",
+                                                        "trick":  "Seize = take control (watch spelling: \u0027i\u0027 before \u0027e\u0027 after \u0027s\u0027 here).",
+                                                        "confusables":  "Seize (take forcibly/legally) vs. Usurp (seize power unlawfully) vs. Confiscate (seize as penalty).",
+                                                        "simple_explanation":  "To grab suddenly or take something by force or official order.",
+                                                        "root_etymology":  "Main word has no classical root; related root sets in the notes include capt (capture), liber (liberate), and man (emancipate).",
+                                                        "pronunciation":  "/siːz/ (SEEZ)",
+                                                        "collocations":  [
+                                                                             "seize power",
+                                                                             "seize assets",
+                                                                             "seize an opportunity"
+                                                                         ],
+                                                        "register":  "General / Legal",
+                                                        "css_usage_tip":  "Use \u0027confiscate\u0027 or \u0027impound\u0027 for law enforcement, and \u0027usurp\u0027 for unconstitutional power grabs."
                                                     }
                                        }
                                    ]
@@ -14173,6 +15475,135 @@
                                                         "register":  "Neutral / Formal",
                                                         "css_usage_tip":  "Works well in CSS essays on science, social reform, and entrepreneurship to credit early innovators."
                                                     }
+                                       },
+                                       {
+                                           "id":  "vocab-204",
+                                           "difficulty":  "E",
+                                           "headword":  "Unify",
+                                           "pos":  "verb",
+                                           "meaning":  "To join, blend, or combine into one whole",
+                                           "explanation":  "In CSS essays on national integration and federalism, unify captures efforts to harmonize disparate institutions, markets, or communities.",
+                                           "example":  "A unified curriculum could reduce educational inequality across provinces.",
+                                           "synonyms":  [
+                                                            {
+                                                                "word":  "Unite",
+                                                                "gloss":  "come or bring together as one"
+                                                            },
+                                                            {
+                                                                "word":  "Fuse",
+                                                                "gloss":  "melt or join together"
+                                                            },
+                                                            {
+                                                                "word":  "Merge",
+                                                                "gloss":  "combine into a single entity"
+                                                            },
+                                                            {
+                                                                "word":  "Amalgamate",
+                                                                "gloss":  "combine groups or elements"
+                                                            },
+                                                            {
+                                                                "word":  "Coalesce",
+                                                                "gloss":  "come together to form one mass or whole"
+                                                            },
+                                                            {
+                                                                "word":  "Combine",
+                                                                "gloss":  "join or merge to form a single unit"
+                                                            },
+                                                            {
+                                                                "word":  "Integrate",
+                                                                "gloss":  "bring into equal participation or a whole"
+                                                            },
+                                                            {
+                                                                "word":  "Federate",
+                                                                "gloss":  "form or unite into a federation"
+                                                            },
+                                                            {
+                                                                "word":  "Blend",
+                                                                "gloss":  "mix harmoniously"
+                                                            },
+                                                            {
+                                                                "word":  "Mix",
+                                                                "gloss":  "combine or put together"
+                                                            },
+                                                            {
+                                                                "word":  "Synthesize",
+                                                                "gloss":  "combine elements into a coherent whole"
+                                                            },
+                                                            {
+                                                                "word":  "Mingle",
+                                                                "gloss":  "mix or associate together"
+                                                            },
+                                                            {
+                                                                "word":  "Homogenise",
+                                                                "gloss":  "make uniform in structure or composition"
+                                                            }
+                                                        ],
+                                           "antonyms":  [
+                                                            {
+                                                                "word":  "Separate",
+                                                                "gloss":  "cause to move or be apart"
+                                                            },
+                                                            {
+                                                                "word":  "Split",
+                                                                "gloss":  "divide into parts or factions"
+                                                            },
+                                                            {
+                                                                "word":  "Disunite",
+                                                                "gloss":  "destroy the unity of"
+                                                            },
+                                                            {
+                                                                "word":  "Divide",
+                                                                "gloss":  "separate into parts"
+                                                            },
+                                                            {
+                                                                "word":  "Ramify",
+                                                                "gloss":  "spread or branch out into subdivisions"
+                                                            },
+                                                            {
+                                                                "word":  "Branch",
+                                                                "gloss":  "divide into secondary paths"
+                                                            },
+                                                            {
+                                                                "word":  "Bifurcate",
+                                                                "gloss":  "divide into two branches or forks"
+                                                            },
+                                                            {
+                                                                "word":  "Disintegrate",
+                                                                "gloss":  "break up into small parts"
+                                                            },
+                                                            {
+                                                                "word":  "Disassemble",
+                                                                "gloss":  "take apart"
+                                                            },
+                                                            {
+                                                                "word":  "Disjoin",
+                                                                "gloss":  "separate or disunite"
+                                                            },
+                                                            {
+                                                                "word":  "Diversify",
+                                                                "gloss":  "make or become more varied"
+                                                            },
+                                                            {
+                                                                "word":  "Sequester",
+                                                                "gloss":  "isolate or set apart"
+                                                            }
+                                                        ],
+                                           "tags":  {
+                                                        "past_paper":  null,
+                                                        "urdu_meaning":  "متحد کرنا / یکجا کرنا",
+                                                        "trick":  "Uni- (one) + -fy (make) = make into one.",
+                                                        "confusables":  "Unify (bring into one whole) vs. Homogenise (force uniformity, sometimes erasing diversity).",
+                                                        "simple_explanation":  "To bring separate parts together so they work as one.",
+                                                        "root_etymology":  "From uni (one: unify, unite, disunite), alongside integr (whole: integrate, disintegrate) and gen (kind: homogenise).",
+                                                        "pronunciation":  "/ˈjuːnɪfaɪ/ (YOO-nih-fy)",
+                                                        "collocations":  [
+                                                                             "unify efforts",
+                                                                             "unified front",
+                                                                             "unify markets"
+                                                                         ],
+                                                        "register":  "General / Formal",
+                                                        "css_usage_tip":  "Contrast \u0027unify\u0027 with \u0027homogenise\u0027 when arguing for cohesion without erasing regional identity."
+                                                    }
                                        }
                                    ]
                      },
@@ -14973,6 +16404,260 @@
                                                                          ],
                                                         "register":  "Neutral / Formal",
                                                         "css_usage_tip":  "Use \u0027political novice\u0027 in CSS essays on leadership, or upgrade to \u0027neophyte\u0027 in Precis/GRE contexts."
+                                                    }
+                                       },
+                                       {
+                                           "id":  "vocab-211",
+                                           "difficulty":  "M",
+                                           "headword":  "Debilitate",
+                                           "pos":  "verb",
+                                           "meaning":  "To make someone or something weak and infirm; to drain strength",
+                                           "explanation":  "In essays on public health, debt crises, or institutional decay, debilitate conveys progressive weakening of capacity.",
+                                           "example":  "Recurring debt-servicing obligations have debilitated public investment in healthcare.",
+                                           "synonyms":  [
+                                                            {
+                                                                "word":  "Weaken",
+                                                                "gloss":  "make or become less strong"
+                                                            },
+                                                            {
+                                                                "word":  "Enfeeble",
+                                                                "gloss":  "make weak or infirm"
+                                                            },
+                                                            {
+                                                                "word":  "Enervate",
+                                                                "gloss":  "drain mental or physical energy from"
+                                                            },
+                                                            {
+                                                                "word":  "Exhaust",
+                                                                "gloss":  "drain completely of strength or resources"
+                                                            },
+                                                            {
+                                                                "word":  "Incapacitate",
+                                                                "gloss":  "make unable to function normally"
+                                                            },
+                                                            {
+                                                                "word":  "Drain",
+                                                                "gloss":  "draw off strength, resources, or vitality"
+                                                            },
+                                                            {
+                                                                "word":  "Devitalize",
+                                                                "gloss":  "deprive of vitality or vigor"
+                                                            },
+                                                            {
+                                                                "word":  "Attenuate",
+                                                                "gloss":  "reduce in force, effect, or value"
+                                                            },
+                                                            {
+                                                                "word":  "Impair",
+                                                                "gloss":  "weaken or damage"
+                                                            },
+                                                            {
+                                                                "word":  "Weak out",
+                                                                "gloss":  "lose strength or resolve (informal)"
+                                                            },
+                                                            {
+                                                                "word":  "Impoverish",
+                                                                "gloss":  "exhaust strength or make poor"
+                                                            },
+                                                            {
+                                                                "word":  "Fatigue",
+                                                                "gloss":  "cause extreme tiredness"
+                                                            },
+                                                            {
+                                                                "word":  "Jade",
+                                                                "gloss":  "tire out or wear down"
+                                                            }
+                                                        ],
+                                           "antonyms":  [
+                                                            {
+                                                                "word":  "Refresh",
+                                                                "gloss":  "give new energy or strength to"
+                                                            },
+                                                            {
+                                                                "word":  "Strengthen",
+                                                                "gloss":  "make or become stronger"
+                                                            },
+                                                            {
+                                                                "word":  "Energise",
+                                                                "gloss":  "give vitality or enthusiasm to"
+                                                            },
+                                                            {
+                                                                "word":  "Invigorate",
+                                                                "gloss":  "give strength, energy, or life to"
+                                                            },
+                                                            {
+                                                                "word":  "Revival",
+                                                                "gloss":  "restoration of strength or activity"
+                                                            },
+                                                            {
+                                                                "word":  "Rejuvenate",
+                                                                "gloss":  "make feel young, fresh, or energetic again"
+                                                            },
+                                                            {
+                                                                "word":  "Animate",
+                                                                "gloss":  "bring to life or give energy"
+                                                            },
+                                                            {
+                                                                "word":  "Revitalise",
+                                                                "gloss":  "give new life or vigor to"
+                                                            },
+                                                            {
+                                                                "word":  "Regenerate",
+                                                                "gloss":  "regrow, renew, or restore"
+                                                            },
+                                                            {
+                                                                "word":  "Restore",
+                                                                "gloss":  "bring back to a former condition"
+                                                            },
+                                                            {
+                                                                "word":  "Overhaul",
+                                                                "gloss":  "repair or renew completely"
+                                                            },
+                                                            {
+                                                                "word":  "Improve",
+                                                                "gloss":  "make or become better"
+                                                            },
+                                                            {
+                                                                "word":  "Revamp",
+                                                                "gloss":  "renovate or revise to improve"
+                                                            }
+                                                        ],
+                                           "tags":  {
+                                                        "past_paper":  null,
+                                                        "urdu_meaning":  "کمزور کر دینا / ناتواں کرنا",
+                                                        "trick":  "Debil- (weak, like \u0027debilitated\u0027) = draining strength.",
+                                                        "confusables":  "Debilitate (weaken/infirm) vs. Enervate (drain energy/nerve) vs. Invigorate (energize).",
+                                                        "simple_explanation":  "To sap someone\u0027s or something\u0027s strength so it cannot function well.",
+                                                        "root_etymology":  "From debil (weak: debilitate), alongside vit/viv (life: devitalize, revitalise, revival) and juven (young: rejuvenate).",
+                                                        "pronunciation":  "/dɪˈbɪlɪteɪt/ (dih-BIL-ih-tayt)",
+                                                        "collocations":  [
+                                                                             "debilitating illness",
+                                                                             "debilitate the economy",
+                                                                             "mentally debilitated"
+                                                                         ],
+                                                        "register":  "Formal / Medical",
+                                                        "css_usage_tip":  "Great for describing prolonged economic, institutional, or climate-induced strain."
+                                                    }
+                                       },
+                                       {
+                                           "id":  "vocab-213",
+                                           "difficulty":  "M",
+                                           "headword":  "Brace",
+                                           "pos":  "verb",
+                                           "meaning":  "To support, strengthen, or prepare oneself or something against strain or impact",
+                                           "explanation":  "Frequently used in economic and climate reporting to describe defensive preparation ahead of shocks.",
+                                           "example":  "Municipal authorities braced for another heatwave by expanding cooling centers.",
+                                           "synonyms":  [
+                                                            {
+                                                                "word":  "Support",
+                                                                "gloss":  "bear the weight of or hold up"
+                                                            },
+                                                            {
+                                                                "word":  "Bolster",
+                                                                "gloss":  "support or strengthen"
+                                                            },
+                                                            {
+                                                                "word":  "Strengthen",
+                                                                "gloss":  "make stronger or more resilient"
+                                                            },
+                                                            {
+                                                                "word":  "Buttress",
+                                                                "gloss":  "reinforce or support structurally or argumentatively"
+                                                            },
+                                                            {
+                                                                "word":  "Boost",
+                                                                "gloss":  "help or encourage to increase or improve"
+                                                            },
+                                                            {
+                                                                "word":  "Fortify",
+                                                                "gloss":  "strengthen against attack or weakness"
+                                                            },
+                                                            {
+                                                                "word":  "Augment",
+                                                                "gloss":  "increase or make greater"
+                                                            },
+                                                            {
+                                                                "word":  "Beef up",
+                                                                "gloss":  "strengthen or expand (informal)"
+                                                            },
+                                                            {
+                                                                "word":  "Prop up",
+                                                                "gloss":  "support to prevent falling or failing"
+                                                            },
+                                                            {
+                                                                "word":  "Consolidate",
+                                                                "gloss":  "make stronger or more solid"
+                                                            },
+                                                            {
+                                                                "word":  "Embolden",
+                                                                "gloss":  "give courage or confidence"
+                                                            }
+                                                        ],
+                                           "antonyms":  [
+                                                            {
+                                                                "word":  "Undermine",
+                                                                "gloss":  "weaken or erode gradually"
+                                                            },
+                                                            {
+                                                                "word":  "Neglect",
+                                                                "gloss":  "fail to care for or prepare"
+                                                            },
+                                                            {
+                                                                "word":  "Halt",
+                                                                "gloss":  "bring or come to a stop"
+                                                            },
+                                                            {
+                                                                "word":  "Discourage",
+                                                                "gloss":  "reduce confidence or deter"
+                                                            },
+                                                            {
+                                                                "word":  "Prevent",
+                                                                "gloss":  "keep from happening"
+                                                            },
+                                                            {
+                                                                "word":  "Weaken",
+                                                                "gloss":  "make less strong"
+                                                            },
+                                                            {
+                                                                "word":  "Debilitate",
+                                                                "gloss":  "make weak or infirm"
+                                                            },
+                                                            {
+                                                                "word":  "Enervate",
+                                                                "gloss":  "drain energy from"
+                                                            },
+                                                            {
+                                                                "word":  "Incapacitate",
+                                                                "gloss":  "make unable to function"
+                                                            },
+                                                            {
+                                                                "word":  "Enfeeble",
+                                                                "gloss":  "make weak"
+                                                            },
+                                                            {
+                                                                "word":  "Wear out",
+                                                                "gloss":  "exhaust through use or strain"
+                                                            },
+                                                            {
+                                                                "word":  "Jade",
+                                                                "gloss":  "tire out or exhaust"
+                                                            }
+                                                        ],
+                                           "tags":  {
+                                                        "past_paper":  null,
+                                                        "urdu_meaning":  "سہارا دینا / مقابلے کے لیے تیار ہونا",
+                                                        "trick":  "Brac- (arm) = bracing with arms/supports to hold steady.",
+                                                        "confusables":  "Brace (prepare/reinforce against impact) vs. Buttress (support an argument or wall).",
+                                                        "simple_explanation":  "To steady something or get ready for a tough shock.",
+                                                        "root_etymology":  "From brac (arm: brace), allied with fort (strong: fortify) and solid (firm: consolidate).",
+                                                        "pronunciation":  "/breɪs/ (BRAYSS)",
+                                                        "collocations":  [
+                                                                             "brace for impact",
+                                                                             "brace oneself",
+                                                                             "brace a structure"
+                                                                         ],
+                                                        "register":  "General / Journalistic",
+                                                        "css_usage_tip":  "Use \u0027brace for + noun\u0027 to introduce upcoming economic, fiscal, or climate challenges."
                                                     }
                                        }
                                    ]
@@ -20449,6 +22134,139 @@
                                                                          ],
                                                         "register":  "Formal / Literary",
                                                         "css_usage_tip":  "Pair with its antonym \u0027desecrate\u0027 in essays on religious tolerance and heritage protection."
+                                                    }
+                                       },
+                                       {
+                                           "id":  "vocab-209",
+                                           "difficulty":  "M",
+                                           "headword":  "Dapper",
+                                           "pos":  "adjective",
+                                           "meaning":  "Neat, trim, and stylish in dress and appearance (usually of a man)",
+                                           "explanation":  "A descriptive character word for polished grooming and tailored attire, useful in narrative or biographical passages.",
+                                           "example":  "He arrived at the briefing in a dapper charcoal suit and polished brogues.",
+                                           "synonyms":  [
+                                                            {
+                                                                "word":  "Smart",
+                                                                "gloss":  "clean, tidy, and well-dressed"
+                                                            },
+                                                            {
+                                                                "word":  "Spruce",
+                                                                "gloss":  "neat and trim in appearance"
+                                                            },
+                                                            {
+                                                                "word":  "Well-dressed",
+                                                                "gloss":  "wearing attractive, appropriate clothes"
+                                                            },
+                                                            {
+                                                                "word":  "Debonair",
+                                                                "gloss":  "confident, charming, and stylish"
+                                                            },
+                                                            {
+                                                                "word":  "Neat",
+                                                                "gloss":  "arranged tidily and cleanly"
+                                                            },
+                                                            {
+                                                                "word":  "Tidy",
+                                                                "gloss":  "neatly ordered"
+                                                            },
+                                                            {
+                                                                "word":  "Natty",
+                                                                "gloss":  "smart and fashionable"
+                                                            },
+                                                            {
+                                                                "word":  "Trim",
+                                                                "gloss":  "neat, compact, and in good order"
+                                                            },
+                                                            {
+                                                                "word":  "Classy",
+                                                                "gloss":  "stylish and sophisticated"
+                                                            },
+                                                            {
+                                                                "word":  "Snappy",
+                                                                "gloss":  "stylish, smart, or brisk"
+                                                            },
+                                                            {
+                                                                "word":  "Sassy",
+                                                                "gloss":  "lively, bold, or stylishly spirited"
+                                                            },
+                                                            {
+                                                                "word":  "Nifty",
+                                                                "gloss":  "stylish, clever, or effective"
+                                                            },
+                                                            {
+                                                                "word":  "Stylish",
+                                                                "gloss":  "fashionable and attractive"
+                                                            },
+                                                            {
+                                                                "word":  "Voguish",
+                                                                "gloss":  "fashionable or in vogue"
+                                                            },
+                                                            {
+                                                                "word":  "Trendy",
+                                                                "gloss":  "very fashionable at the moment"
+                                                            },
+                                                            {
+                                                                "word":  "Dandy",
+                                                                "gloss":  "a man unduly devoted to style and dress"
+                                                            }
+                                                        ],
+                                           "antonyms":  [
+                                                            {
+                                                                "word":  "Messy",
+                                                                "gloss":  "untidy or dirty"
+                                                            },
+                                                            {
+                                                                "word":  "Scrubby",
+                                                                "gloss":  "untidy, shabby, or stunted"
+                                                            },
+                                                            {
+                                                                "word":  "Scruffy",
+                                                                "gloss":  "shabby and untidy or dirty"
+                                                            },
+                                                            {
+                                                                "word":  "Shabby",
+                                                                "gloss":  "worn out or faded from use"
+                                                            },
+                                                            {
+                                                                "word":  "Sloppy",
+                                                                "gloss":  "careless, untidy, or loose"
+                                                            },
+                                                            {
+                                                                "word":  "Unkempt",
+                                                                "gloss":  "having an untidy or neglected appearance"
+                                                            },
+                                                            {
+                                                                "word":  "Slovenly",
+                                                                "gloss":  "messy and careless in appearance or habits"
+                                                            },
+                                                            {
+                                                                "word":  "Disheveled",
+                                                                "gloss":  "untidy hair or clothes"
+                                                            },
+                                                            {
+                                                                "word":  "Slouchy",
+                                                                "gloss":  "having a lazy or slumped posture"
+                                                            },
+                                                            {
+                                                                "word":  "Disorderly",
+                                                                "gloss":  "lacking order or discipline"
+                                                            }
+                                                        ],
+                                           "tags":  {
+                                                        "past_paper":  null,
+                                                        "urdu_meaning":  "ستھرا / خوش لباس / نفاست پسند",
+                                                        "trick":  "Dapper = sharp dresser (rhymes with \u0027debonair\u0027 vibe, though slightly brisker).",
+                                                        "confusables":  "Dapper (neat/stylish dress) vs. Unkempt/Disheveled (messy/untidy).",
+                                                        "simple_explanation":  "Looking neat, clean, and stylish in clothes.",
+                                                        "root_etymology":  "Main word has no classical root; related root sets in the notes include bon (good: debonair) and ord (order: disorderly).",
+                                                        "pronunciation":  "/ˈdæpər/ (DAP-er)",
+                                                        "collocations":  [
+                                                                             "dapper suit",
+                                                                             "dapper gentleman",
+                                                                             "dapper appearance"
+                                                                         ],
+                                                        "register":  "Informal / Descriptive",
+                                                        "css_usage_tip":  "Best suited for creative/descriptive writing rather than formal policy arguments."
                                                     }
                                        }
                                    ]
