@@ -10,7 +10,6 @@ import {
   List,
   BookMarked,
   Lightbulb,
-  Sparkles,
   CheckCircle2,
   XCircle,
   Star,
@@ -20,16 +19,30 @@ import {
   Languages,
   Award
 } from 'lucide-react';
-import { normalizeVocabTopic } from '../engines/vocabEngine.js';
+import {
+  buildVocabGraph,
+  buildCrossMatrixPass,
+  CROSS_MATRIX_MODE_IDS
+} from '../engines/vocabEngine.js';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E'];
 const DRILL_FIELDS_STORAGE_KEY = 'css_prep_rapid_drill_fields_v1';
+const DRILL_MATRIX_STORAGE_KEY = 'css_prep_rapid_drill_matrix_v1';
 
-const VOCAB_MODE_PILLS = [
-  { id: 'definitions', label: 'Definitions' },
-  { id: 'synonyms', label: 'Synonyms' },
-  { id: 'antonyms', label: 'Antonyms' }
+const MATRIX_MODE_PILLS = [
+  { id: 'syn-syn', label: 'Syn\u2194Syn', title: 'Synonym paired with Synonym (no headword shown)' },
+  { id: 'ant-ant', label: 'Ant\u2194Ant', title: 'Antonym paired with co-Antonym (same opposite pole)' },
+  { id: 'syn-ant', label: 'Syn\u2194Ant', title: 'Synonym vs Antonym cross-pole (bidirectional)' },
+  { id: 'gloss-cross', label: 'Gloss', title: 'Synonym/Antonym paired with its meaning (bidirectional)' },
+  { id: 'hw-syn', label: 'HW\u2194Syn', title: 'Headword paired with Synonym (bidirectional)' },
+  { id: 'hw-ant', label: 'HW\u2194Ant', title: 'Headword paired with Antonym (bidirectional)' },
+  { id: 'hw-def', label: 'HW\u2194Def', title: 'Headword paired with Definition (bidirectional)' }
 ];
+
+const DEFAULT_MATRIX_PREFS = {
+  modes: [...CROSS_MATRIX_MODE_IDS],
+  includeTraps: true
+};
 
 const DRILL_FIELD_OPTIONS = [
   { id: 'optionMeanings', label: 'Option Meanings (Why Right/Wrong)', defaultOn: true },
@@ -57,6 +70,23 @@ function readStoredDrillFields() {
     return { ...DEFAULT_DRILL_FIELDS, ...parsed };
   } catch {
     return { ...DEFAULT_DRILL_FIELDS };
+  }
+}
+
+function readStoredMatrixPrefs() {
+  try {
+    const raw = localStorage.getItem(DRILL_MATRIX_STORAGE_KEY);
+    if (!raw) return { modes: [...DEFAULT_MATRIX_PREFS.modes], includeTraps: true };
+    const parsed = JSON.parse(raw);
+    const validModes = Array.isArray(parsed?.modes)
+      ? parsed.modes.filter((m) => CROSS_MATRIX_MODE_IDS.includes(m))
+      : [];
+    return {
+      modes: validModes.length > 0 ? validModes : [...DEFAULT_MATRIX_PREFS.modes],
+      includeTraps: typeof parsed?.includeTraps === 'boolean' ? parsed.includeTraps : true
+    };
+  } catch {
+    return { modes: [...DEFAULT_MATRIX_PREFS.modes], includeTraps: true };
   }
 }
 
@@ -102,33 +132,44 @@ function getIsDesktopViewport() {
   return window.innerWidth >= 1024;
 }
 
-function getCompactOptionMeaning(question, origIdx, optText) {
+function parseRapidOptionMeaning(question, origIdx, optText) {
   const rawExp = question?.option_explanations?.[origIdx];
   if (typeof rawExp === 'string' && rawExp.trim()) {
-    return rawExp.trim();
+    return { trapLabel: '', text: rawExp.trim() };
   }
 
   const rawDetail = question?.optionDetails?.[origIdx];
-  if (typeof rawDetail === 'string' && rawDetail.trim()) {
-    let cleaned = rawDetail.trim();
-    // Format "Distractor (\"word\"): meaning" -> "word — meaning"
-    const parenMatch = cleaned.match(/^(?:Correct|Distractor)\s*\(([^)]+)\)\s*:\s*(.+)$/i);
-    if (parenMatch) {
-      const term = parenMatch[1].replace(/^["']|["']$/g, '').trim();
-      const rest = parenMatch[2].trim();
-      cleaned = rest.toLowerCase() === String(optText || '').trim().toLowerCase()
-        ? term
-        : `${term} \u2014 ${rest}`;
-    } else {
-      cleaned = cleaned.replace(/^(?:Correct|Distractor)\s*:\s*/i, '').trim();
-    }
-    if (cleaned.toLowerCase() === String(optText || '').trim().toLowerCase()) {
-      return '';
-    }
-    return cleaned;
+  if (typeof rawDetail !== 'string' || !rawDetail.trim()) {
+    return { trapLabel: '', text: '' };
   }
 
-  return '';
+  let cleaned = rawDetail.trim().replace(/^(?:Correct|Distractor|Incorrect)\s*:\s*/i, '');
+  let trapLabel = '';
+  const trapMatch = cleaned.match(/\[(Opposite trap|Same-pole trap)\]\s*/i);
+  if (trapMatch) {
+    trapLabel = trapMatch[1];
+    cleaned = cleaned.replace(trapMatch[0], '').trim();
+  }
+
+  // Split strictly on spaced em-dash so hyphenated terms like "Strait-laced" stay intact
+  const emIdx = cleaned.indexOf(' \u2014 ');
+  if (emIdx !== -1) {
+    const term = cleaned.slice(0, emIdx).replace(/^["'\u201C]|["'\u201D]$/g, '').trim();
+    const rest = cleaned.slice(emIdx + 3).trim();
+    if (term.toLowerCase() === String(optText || '').trim().toLowerCase()) {
+      return { trapLabel, text: rest };
+    }
+    return { trapLabel, text: rest ? `${term} \u2014 ${rest}` : term };
+  }
+
+  const parenMatch = cleaned.match(/^\(([^)]+)\)\s*:\s*(.+)$/);
+  if (parenMatch) {
+    const term = parenMatch[1].replace(/^["'\u201C]|["'\u201D]$/g, '').trim();
+    const rest = parenMatch[2].trim();
+    return { trapLabel, text: `${term} \u2014 ${rest}` };
+  }
+
+  return { trapLabel, text: cleaned };
 }
 
 function getTermListPreview(entries, limit = 5) {
@@ -138,6 +179,21 @@ function getTermListPreview(entries, limit = 5) {
     .map((item) => (typeof item === 'string' ? item : item?.word || ''))
     .filter(Boolean)
     .join(', ');
+}
+
+function getRelationBadgeClasses(relationId) {
+  switch (relationId) {
+    case 'syn-syn':
+      return 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800';
+    case 'ant-ant':
+      return 'bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800';
+    case 'syn-ant':
+      return 'bg-violet-50 text-violet-800 border-violet-200 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800';
+    case 'gloss-cross':
+      return 'bg-sky-50 text-sky-800 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800';
+    default:
+      return 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700';
+  }
 }
 
 export default function RapidDrillModal({
@@ -161,11 +217,11 @@ export default function RapidDrillModal({
   const [drillMode, setDrillMode] = useState(() =>
     getIsDesktopViewport() ? 'card' : 'scroll'
   );
-  const [activeVocabModes, setActiveVocabModes] = useState(() =>
-    Array.isArray(vocabModes) && vocabModes.length > 0
-      ? vocabModes
-      : ['definitions', 'synonyms', 'antonyms']
-  );
+
+  // Cross-matrix mode toggles (persisted separately so Practice Mode remains untouched)
+  const [matrixPrefs, setMatrixPrefs] = useState(() => readStoredMatrixPrefs());
+  const activeMatrixModes = matrixPrefs.modes;
+  const includeTraps = matrixPrefs.includeTraps;
 
   // Top-bar Field Visibility Filter State (default: 4 essential fields ON, extras OFF)
   const [drillFields, setDrillFields] = useState(() => readStoredDrillFields());
@@ -181,8 +237,15 @@ export default function RapidDrillModal({
   const deckRef = useRef([]);
   const cycleRef = useRef(0);
   const seqRef = useRef(0);
+  const seenPairKeysRef = useRef(new Set());
   const scrollContainerRef = useRef(null);
   const fieldDropdownRef = useRef(null);
+
+  // Precompute semantic graph once per topic JSON for instant collision-free distractor lookups
+  const vocabGraph = useMemo(() => {
+    if (!isVocabTopic || !rawTopicJson || !Array.isArray(rawTopicJson.sections)) return null;
+    return buildVocabGraph(rawTopicJson, subjectId, topicId);
+  }, [isVocabTopic, rawTopicJson, subjectId, topicId]);
 
   const enabledFieldCount = useMemo(
     () => DRILL_FIELD_OPTIONS.filter((f) => Boolean(drillFields[f.id])).length,
@@ -199,6 +262,15 @@ export default function RapidDrillModal({
       }
       return next;
     });
+  }, []);
+
+  const updateMatrixPrefs = useCallback((next) => {
+    setMatrixPrefs(next);
+    try {
+      localStorage.setItem(DRILL_MATRIX_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore storage quota errors
+    }
   }, []);
 
   const toggleDrillField = (fieldId) => {
@@ -235,30 +307,21 @@ export default function RapidDrillModal({
   }, [filteredQuestions, subjectId, topicId]);
 
   const buildCyclePool = useCallback(
-    (cycleNum, modesOverride) => {
-      const modesToUse = modesOverride || activeVocabModes;
-      if (isVocabTopic && rawTopicJson && Array.isArray(rawTopicJson.sections)) {
-        const dynamicAll = normalizeVocabTopic(rawTopicJson, {
+    (cycleNum, modesOverride, trapsOverride) => {
+      const modesToUse = modesOverride || activeMatrixModes;
+      const trapsToUse = typeof trapsOverride === 'boolean' ? trapsOverride : includeTraps;
+
+      if (isVocabTopic && vocabGraph) {
+        return buildCrossMatrixPass(vocabGraph, {
           subjectId,
           topicId,
-          vocabModes: modesToUse,
-          selectedDifficulty: 'ALL',
-          sessionSeed: cycleNum + 1
+          allowedSubtopicIds: activeFilterSignature.subtopicIds,
+          allowedDifficulties: activeFilterSignature.difficulties,
+          matrixModes: modesToUse,
+          includeTraps: trapsToUse,
+          cycleNum,
+          seenPairKeys: seenPairKeysRef.current
         });
-        const matched = dynamicAll.filter((item) => {
-          const subOk =
-            activeFilterSignature.subtopicIds.size === 0 ||
-            activeFilterSignature.subtopicIds.has(item.subtopicId);
-          const diffOk =
-            activeFilterSignature.difficulties.size === 0 ||
-            activeFilterSignature.difficulties.has(item.difficulty);
-          return subOk && diffOk;
-        });
-        const source = matched.length > 0 ? matched : dynamicAll;
-        return shuffleWithSeed(
-          source,
-          `vocab-cycle-${cycleNum}-${modesToUse.join(',')}-${Date.now()}`
-        );
       }
 
       const base = filteredQuestions.length > 0 ? filteredQuestions : [];
@@ -266,10 +329,11 @@ export default function RapidDrillModal({
     },
     [
       isVocabTopic,
-      rawTopicJson,
+      vocabGraph,
       subjectId,
       topicId,
-      activeVocabModes,
+      activeMatrixModes,
+      includeTraps,
       activeFilterSignature,
       filteredQuestions
     ]
@@ -280,7 +344,7 @@ export default function RapidDrillModal({
     const mappedOpts = rawOpts.map((text, origIdx) => ({ text, origIdx }));
     const shuffledOpts = shuffleWithSeed(
       mappedOpts,
-      `drill-card-${baseItem.id}-seq-${seqNum}-cycle-${cycleNum}`
+      `drill-card-${baseItem.pairKey || baseItem.id}-seq-${seqNum}-cycle-${cycleNum}`
     );
     return {
       uid: `drill-${seqNum}-${baseItem.id}`,
@@ -292,11 +356,11 @@ export default function RapidDrillModal({
   }, []);
 
   const drawCards = useCallback(
-    (count, modesOverride) => {
+    (count, modesOverride, trapsOverride) => {
       const drawn = [];
       for (let i = 0; i < count; i += 1) {
         if (deckRef.current.length === 0) {
-          const nextPool = buildCyclePool(cycleRef.current, modesOverride);
+          const nextPool = buildCyclePool(cycleRef.current, modesOverride, trapsOverride);
           if (nextPool.length === 0) break;
           deckRef.current = nextPool;
           cycleRef.current += 1;
@@ -312,17 +376,20 @@ export default function RapidDrillModal({
   );
 
   const resetDrillSession = useCallback(
-    (modesOverride) => {
+    (modesOverride, trapsOverride, clearSeen = false) => {
       deckRef.current = [];
       cycleRef.current = 0;
       seqRef.current = 0;
+      if (clearSeen) {
+        seenPairKeysRef.current = new Set();
+      }
       setAnswersMap({});
       setStats({ answered: 0, correct: 0, streak: 0 });
       setActiveCardIdx(0);
       setCycleCount(1);
 
       const initialBatchSize = drillMode === 'scroll' ? 6 : 2;
-      const initialCards = drawCards(initialBatchSize, modesOverride);
+      const initialCards = drawCards(initialBatchSize, modesOverride, trapsOverride);
       setCards(initialCards);
       if (scrollContainerRef.current) {
         scrollContainerRef.current.scrollTop = 0;
@@ -331,37 +398,49 @@ export default function RapidDrillModal({
     [drillMode, drawCards]
   );
 
-  // Sync vocabModes from outer prefs whenever modal opens
+  // Start a clean session when modal opens or active topic/filter changes
   useEffect(() => {
     if (!isOpen) return;
-    const syncedModes =
-      Array.isArray(vocabModes) && vocabModes.length > 0
-        ? vocabModes
-        : ['definitions', 'synonyms', 'antonyms'];
-    setActiveVocabModes(syncedModes);
     setDrillMode(getIsDesktopViewport() ? 'card' : 'scroll');
     setFieldMenuOpen(false);
     deckRef.current = [];
     cycleRef.current = 0;
     seqRef.current = 0;
+    seenPairKeysRef.current = new Set();
     setAnswersMap({});
     setStats({ answered: 0, correct: 0, streak: 0 });
     setActiveCardIdx(0);
     setCycleCount(1);
 
     const startCount = getIsDesktopViewport() ? 2 : 6;
-    const firstCards = drawCards(startCount, syncedModes);
+    const firstCards = drawCards(startCount, activeMatrixModes, includeTraps);
     setCards(firstCards);
   }, [isOpen, activeFilterSignature.key]);
 
-  const handleToggleVocabModePill = (modeId) => {
-    const exists = activeVocabModes.includes(modeId);
-    if (exists && activeVocabModes.length === 1) return;
-    const updated = exists
-      ? activeVocabModes.filter((m) => m !== modeId)
-      : [...activeVocabModes, modeId];
-    setActiveVocabModes(updated);
-    resetDrillSession(updated);
+  const handleToggleMatrixPill = (modeId) => {
+    const exists = activeMatrixModes.includes(modeId);
+    if (exists && activeMatrixModes.length === 1) return;
+    const nextModes = exists
+      ? activeMatrixModes.filter((m) => m !== modeId)
+      : [...activeMatrixModes, modeId];
+    updateMatrixPrefs({ modes: nextModes, includeTraps });
+    resetDrillSession(nextModes, includeTraps, false);
+  };
+
+  const handleToggleTraps = () => {
+    const nextTraps = !includeTraps;
+    updateMatrixPrefs({ modes: activeMatrixModes, includeTraps: nextTraps });
+    resetDrillSession(activeMatrixModes, nextTraps, false);
+  };
+
+  const handleApplyOnlyCrossPreset = () => {
+    const pureCross = ['syn-syn', 'ant-ant', 'syn-ant', 'gloss-cross'];
+    const isAlreadyPureCross =
+      activeMatrixModes.length === pureCross.length &&
+      pureCross.every((m) => activeMatrixModes.includes(m));
+    const nextModes = isAlreadyPureCross ? [...CROSS_MATRIX_MODE_IDS] : pureCross;
+    updateMatrixPrefs({ modes: nextModes, includeTraps });
+    resetDrillSession(nextModes, includeTraps, false);
   };
 
   const handleSelectOption = useCallback(
@@ -458,6 +537,11 @@ export default function RapidDrillModal({
     stats.answered > 0 ? Math.round((stats.correct / stats.answered) * 100) : 0;
   const deckPoolSize = filteredQuestions.length;
   const activeCard = cards[activeCardIdx] || cards[0] || null;
+  const isPureCross =
+    activeMatrixModes.length === 4 &&
+    ['syn-syn', 'ant-ant', 'syn-ant', 'gloss-cross'].every((m) =>
+      activeMatrixModes.includes(m)
+    );
 
   const renderDrillCard = (card, isFocusedSingle = false) => {
     const q = card.question;
@@ -467,9 +551,9 @@ export default function RapidDrillModal({
     const isStarred = Boolean(starredMap?.[q.id]);
     const promptText = q.prompt || q.question || '';
 
-    // Extract optional enrichment fields cleanly
     const urduMeaning = q.tags?.urdu_meaning;
-    const memoryHook = q.tags?.trick || q.tags?.memory_tip || q.extra?.memory_hook || q.holisticNote;
+    const memoryHook =
+      q.tags?.trick || q.tags?.memory_tip || q.extra?.memory_hook || q.holisticNote;
     const examRule = q.tags?.rule || q.tags?.confusables || q.extra?.fact_check_alert;
     const exampleText = q.studyRecord?.example || q.extra?.example || q.tags?.css_usage_tip;
     const synPreview = getTermListPreview(q.studyRecord?.synonyms, 5);
@@ -518,6 +602,15 @@ export default function RapidDrillModal({
             <span className="px-2 py-0.5 rounded-md text-xs font-mono font-extrabold bg-indigo-600 text-white shrink-0">
               #{card.seq}
             </span>
+            {q.relationTag && (
+              <span
+                className={`px-1.5 py-0.5 rounded-md text-[10px] font-extrabold border shrink-0 whitespace-nowrap ${getRelationBadgeClasses(
+                  q.relationId
+                )}`}
+              >
+                {q.relationTag}
+              </span>
+            )}
             <span className="text-xs font-bold text-slate-600 dark:text-slate-300 truncate">
               {q.subtopicTitle}
             </span>
@@ -552,7 +645,11 @@ export default function RapidDrillModal({
             <button
               type="button"
               onClick={() => onToggleStar?.(q.id)}
-              title={isStarred ? 'Remove from Starred' : 'Star question (saves to Starred & Review)'}
+              title={
+                isStarred
+                  ? 'Remove from Starred'
+                  : 'Star parent word (saves to Starred & Review)'
+              }
               aria-label={isStarred ? 'Remove Star' : 'Star question'}
               className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-xs font-extrabold transition-colors shrink-0 ${
                 isStarred
@@ -575,14 +672,14 @@ export default function RapidDrillModal({
           {promptText}
         </h3>
 
-        {/* Options Grid with Compact Non-Bloating Inline Option Meanings */}
+        {/* Options Grid with Compact Non-Bloating Inline Option Meanings & Trap Badge */}
         <div className="practice-options-grid grid grid-cols-1 md:grid-cols-2 gap-2 min-w-0">
           {card.options.map((opt, idx) => {
             const isCorr = opt.origIdx === q.correctIndex;
             const isPicked = chosenOrigIdx === opt.origIdx;
-            const optMeaning = isAnswered
-              ? getCompactOptionMeaning(q, opt.origIdx, opt.text)
-              : '';
+            const parsedMeaning = isAnswered
+              ? parseRapidOptionMeaning(q, opt.origIdx, opt.text)
+              : { trapLabel: '', text: '' };
             const optTag = isAnswered ? q.option_tags?.[opt.origIdx] : '';
 
             let btnStyle =
@@ -614,7 +711,9 @@ export default function RapidDrillModal({
             }
 
             const showOptionSubline = Boolean(
-              isAnswered && drillFields.optionMeanings && (optMeaning || optTag)
+              isAnswered &&
+                drillFields.optionMeanings &&
+                (parsedMeaning.text || parsedMeaning.trapLabel || optTag)
             );
 
             return (
@@ -646,15 +745,20 @@ export default function RapidDrillModal({
 
                   {showOptionSubline && (
                     <div
-                      title={optMeaning}
+                      title={`${parsedMeaning.trapLabel ? `[${parsedMeaning.trapLabel}] ` : ''}${parsedMeaning.text}`}
                       className={`mt-1.5 pt-1.5 border-t ${subDivider} text-[11px] sm:text-xs leading-snug break-words line-clamp-2 ${subText}`}
                     >
+                      {parsedMeaning.trapLabel && (
+                        <span className="inline-block mr-1.5 px-1.5 py-0.2 rounded text-[9px] font-extrabold uppercase tracking-wide bg-amber-100 text-amber-900 border border-amber-300/80 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-700">
+                          {parsedMeaning.trapLabel}
+                        </span>
+                      )}
                       {optTag && (
                         <span className="inline-block mr-1.5 px-1.5 py-0.2 rounded text-[10px] font-extrabold bg-white/80 dark:bg-slate-900/80 border border-slate-300/60 dark:border-slate-700">
                           {optTag}
                         </span>
                       )}
-                      <span className="font-medium">{optMeaning}</span>
+                      <span className="font-medium">{parsedMeaning.text}</span>
                     </div>
                   )}
                 </div>
@@ -694,7 +798,11 @@ export default function RapidDrillModal({
               </div>
             )}
 
-            {(showUrduBadge || showHookBadge || showRuleBadge || showPashtoBadge || showSourceBadge) && (
+            {(showUrduBadge ||
+              showHookBadge ||
+              showRuleBadge ||
+              showPashtoBadge ||
+              showSourceBadge) && (
               <div className="flex flex-wrap items-center gap-1.5 min-w-0">
                 {showUrduBadge && (
                   <span
@@ -738,8 +846,15 @@ export default function RapidDrillModal({
             {isFocusedSingle && (
               <div className="pt-1.5 flex items-center justify-between gap-2">
                 <span className="hidden sm:inline text-[11px] font-semibold text-slate-400">
-                  Tip: Press <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">Enter</kbd> or{' '}
-                  <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">→</kbd> for next
+                  Tip: Press{' '}
+                  <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">
+                    Enter
+                  </kbd>{' '}
+                  or{' '}
+                  <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">
+                    {'\u2192'}
+                  </kbd>{' '}
+                  for next
                 </span>
                 <button
                   type="button"
@@ -772,7 +887,7 @@ export default function RapidDrillModal({
                   Rapid Fire
                 </h2>
                 <span className="hidden md:inline-flex px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800 shrink-0">
-                  Infinite Rotation
+                  {isVocabTopic ? 'Cross-Matrix' : 'Infinite Rotation'}
                 </span>
               </div>
               <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">
@@ -925,8 +1040,8 @@ export default function RapidDrillModal({
 
             <button
               type="button"
-              onClick={() => resetDrillSession()}
-              title="Reshuffle Session Deck"
+              onClick={() => resetDrillSession(activeMatrixModes, includeTraps, false)}
+              title="Reshuffle Session Deck (fresh word pairs)"
               className="p-1.5 sm:p-2 rounded-xl text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -943,25 +1058,46 @@ export default function RapidDrillModal({
           </div>
         </div>
 
-        {/* Sub-Bar: Active Pass Info + Quick Vocab Mode Pills */}
-        <div className="px-3 sm:px-4 py-1.5 bg-slate-100/80 dark:bg-slate-900/70 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        {/* Sub-Bar: Graph Info + Cross-Matrix Relation Pills */}
+        <div className="px-2.5 sm:px-4 py-1.5 bg-slate-100/80 dark:bg-slate-900/70 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-1.5 shrink-0">
           <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-600 dark:text-slate-300">
             <Layers className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" />
             <span>
-              Pass #{cycleCount} {'\u00B7'} Full deck rotates before repeating
+              Pass #{cycleCount}
+              {isVocabTopic && vocabGraph
+                ? ` \u00B7 ${vocabGraph.stats.uniqueWords.toLocaleString()} words \u00B7 collision-safe`
+                : ' \u00B7 Full deck rotates before repeating'}
             </span>
           </div>
 
           {isVocabTopic && (
             <div className="flex flex-wrap items-center gap-1">
-              {VOCAB_MODE_PILLS.map((m) => {
-                const selected = activeVocabModes.includes(m.id);
+              <button
+                type="button"
+                onClick={handleApplyOnlyCrossPreset}
+                title={
+                  isPureCross
+                    ? 'Switch back to all 7 relation types'
+                    : 'Quiz strictly Syn/Ant cross-links & glosses (hide headword links)'
+                }
+                className={`px-2 py-0.5 rounded-lg text-[10px] font-extrabold border transition-colors ${
+                  isPureCross
+                    ? 'bg-violet-600 text-white border-violet-600'
+                    : 'bg-white text-violet-700 border-violet-300 hover:bg-violet-50 dark:bg-slate-800 dark:text-violet-300 dark:border-violet-700'
+                }`}
+              >
+                {isPureCross ? 'All Links' : 'Pure Cross'}
+              </button>
+
+              {MATRIX_MODE_PILLS.map((m) => {
+                const selected = activeMatrixModes.includes(m.id);
                 return (
                   <button
                     key={m.id}
                     type="button"
-                    onClick={() => handleToggleVocabModePill(m.id)}
-                    className={`px-2 py-0.5 rounded-lg text-[11px] font-extrabold border transition-colors ${
+                    onClick={() => handleToggleMatrixPill(m.id)}
+                    title={m.title}
+                    className={`px-2 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-extrabold border transition-colors whitespace-nowrap ${
                       selected
                         ? 'bg-indigo-600 text-white border-indigo-600'
                         : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
@@ -971,6 +1107,19 @@ export default function RapidDrillModal({
                   </button>
                 );
               })}
+
+              <button
+                type="button"
+                onClick={handleToggleTraps}
+                title="Inject 1 verified opposite-pole or same-pole trap distractor per MCQ"
+                className={`px-2 py-0.5 rounded-lg text-[10px] sm:text-[11px] font-extrabold border transition-colors whitespace-nowrap ${
+                  includeTraps
+                    ? 'bg-amber-500 text-white border-amber-500'
+                    : 'bg-white text-slate-500 border-slate-300 hover:bg-slate-50 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700'
+                }`}
+              >
+                Traps
+              </button>
             </div>
           )}
         </div>
